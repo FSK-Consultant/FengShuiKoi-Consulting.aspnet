@@ -1,7 +1,6 @@
 ﻿using Feng_Shui_Koi.Domain.Models;
 using Feng_Shui_Koi.Repository.Implements;
 using Feng_Shui_Koi.Repository.Interfaces;
-using Microsoft.AspNetCore.Builder.Extensions;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.OpenApi.Models;
 using Swashbuckle.AspNetCore.SwaggerGen;
@@ -38,7 +37,7 @@ namespace Feng_Shui_Koi.API.Extentions
         {
             services.AddSwaggerGen(options =>
             {
-                options.SwaggerDoc("v1", new OpenApiInfo() { Title = "Pos System", Version = "v1" });
+                options.SwaggerDoc("v1", new OpenApiInfo() { Title = "Feng Shui Koi", Version = "v1" });
                 options.AddSecurityDefinition("Bearer", new OpenApiSecurityScheme()
                 {
                     In = ParameterLocation.Header,
