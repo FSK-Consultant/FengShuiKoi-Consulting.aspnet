@@ -1,4 +1,6 @@
-﻿using Feng_Shui_Koi.Domain.Models;
+﻿using Feng_Shui_Koi.API.Services.Implements;
+using Feng_Shui_Koi.API.Services.Interfaces;
+using Feng_Shui_Koi.Domain.Models;
 using Feng_Shui_Koi.Repository.Implements;
 using Feng_Shui_Koi.Repository.Interfaces;
 using Microsoft.EntityFrameworkCore;
@@ -25,11 +27,12 @@ namespace Feng_Shui_Koi.API.Extentions
 
         private static string CreateConnectionString(IConfiguration configuration)
         {
-            return configuration["FengShuiKoiConnectionString"];
+            return configuration.GetValue<string>("FengShuiKoiConnectionString");
         }
 
         public static IServiceCollection AddServices(this IServiceCollection services, IConfiguration config)
         {
+            services.AddScoped<IUserService, UserService>();
             return services;
         }
 

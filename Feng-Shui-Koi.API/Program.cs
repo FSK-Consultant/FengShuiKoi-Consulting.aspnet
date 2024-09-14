@@ -14,6 +14,8 @@ builder.Services.AddDatabase();
 builder.Services.AddUnitOfWork();
 builder.Services.AddServices(builder.Configuration);
 // Learn more about configuring Swagger/OpenAPI at https://aka.ms/aspnetcore/swashbuckle
+builder.Services.AddAutoMapper(AppDomain.CurrentDomain.GetAssemblies());
+builder.Services.AddHttpContextAccessor();
 builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddConfigSwagger();
 var app = builder.Build();

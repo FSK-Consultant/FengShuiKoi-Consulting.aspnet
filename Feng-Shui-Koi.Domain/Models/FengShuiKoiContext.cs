@@ -47,7 +47,7 @@ public partial class FengShuiKoiContext : DbContext
     private string GetConnectionString()
     {
         IConfiguration config = new ConfigurationBuilder().AddEnvironmentVariables().Build();
-        var strConn = config["FengShuiKoiConnectionString"];
+        var strConn = config.GetValue<string>("FengShuiKoiConnectionString");
         if (string.IsNullOrEmpty(strConn))
         {
             throw new InvalidOperationException("Connection string is not configured.");
