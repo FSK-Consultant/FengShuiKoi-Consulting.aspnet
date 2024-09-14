@@ -1,36 +1,30 @@
+using Feng_Shui_Koi.API.Constants;
+using Feng_Shui_Koi.API.Extentions;
+using Feng_Shui_Koi.API.Middlewares;
 
-namespace Feng_Shui_Koi.API
+var builder = WebApplication.CreateBuilder(args);
+
+builder.Services.AddCors(options =>
 {
-    public class Program
-    {
-        public static void Main(string[] args)
-        {
-            var builder = WebApplication.CreateBuilder(args);
+    options.AddPolicy(name: CorsConstant.PolicyName,
+        policy => { policy.WithOrigins("*").AllowAnyHeader().AllowAnyMethod();});
+});
+builder.Services.AddControllers();
+builder.Services.AddDatabase();
+builder.Services.AddUnitOfWork();
+builder.Services.AddServices(builder.Configuration);
+// Learn more about configuring Swagger/OpenAPI at https://aka.ms/aspnetcore/swashbuckle
+builder.Services.AddAutoMapper(AppDomain.CurrentDomain.GetAssemblies());
+builder.Services.AddHttpContextAccessor();
+builder.Services.AddEndpointsApiExplorer();
+builder.Services.AddConfigSwagger();
+var app = builder.Build();
 
-            // Add services to the container.
+app.UseSwagger();
+app.UseSwaggerUI();
+app.UseMiddleware<ExceptionHandlingMiddleware>();
+app.UseCors(CorsConstant.PolicyName);
 
-            builder.Services.AddControllers();
-            // Learn more about configuring Swagger/OpenAPI at https://aka.ms/aspnetcore/swashbuckle
-            builder.Services.AddEndpointsApiExplorer();
-            builder.Services.AddSwaggerGen();
-
-            var app = builder.Build();
-
-            // Configure the HTTP request pipeline.
-            if (app.Environment.IsDevelopment())
-            {
-                app.UseSwagger();
-                app.UseSwaggerUI();
-            }
-
-            app.UseHttpsRedirection();
-
-            app.UseAuthorization();
-
-
-            app.MapControllers();
-
-            app.Run();
-        }
-    }
-}
+app.UseAuthorization();
+app.MapControllers();
+app.Run();

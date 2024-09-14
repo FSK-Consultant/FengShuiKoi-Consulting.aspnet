@@ -1,0 +1,21 @@
+﻿using System;
+using System.Collections.Generic;
+
+namespace Feng_Shui_Koi.Domain.Models;
+
+public partial class FengShui
+{
+    public Guid Id { get; set; }
+
+    public string Element { get; set; } = null!;
+
+    public string Direction { get; set; } = null!;
+
+    public string Color { get; set; } = null!;
+
+    public int LuckyNumber { get; set; }
+
+    public string? Description { get; set; }
+
+    public virtual ICollection<Consulting> Consultings { get; set; } = new List<Consulting>();
+}
