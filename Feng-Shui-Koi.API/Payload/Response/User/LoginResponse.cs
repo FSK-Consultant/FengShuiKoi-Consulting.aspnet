@@ -9,7 +9,7 @@ namespace Feng_Shui_Koi.API.Payload.Response
         public string AccessToken { get; set; }
         public Guid Id { get; set; }
         public string? FullName { get; set; }
-        public AccountStatus Status { get; set; }
+        public String Status { get; set; }
 
         public string? UrlImg { get; set; }
 
@@ -17,7 +17,7 @@ namespace Feng_Shui_Koi.API.Payload.Response
         {
             Id = id;
             FullName = fullname;
-            Status = EnumUtil.ParseEnum<AccountStatus>(status);
+            Status = status;
             UrlImg = urlImg;
         }
     }

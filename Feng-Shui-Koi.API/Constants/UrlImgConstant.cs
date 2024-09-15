@@ -1,0 +1,7 @@
+﻿namespace Feng_Shui_Koi.API.Constants
+{
+    public static class UrlImgConstant
+    {
+        public const string UrlDefaultImg = "https://firebasestorage.googleapis.com/v0/b/fengshuikoi.appspot.com/o/default_avatar.png?alt=media";
+    }
+}
