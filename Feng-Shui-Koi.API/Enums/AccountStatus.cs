@@ -2,7 +2,7 @@
 {
     public enum AccountStatus
     {
-        Active,
-        Inactive
+        active,
+        inactive
     }
 }

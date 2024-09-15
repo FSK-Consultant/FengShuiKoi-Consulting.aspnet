@@ -1,5 +1,6 @@
 ﻿using Feng_Shui_Koi.API.Payload.Reponse;
 using System.Net;
+using System.Text.Json;
 
 namespace Feng_Shui_Koi.API.Middlewares
 {
@@ -30,7 +31,12 @@ namespace Feng_Shui_Koi.API.Middlewares
             context.Response.ContentType = "application/json";
             var response = context.Response;
 
-            var errorResponse = new ErrorResponse() { TimeStamp = DateTime.UtcNow, Error = exception.Message };
+            var errorResponse = new ErrorResponse
+            {
+                TimeStamp = DateTime.UtcNow,
+                Error = exception.Message
+            };
+
             switch (exception)
             {
                 case BadHttpRequestException:
@@ -44,8 +50,10 @@ namespace Feng_Shui_Koi.API.Middlewares
                     _logger.LogError(exception.ToString());
                     break;
             }
-            var result = errorResponse.ToString();
+
+            var result = JsonSerializer.Serialize(errorResponse);
             await context.Response.WriteAsync(result);
         }
+
     }
 }

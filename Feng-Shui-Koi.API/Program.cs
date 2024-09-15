@@ -13,6 +13,7 @@ builder.Services.AddControllers();
 builder.Services.AddDatabase();
 builder.Services.AddUnitOfWork();
 builder.Services.AddServices(builder.Configuration);
+builder.Services.AddJwtValidation();
 // Learn more about configuring Swagger/OpenAPI at https://aka.ms/aspnetcore/swashbuckle
 builder.Services.AddAutoMapper(AppDomain.CurrentDomain.GetAssemblies());
 builder.Services.AddHttpContextAccessor();
@@ -20,11 +21,15 @@ builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddConfigSwagger();
 var app = builder.Build();
 
+app.UseMiddleware<ExceptionHandlingMiddleware>();
 app.UseSwagger();
 app.UseSwaggerUI();
-app.UseMiddleware<ExceptionHandlingMiddleware>();
-app.UseCors(CorsConstant.PolicyName);
 
+app.UseCors(CorsConstant.PolicyName);
+app.UseHttpsRedirection();
+app.UseAuthentication();
 app.UseAuthorization();
+
+
 app.MapControllers();
 app.Run();
