@@ -4,6 +4,9 @@ using Feng_Shui_Koi.API.Services.Interfaces;
 using Feng_Shui_Koi.Domain.Models;
 using Feng_Shui_Koi.Repository.Implements;
 using Feng_Shui_Koi.Repository.Interfaces;
+using FirebaseAdmin;
+using Google.Apis.Auth.OAuth2;
+using Google.Cloud.Storage.V1;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.IdentityModel.Tokens;
@@ -26,17 +29,32 @@ namespace Feng_Shui_Koi.API.Extentions
         {
             IConfiguration configuration = new ConfigurationBuilder()
                 .AddEnvironmentVariables().Build();
-            services.AddDbContext<FengShuiKoiContext>(options => options.UseSqlServer(CreateConnectionString(configuration)));
+            services.AddDbContext<FengShuiKoiContext>(options => options.UseSqlServer(configuration.GetValue<string>("FengShuiKoiConnectionString")));
             return services;
-        }
-
-        private static string CreateConnectionString(IConfiguration configuration)
-        {
-            return configuration.GetValue<string>("FengShuiKoiConnectionString");
         }
 
         public static IServiceCollection AddServices(this IServiceCollection services, IConfiguration config)
         {
+            string firebaseCred = "firebasekey.json";
+            var environment = Environment.GetEnvironmentVariable("ASPNETCORE_ENVIRONMENT");
+
+            if (environment == "Development")
+            {
+                firebaseCred = "firebasekey.json";
+            }
+            else
+            {
+                firebaseCred = "/etc/secrets/firebasekey.json";
+            }
+       
+            FirebaseApp.Create(new AppOptions()
+            {
+                Credential = GoogleCredential.FromFile(firebaseCred)
+            }, "[DEFAULT]");
+
+            var storageClient = StorageClient.Create(GoogleCredential.FromFile(firebaseCred));
+            services.AddSingleton(storageClient);
+            services.AddScoped<IFirebaseService, FirebaseService>();
             services.AddScoped<IUserService, UserService>();
             return services;
         }
@@ -69,11 +87,10 @@ namespace Feng_Shui_Koi.API.Extentions
                     new string[] { }
                 }
             });
-                options.MapType<TimeOnly>(() => new OpenApiSchema
+                options.MapType<IFormFile>(() => new OpenApiSchema
                 {
                     Type = "string",
-                    Format = "time",
-                    Example = OpenApiAnyFactory.CreateFromJson("\"13:45:42.0000000\"")
+                    Format = "binary"
                 });
             });
             return services;

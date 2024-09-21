@@ -26,7 +26,11 @@ app.UseSwagger();
 app.UseSwaggerUI();
 
 app.UseCors(CorsConstant.PolicyName);
-app.UseHttpsRedirection();
+if (app.Environment.IsDevelopment())
+{
+    app.UseHttpsRedirection();
+}
+
 app.UseAuthentication();
 app.UseAuthorization();
 

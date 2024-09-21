@@ -1,5 +1,6 @@
 ﻿using Feng_Shui_Koi.API.Constants;
 using Feng_Shui_Koi.API.Enums;
+using Feng_Shui_Koi.API.Payload.Request;
 using Feng_Shui_Koi.API.Payload.Request.User;
 using Feng_Shui_Koi.API.Payload.Response.User;
 using Feng_Shui_Koi.API.Services.Interfaces;
@@ -23,11 +24,16 @@ namespace Feng_Shui_Koi.API.Controllers
         public async Task<IActionResult> CreateUser([FromBody] CreateUserRequest createUserRequest)
         {
             var response = await _userService.CreateUser(createUserRequest);
-            return Ok(response);
+            if (response == null)
+            {
+                _logger.LogError($"Create new user failed with {createUserRequest.PhoneNumber}");
+                return Problem($"{MessageConstant.UserMessage.CreateUserFailed}: {createUserRequest.PhoneNumber}");
+            }
+            return CreatedAtAction(nameof(CreateUser), response);
         }
 
         [HttpGet(ApiEndPointConstant.User.UserEndpoint)]
-        [ProducesResponseType(typeof(CreateUserResponse), StatusCodes.Status200OK)]
+        [ProducesResponseType(typeof(GetUserResponse), StatusCodes.Status200OK)]
         [CustomAuthorize(RoleEnum.Admin, RoleEnum.User)]
         public async Task<IActionResult> GetUserById([FromRoute] Guid id)
         {
@@ -36,7 +42,7 @@ namespace Feng_Shui_Koi.API.Controllers
         }
 
         [HttpGet(ApiEndPointConstant.User.UsersEndpoint)]
-        [ProducesResponseType(typeof(IPaginate<CreateUserResponse>), StatusCodes.Status200OK)]
+        [ProducesResponseType(typeof(IPaginate<GetUserResponse>), StatusCodes.Status200OK)]
         [CustomAuthorize(RoleEnum.Admin)]
         public async Task<IActionResult> GetUsers([FromQuery] int page = 1, [FromQuery] int size = 10)
         {
@@ -44,12 +50,20 @@ namespace Feng_Shui_Koi.API.Controllers
             return Ok(response);
         }
 
-        [HttpPut(ApiEndPointConstant.User.UserEndpoint)]
-        [ProducesResponseType(typeof(CreateUserResponse), StatusCodes.Status200OK)]
+        [HttpPut(ApiEndPointConstant.User.UpdateInfoEndpoint)]
         [CustomAuthorize(RoleEnum.Admin, RoleEnum.User)]
         public async Task<IActionResult> UpdateUserInfo([FromRoute] Guid id, [FromBody] UpdateUserRequest updateUserRequest)
         {
             var response = await _userService.UpdateUserInfo(id, updateUserRequest);
+            return Ok(response);    
+
+        }
+
+        [HttpPut(ApiEndPointConstant.User.UpdateImgEndPoint)]
+        [CustomAuthorize(RoleEnum.Admin, RoleEnum.User)]
+        public async Task<IActionResult> UpdateUserImage([FromRoute] Guid id, IFormFile imgFile)
+        {
+            var response = await _userService.UpdateUserImage(id, imgFile);
             return Ok(response);
         }
         

@@ -1,6 +1,7 @@
 ﻿using AutoMapper;
 using Feng_Shui_Koi.API.Constants;
 using Feng_Shui_Koi.API.Enums;
+using Feng_Shui_Koi.API.Payload.Request;
 using Feng_Shui_Koi.API.Payload.Request.User;
 using Feng_Shui_Koi.API.Payload.Response;
 using Feng_Shui_Koi.API.Payload.Response.User;
@@ -16,8 +17,10 @@ namespace Feng_Shui_Koi.API.Services.Implements
 {
     public class UserService : BaseService<User>, IUserService
     {
-        public UserService(IUnitOfWork<FengShuiKoiContext> unitOfWork, ILogger<User> logger, IMapper mapper, IHttpContextAccessor httpContextAccessor) : base(unitOfWork, logger, mapper, httpContextAccessor)
+        private readonly IFirebaseService _firebaseService;
+        public UserService(IUnitOfWork<FengShuiKoiContext> unitOfWork, ILogger<User> logger, IMapper mapper, IHttpContextAccessor httpContextAccessor, IFirebaseService firebaseService) : base(unitOfWork, logger, mapper, httpContextAccessor)
         {
+            _firebaseService = firebaseService;
         }
 
         public async Task<LoginResponse> Login(LoginRequest loginRequest)
@@ -59,8 +62,11 @@ namespace Feng_Shui_Koi.API.Services.Implements
             newUser.FengShuiId = fengShui.Id;
             await _unitOfWork.GetRepository<User>().InsertAsync(newUser);
             bool isSuccessful = await _unitOfWork.CommitAsync() > 0;
-            if (!isSuccessful) throw new BadHttpRequestException(MessageConstant.UserMessage.CreateUserFail);
-            var userResponse = _mapper.Map<CreateUserResponse>(newUser);
+            CreateUserResponse userResponse = null;
+            if (isSuccessful)
+            {
+                userResponse = _mapper.Map<CreateUserResponse>(newUser);
+            }
             return userResponse;
         }
 
@@ -123,6 +129,23 @@ namespace Feng_Shui_Koi.API.Services.Implements
             _unitOfWork.GetRepository<User>().UpdateAsync(user);
             bool isSuccessful = await _unitOfWork.CommitAsync() > 0;
             return isSuccessful;
+        }
+
+        public async Task<string> UpdateUserImage(Guid id, IFormFile imageFile)
+        {
+            if (id == Guid.Empty) throw new BadHttpRequestException(MessageConstant.UserMessage.EmptyUserId);
+            if (imageFile == null || imageFile.Length <= 0) throw new BadHttpRequestException(MessageConstant.ImageMessage.InvalidImgFile);
+            User user = await _unitOfWork.GetRepository<User>().SingleOrDefaultAsync(predicate: x => x.Id.Equals(id));
+            if (user == null) throw new KeyNotFoundException(MessageConstant.UserMessage.UserNotFound);
+            var imageUrl = await _firebaseService.UploadImage(imageFile);
+            user.UrlImg = imageUrl;
+            _unitOfWork.GetRepository<User>().UpdateAsync(user);
+            bool isSuccessful = await _unitOfWork.CommitAsync() > 0;
+            if (!isSuccessful)
+            {
+                throw new Exception(MessageConstant.ImageMessage.UploadImgFailed);
+            }
+            return imageUrl;
         }
     }
 }
