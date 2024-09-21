@@ -1,6 +1,6 @@
 ﻿using System.ComponentModel.DataAnnotations;
 
-namespace Feng_Shui_Koi.API.Payload.Request.User
+namespace Feng_Shui_Koi.API.Payload.Request
 {
     public class LoginRequest
     {

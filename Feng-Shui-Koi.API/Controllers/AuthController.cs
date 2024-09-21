@@ -1,5 +1,5 @@
 ﻿using Feng_Shui_Koi.API.Constants;
-using Feng_Shui_Koi.API.Payload.Request.User;
+using Feng_Shui_Koi.API.Payload.Request;
 using Feng_Shui_Koi.API.Payload.Response;
 using Feng_Shui_Koi.API.Services.Interfaces;
 using Microsoft.AspNetCore.Mvc;
