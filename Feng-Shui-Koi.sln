@@ -3,11 +3,11 @@ Microsoft Visual Studio Solution File, Format Version 12.00
 # Visual Studio Version 17
 VisualStudioVersion = 17.10.34928.147
 MinimumVisualStudioVersion = 10.0.40219.1
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Feng-Shui-Koi.API", "Feng-Shui-Koi.API\Feng-Shui-Koi.API.csproj", "{42C10F51-E4ED-44D0-8F36-795ABAB21E92}"
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "Feng-Shui-Koi.API", "Feng-Shui-Koi.API\Feng-Shui-Koi.API.csproj", "{42C10F51-E4ED-44D0-8F36-795ABAB21E92}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Feng-Shui-Koi.Domain", "Feng-Shui-Koi.Domain\Feng-Shui-Koi.Domain.csproj", "{0A389E72-C0A0-4721-B5F1-39B10E12808E}"
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "Feng-Shui-Koi.Domain", "Feng-Shui-Koi.Domain\Feng-Shui-Koi.Domain.csproj", "{0A389E72-C0A0-4721-B5F1-39B10E12808E}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Feng-Shui-Koi.Repository", "Feng-Shui-Koi.Repository\Feng-Shui-Koi.Repository.csproj", "{0D0FC3A7-14CC-46B1-B824-A823F723D719}"
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "Feng-Shui-Koi.Repository", "Feng-Shui-Koi.Repository\Feng-Shui-Koi.Repository.csproj", "{0D0FC3A7-14CC-46B1-B824-A823F723D719}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution

@@ -3,7 +3,7 @@ using System.Collections.Generic;
 
 namespace Feng_Shui_Koi.Domain.Models;
 
-public partial class PaymendPlan
+public partial class PaymentPlan
 {
     public Guid Id { get; set; }
 
@@ -17,5 +17,7 @@ public partial class PaymendPlan
 
     public DateOnly? UpdateAt { get; set; }
 
-    public virtual ICollection<Post> Posts { get; set; } = new List<Post>();
+    public int ExpiredDay { get; set; }
+
+    public virtual ICollection<Advertising> Advertisings { get; set; } = new List<Advertising>();
 }

@@ -1,7 +1,6 @@
 ﻿using Feng_Shui_Koi.API.Constants;
 using Feng_Shui_Koi.API.Enums;
 using Feng_Shui_Koi.API.Payload.Request.User;
-using Feng_Shui_Koi.API.Payload.Response;
 using Feng_Shui_Koi.API.Payload.Response.User;
 using Feng_Shui_Koi.API.Services.Interfaces;
 using Feng_Shui_Koi.API.Validators;
@@ -19,16 +18,8 @@ namespace Feng_Shui_Koi.API.Controllers
             _userService = userService;
         }
 
-        [HttpPost(ApiEndPointConstant.User.UserLoginEnpoint)]
-        [ProducesResponseType(typeof(LoginResponse), StatusCodes.Status200OK)]
-        public async Task<IActionResult> LoginUser([FromBody] LoginRequest loginRequest)
-        {
-            var response = await _userService.LoginUser(loginRequest);
-            return Ok(response);
-        }
-
         [HttpPost(ApiEndPointConstant.User.UsersEndpoint)]
-        [ProducesResponseType(typeof(UserResponse), StatusCodes.Status200OK)]
+        [ProducesResponseType(typeof(CreateUserResponse), StatusCodes.Status200OK)]
         public async Task<IActionResult> CreateUser([FromBody] CreateUserRequest createUserRequest)
         {
             var response = await _userService.CreateUser(createUserRequest);
@@ -36,8 +27,8 @@ namespace Feng_Shui_Koi.API.Controllers
         }
 
         [HttpGet(ApiEndPointConstant.User.UserEndpoint)]
-        [ProducesResponseType(typeof(UserResponse), StatusCodes.Status200OK)]
-        [CustomAuthorize(RoleEnum.admin, RoleEnum.user)]
+        [ProducesResponseType(typeof(CreateUserResponse), StatusCodes.Status200OK)]
+        [CustomAuthorize(RoleEnum.Admin, RoleEnum.User)]
         public async Task<IActionResult> GetUserById([FromRoute] Guid id)
         {
             var response = await _userService.GetUserById(id);
@@ -45,8 +36,8 @@ namespace Feng_Shui_Koi.API.Controllers
         }
 
         [HttpGet(ApiEndPointConstant.User.UsersEndpoint)]
-        [ProducesResponseType(typeof(IPaginate<UserResponse>), StatusCodes.Status200OK)]
-        [CustomAuthorize(RoleEnum.admin)]
+        [ProducesResponseType(typeof(IPaginate<CreateUserResponse>), StatusCodes.Status200OK)]
+        [CustomAuthorize(RoleEnum.Admin)]
         public async Task<IActionResult> GetUsers([FromQuery] int page = 1, [FromQuery] int size = 10)
         {
             var response = await _userService.GetUsers(page, size);
@@ -54,8 +45,8 @@ namespace Feng_Shui_Koi.API.Controllers
         }
 
         [HttpPut(ApiEndPointConstant.User.UserEndpoint)]
-        [ProducesResponseType(typeof(UserResponse), StatusCodes.Status200OK)]
-        [CustomAuthorize(RoleEnum.admin, RoleEnum.user)]
+        [ProducesResponseType(typeof(CreateUserResponse), StatusCodes.Status200OK)]
+        [CustomAuthorize(RoleEnum.Admin, RoleEnum.User)]
         public async Task<IActionResult> UpdateUserInfo([FromRoute] Guid id, [FromBody] UpdateUserRequest updateUserRequest)
         {
             var response = await _userService.UpdateUserInfo(id, updateUserRequest);

@@ -13,11 +13,11 @@ public partial class Transaction
 
     public string? Description { get; set; }
 
-    public Guid PostId { get; set; }
-
     public string PaymentMethod { get; set; } = null!;
 
     public int Amount { get; set; }
 
-    public virtual Post Post { get; set; } = null!;
+    public Guid AdvertisingId { get; set; }
+
+    public virtual Advertising Advertising { get; set; } = null!;
 }

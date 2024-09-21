@@ -26,7 +26,7 @@ namespace Feng_Shui_Koi.API.Utils
         {
             new Claim(JwtRegisteredClaimNames.Jti, Guid.NewGuid().ToString()),
             new Claim(JwtRegisteredClaimNames.Sub, user.PhoneNumber.ToString()),
-            new Claim(ClaimTypes.Role, "user"),
+            new Claim(ClaimTypes.Role, user.Role),
         };
             if (guidClaim != null) claims.Add(new Claim(guidClaim.Item1, guidClaim.Item2.ToString()));
             var expires = DateTime.Now.AddHours(6);

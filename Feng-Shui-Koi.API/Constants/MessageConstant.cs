@@ -8,12 +8,17 @@
             public const string DeactivatedAccount = "Tài khoản đang bị vô hiệu hoá";
         }
 
-        public static class User
+        public static class UserMessage
         {
             public const string PhoneNumberAlreadyExist = "Số điện thoại đã tồn tại";
             public const string CreateUserFail = "Tạo tài khoản thất bại";
             public const string EmptyUserId = "User id bị trống";
-            public const string UserNotFound = "Không tìm thấy người dùng nào khớp với id";
+            public const string UserNotFound = "Không tìm thấy người dùng";
+        }
+        public static class FengShuiMessage
+        {
+            public const string InvalidLifePathNumber = "Số bản mệnh không hợp lệ";
+            public const string FengShuiNotFound = "Không tìm thấy bản mệnh";
         }
     }
 }
