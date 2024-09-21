@@ -1,6 +1,6 @@
 ﻿namespace Feng_Shui_Koi.API.Payload.Response.User
 {
-    public class UserResponse
+    public class GetUserResponse
     {
         public Guid Id { get; set; }
 
@@ -14,10 +14,14 @@
 
         public string? UrlImg { get; set; }
 
-        public string Status { get; set; } = null!;
+        public string Status { get; set; }
 
         public string? Gender { get; set; }
 
-        public string PhoneNumber { get; set; } = null!;
+        public string PhoneNumber { get; set; }
+
+        public string Birthdate { get; set; }
+        public string FengShui { get; set; }
+        public string Role { get; set; }
     }
 }

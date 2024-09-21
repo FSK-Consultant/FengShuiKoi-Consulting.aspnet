@@ -1,7 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
 using Microsoft.EntityFrameworkCore;
-using Microsoft.Extensions.Configuration;
 
 namespace Feng_Shui_Koi.Domain.Models;
 
@@ -16,9 +15,9 @@ public partial class FengShuiKoiContext : DbContext
     {
     }
 
-    public virtual DbSet<AdminAccount> AdminAccounts { get; set; }
+    public virtual DbSet<Advertising> Advertisings { get; set; }
 
-    public virtual DbSet<Approve> Approves { get; set; }
+    public virtual DbSet<Blog> Blogs { get; set; }
 
     public virtual DbSet<Consulting> Consultings { get; set; }
 
@@ -28,81 +27,68 @@ public partial class FengShuiKoiContext : DbContext
 
     public virtual DbSet<Fish> Fish { get; set; }
 
+    public virtual DbSet<Harmony> Harmonies { get; set; }
+
     public virtual DbSet<ItemType> ItemTypes { get; set; }
 
-    public virtual DbSet<PaymendPlan> PaymendPlans { get; set; }
+    public virtual DbSet<PaymentPlan> PaymentPlans { get; set; }
 
     public virtual DbSet<Pond> Ponds { get; set; }
-
-    public virtual DbSet<Post> Posts { get; set; }
-
-    public virtual DbSet<PostHistory> PostHistories { get; set; }
-
-    public virtual DbSet<Role> Roles { get; set; }
 
     public virtual DbSet<Transaction> Transactions { get; set; }
 
     public virtual DbSet<User> Users { get; set; }
 
-    private string GetConnectionString()
-    {
-        IConfiguration config = new ConfigurationBuilder().AddEnvironmentVariables().Build();
-        var strConn = config.GetValue<string>("FengShuiKoiConnectionString");
-        if (string.IsNullOrEmpty(strConn))
-        {
-            throw new InvalidOperationException("Connection string is not configured.");
-        }
-        return strConn;
-    }
     protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
-        => optionsBuilder.UseSqlServer(GetConnectionString());
+#warning To protect potentially sensitive information in your connection string, you should move it out of source code. You can avoid scaffolding the connection string by using the Name= syntax to read it from configuration - see https://go.microsoft.com/fwlink/?linkid=2131148. For more guidance on storing connection strings, see https://go.microsoft.com/fwlink/?LinkId=723263.
+        => optionsBuilder.UseSqlServer(" server =120.72.85.82,9033; database = FengShuiKoi;uid=sa;pwd=f0^wyhMfl*25;TrustServerCertificate=true");
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
-        modelBuilder.Entity<AdminAccount>(entity =>
+        modelBuilder.Entity<Advertising>(entity =>
         {
-            entity.ToTable("AdminAccount");
-
-            entity.Property(e => e.Id).ValueGeneratedNever();
-            entity.Property(e => e.FullName)
-                .HasMaxLength(50)
-                .IsUnicode(false);
-            entity.Property(e => e.Password).IsUnicode(false);
-            entity.Property(e => e.Status)
-                .HasMaxLength(20)
-                .IsUnicode(false);
-            entity.Property(e => e.Username)
-                .HasMaxLength(20)
-                .IsUnicode(false);
-
-            entity.HasOne(d => d.Role).WithMany(p => p.AdminAccounts)
-                .HasForeignKey(d => d.RoleId)
-                .OnDelete(DeleteBehavior.ClientSetNull)
-                .HasConstraintName("FK_AdminAccount_Role");
-        });
-
-        modelBuilder.Entity<Approve>(entity =>
-        {
-            entity.ToTable("Approve");
+            entity.ToTable("Advertising");
 
             entity.Property(e => e.Id).ValueGeneratedNever();
             entity.Property(e => e.CreateAt).HasColumnType("datetime");
             entity.Property(e => e.Description)
                 .HasMaxLength(255)
                 .IsUnicode(false);
-            entity.Property(e => e.Status)
-                .HasMaxLength(20)
+            entity.Property(e => e.ExpiredAt).HasColumnType("datetime");
+            entity.Property(e => e.UpdateAt).HasColumnType("datetime");
+            entity.Property(e => e.UrlImg)
+                .HasMaxLength(50)
                 .IsUnicode(false);
 
-            entity.HasOne(d => d.AdminAccount).WithMany(p => p.Approves)
-                .HasForeignKey(d => d.AdminAccountId)
+            entity.HasOne(d => d.PaymentPlan).WithMany(p => p.Advertisings)
+                .HasForeignKey(d => d.PaymentPlanId)
                 .OnDelete(DeleteBehavior.ClientSetNull)
-                .HasConstraintName("FK_Approve_AdminAccount");
+                .HasConstraintName("FK_Advertising_PaymendPlan");
 
-            entity.HasOne(d => d.Post).WithMany(p => p.Approves)
-                .HasForeignKey(d => d.PostId)
+            entity.HasOne(d => d.User).WithMany(p => p.Advertisings)
+                .HasForeignKey(d => d.UserId)
                 .OnDelete(DeleteBehavior.ClientSetNull)
-                .HasConstraintName("FK_Approve_Post");
+                .HasConstraintName("FK_Advertising_User");
+        });
+
+        modelBuilder.Entity<Blog>(entity =>
+        {
+            entity.ToTable("Blog");
+
+            entity.Property(e => e.Id).ValueGeneratedNever();
+            entity.Property(e => e.CreateAt).HasColumnType("datetime");
+            entity.Property(e => e.Description)
+                .HasMaxLength(255)
+                .IsUnicode(false);
+            entity.Property(e => e.UpdateAt).HasColumnType("datetime");
+            entity.Property(e => e.UrlImg)
+                .HasMaxLength(255)
+                .IsUnicode(false);
+
+            entity.HasOne(d => d.User).WithMany(p => p.Blogs)
+                .HasForeignKey(d => d.UserId)
+                .OnDelete(DeleteBehavior.ClientSetNull)
+                .HasConstraintName("FK_Blog_User");
         });
 
         modelBuilder.Entity<Consulting>(entity =>
@@ -110,18 +96,14 @@ public partial class FengShuiKoiContext : DbContext
             entity.ToTable("Consulting");
 
             entity.Property(e => e.Id).ValueGeneratedNever();
-            entity.Property(e => e.CreateAt).HasColumnType("datetime");
-            entity.Property(e => e.Description).IsUnicode(false);
+            entity.Property(e => e.Description)
+                .HasMaxLength(255)
+                .IsUnicode(false);
 
             entity.HasOne(d => d.FengShui).WithMany(p => p.Consultings)
                 .HasForeignKey(d => d.FengShuiId)
                 .OnDelete(DeleteBehavior.ClientSetNull)
                 .HasConstraintName("FK_Consulting_FengShui");
-
-            entity.HasOne(d => d.User).WithMany(p => p.Consultings)
-                .HasForeignKey(d => d.UserId)
-                .OnDelete(DeleteBehavior.ClientSetNull)
-                .HasConstraintName("FK_Consulting_User");
         });
 
         modelBuilder.Entity<ConsultingDetail>(entity =>
@@ -129,11 +111,19 @@ public partial class FengShuiKoiContext : DbContext
             entity.ToTable("ConsultingDetail");
 
             entity.Property(e => e.Id).ValueGeneratedNever();
+            entity.Property(e => e.ItemType)
+                .HasMaxLength(50)
+                .IsUnicode(false);
 
             entity.HasOne(d => d.Consulting).WithMany(p => p.ConsultingDetails)
                 .HasForeignKey(d => d.ConsultingId)
                 .OnDelete(DeleteBehavior.ClientSetNull)
                 .HasConstraintName("FK_ConsultingDetail_Consulting");
+
+            entity.HasOne(d => d.Item).WithMany(p => p.ConsultingDetails)
+                .HasForeignKey(d => d.ItemId)
+                .OnDelete(DeleteBehavior.ClientSetNull)
+                .HasConstraintName("FK_ConsultingDetail_ItemType");
         });
 
         modelBuilder.Entity<FengShui>(entity =>
@@ -144,7 +134,9 @@ public partial class FengShuiKoiContext : DbContext
             entity.Property(e => e.Color)
                 .HasMaxLength(20)
                 .IsUnicode(false);
-            entity.Property(e => e.Description).IsUnicode(false);
+            entity.Property(e => e.Description)
+                .HasMaxLength(50)
+                .IsUnicode(false);
             entity.Property(e => e.Direction)
                 .HasMaxLength(50)
                 .IsUnicode(false);
@@ -162,13 +154,38 @@ public partial class FengShuiKoiContext : DbContext
             entity.Property(e => e.Description)
                 .HasMaxLength(255)
                 .IsUnicode(false);
-            entity.Property(e => e.Specie)
+            entity.Property(e => e.Name)
                 .HasMaxLength(50)
                 .IsUnicode(false);
+            entity.Property(e => e.Size)
+                .HasMaxLength(20)
+                .IsUnicode(false);
+            entity.Property(e => e.UrlImg).IsUnicode(false);
 
             entity.HasOne(d => d.ItemType).WithMany(p => p.Fish)
                 .HasForeignKey(d => d.ItemTypeId)
+                .OnDelete(DeleteBehavior.ClientSetNull)
                 .HasConstraintName("FK_Fish_ItemType");
+        });
+
+        modelBuilder.Entity<Harmony>(entity =>
+        {
+            entity.ToTable("Harmony");
+
+            entity.Property(e => e.Id).ValueGeneratedNever();
+            entity.Property(e => e.Description)
+                .HasMaxLength(255)
+                .IsUnicode(false);
+
+            entity.HasOne(d => d.Fish).WithMany(p => p.Harmonies)
+                .HasForeignKey(d => d.FishId)
+                .OnDelete(DeleteBehavior.ClientSetNull)
+                .HasConstraintName("FK_Harmony_Fish");
+
+            entity.HasOne(d => d.Pond).WithMany(p => p.Harmonies)
+                .HasForeignKey(d => d.PondId)
+                .OnDelete(DeleteBehavior.ClientSetNull)
+                .HasConstraintName("FK_Harmony_Pond");
         });
 
         modelBuilder.Entity<ItemType>(entity =>
@@ -180,16 +197,15 @@ public partial class FengShuiKoiContext : DbContext
                 .HasMaxLength(255)
                 .IsUnicode(false);
             entity.Property(e => e.Name)
-                .HasMaxLength(30)
-                .IsUnicode(false);
-            entity.Property(e => e.UrlImg)
-                .HasMaxLength(255)
+                .HasMaxLength(20)
                 .IsUnicode(false);
         });
 
-        modelBuilder.Entity<PaymendPlan>(entity =>
+        modelBuilder.Entity<PaymentPlan>(entity =>
         {
-            entity.ToTable("PaymendPlan");
+            entity.HasKey(e => e.Id).HasName("PK_PaymendPlan");
+
+            entity.ToTable("PaymentPlan");
 
             entity.Property(e => e.Id).ValueGeneratedNever();
             entity.Property(e => e.CreateAt).HasColumnType("datetime");
@@ -210,8 +226,12 @@ public partial class FengShuiKoiContext : DbContext
                 .HasMaxLength(255)
                 .IsUnicode(false);
             entity.Property(e => e.Material)
-                .HasMaxLength(20)
+                .HasMaxLength(50)
                 .IsUnicode(false);
+            entity.Property(e => e.Shape)
+                .HasMaxLength(50)
+                .IsUnicode(false);
+            entity.Property(e => e.UrlImg).IsUnicode(false);
             entity.Property(e => e.WaterLevel)
                 .HasMaxLength(20)
                 .IsUnicode(false);
@@ -220,67 +240,6 @@ public partial class FengShuiKoiContext : DbContext
                 .HasForeignKey(d => d.ItemTypeId)
                 .OnDelete(DeleteBehavior.ClientSetNull)
                 .HasConstraintName("FK_Pond_ItemType");
-        });
-
-        modelBuilder.Entity<Post>(entity =>
-        {
-            entity.ToTable("Post");
-
-            entity.Property(e => e.Id).ValueGeneratedNever();
-            entity.Property(e => e.CreateAt).HasColumnType("datetime");
-            entity.Property(e => e.Description).IsUnicode(false);
-            entity.Property(e => e.Topic)
-                .HasMaxLength(255)
-                .IsUnicode(false);
-            entity.Property(e => e.UpdateAt).HasColumnType("datetime");
-            entity.Property(e => e.UrlImg).IsUnicode(false);
-
-            entity.HasOne(d => d.ItemType).WithMany(p => p.Posts)
-                .HasForeignKey(d => d.ItemTypeId)
-                .OnDelete(DeleteBehavior.ClientSetNull)
-                .HasConstraintName("FK_Post_ItemType");
-
-            entity.HasOne(d => d.PaymentPlan).WithMany(p => p.Posts)
-                .HasForeignKey(d => d.PaymentPlanId)
-                .OnDelete(DeleteBehavior.ClientSetNull)
-                .HasConstraintName("FK_Post_PaymendPlan");
-
-            entity.HasOne(d => d.User).WithMany(p => p.Posts)
-                .HasForeignKey(d => d.UserId)
-                .OnDelete(DeleteBehavior.ClientSetNull)
-                .HasConstraintName("FK_Post_User");
-        });
-
-        modelBuilder.Entity<PostHistory>(entity =>
-        {
-            entity.ToTable("PostHistory");
-
-            entity.Property(e => e.Id).ValueGeneratedNever();
-            entity.Property(e => e.CreateAt).HasColumnType("datetime");
-            entity.Property(e => e.Description)
-                .HasMaxLength(10)
-                .IsFixedLength();
-            entity.Property(e => e.Status)
-                .HasMaxLength(20)
-                .IsUnicode(false);
-
-            entity.HasOne(d => d.Post).WithMany(p => p.PostHistories)
-                .HasForeignKey(d => d.PostId)
-                .OnDelete(DeleteBehavior.ClientSetNull)
-                .HasConstraintName("FK_PostHistory_Post");
-        });
-
-        modelBuilder.Entity<Role>(entity =>
-        {
-            entity.ToTable("Role");
-
-            entity.Property(e => e.Id).ValueGeneratedNever();
-            entity.Property(e => e.Desccription)
-                .HasMaxLength(50)
-                .IsUnicode(false);
-            entity.Property(e => e.RoleName)
-                .HasMaxLength(50)
-                .IsUnicode(false);
         });
 
         modelBuilder.Entity<Transaction>(entity =>
@@ -299,10 +258,10 @@ public partial class FengShuiKoiContext : DbContext
                 .HasMaxLength(20)
                 .IsUnicode(false);
 
-            entity.HasOne(d => d.Post).WithMany(p => p.Transactions)
-                .HasForeignKey(d => d.PostId)
+            entity.HasOne(d => d.Advertising).WithMany(p => p.Transactions)
+                .HasForeignKey(d => d.AdvertisingId)
                 .OnDelete(DeleteBehavior.ClientSetNull)
-                .HasConstraintName("FK_Transaction_Post");
+                .HasConstraintName("FK_Transaction_Advertising");
         });
 
         modelBuilder.Entity<User>(entity =>
@@ -320,15 +279,25 @@ public partial class FengShuiKoiContext : DbContext
             entity.Property(e => e.Gender)
                 .HasMaxLength(10)
                 .IsUnicode(false);
-            entity.Property(e => e.Password).IsUnicode(false);
+            entity.Property(e => e.Password)
+                .HasMaxLength(64)
+                .IsUnicode(false);
             entity.Property(e => e.PhoneNumber)
                 .HasMaxLength(20)
+                .IsUnicode(false);
+            entity.Property(e => e.Role)
+                .HasMaxLength(10)
                 .IsUnicode(false);
             entity.Property(e => e.Status)
                 .HasMaxLength(20)
                 .IsUnicode(false);
             entity.Property(e => e.UpdateAt).HasColumnType("datetime");
             entity.Property(e => e.UrlImg).IsUnicode(false);
+
+            entity.HasOne(d => d.FengShui).WithMany(p => p.Users)
+                .HasForeignKey(d => d.FengShuiId)
+                .OnDelete(DeleteBehavior.ClientSetNull)
+                .HasConstraintName("FK_User_FengShui");
         });
 
         OnModelCreatingPartial(modelBuilder);

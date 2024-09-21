@@ -20,7 +20,6 @@
         {
             public const string UsersEndpoint = ApiEndpoint + "/users";
             public const string UserEndpoint = UsersEndpoint + "/{id}";
-            public const string UserLoginEnpoint = UsersEndpoint + "/login";
         }
     }
 }

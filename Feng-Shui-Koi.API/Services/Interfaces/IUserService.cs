@@ -7,11 +7,10 @@ namespace Feng_Shui_Koi.API.Services.Interfaces
 {
     public interface IUserService
     {
-        Task<LoginResponse> LoginUser(LoginRequest loginRequest);
-        Task<UserResponse> CreateUser(CreateUserRequest createUserRequest);
-        Task<UserResponse> GetUserById(Guid id);
-
-        Task<IPaginate<UserResponse>> GetUsers(int page, int size);
+        Task<LoginResponse> Login(LoginRequest loginRequest);
+        Task<CreateUserResponse> CreateUser(CreateUserRequest createUserRequest);
+        Task<GetUserResponse> GetUserById(Guid id);
+        Task<IPaginate<GetUserResponse>> GetUsers(int page, int size);
         Task<bool> UpdateUserInfo(Guid id, UpdateUserRequest updateUserRequest);
     }
 }

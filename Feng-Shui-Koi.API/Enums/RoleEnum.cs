@@ -2,8 +2,8 @@
 {
     public enum RoleEnum
     {
-        admin,
-        staff,
-        user
+        Admin,
+        Staff,
+        User
     }
 }

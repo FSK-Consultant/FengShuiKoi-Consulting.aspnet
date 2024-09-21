@@ -10,15 +10,16 @@ namespace Feng_Shui_Koi.API.Payload.Response
         public Guid Id { get; set; }
         public string? FullName { get; set; }
         public String Status { get; set; }
-
         public string? UrlImg { get; set; }
+        public string Role { get; set; }
 
-        public LoginResponse(Guid id, string? fullname, string status, string? urlImg)
+        public LoginResponse(Guid id, string? fullname, string status, string? urlImg, string role)
         {
             Id = id;
             FullName = fullname;
             Status = status;
             UrlImg = urlImg;
+            Role = role;
         }
     }
 }
