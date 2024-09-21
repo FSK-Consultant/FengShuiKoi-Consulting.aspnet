@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.Configuration;
 
 namespace Feng_Shui_Koi.Domain.Models;
 
@@ -39,9 +40,18 @@ public partial class FengShuiKoiContext : DbContext
 
     public virtual DbSet<User> Users { get; set; }
 
+    private string GetConnectionString()
+    {
+        IConfiguration config = new ConfigurationBuilder().AddEnvironmentVariables().Build();
+        var strConn = config.GetValue<string>("FengShuiKoiConnectionString");
+        if (string.IsNullOrEmpty(strConn))
+        {
+            throw new InvalidOperationException("Connection string is not configured.");
+        }
+        return strConn;
+    }
     protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
-#warning To protect potentially sensitive information in your connection string, you should move it out of source code. You can avoid scaffolding the connection string by using the Name= syntax to read it from configuration - see https://go.microsoft.com/fwlink/?linkid=2131148. For more guidance on storing connection strings, see https://go.microsoft.com/fwlink/?LinkId=723263.
-        => optionsBuilder.UseSqlServer(" server =120.72.85.82,9033; database = FengShuiKoi;uid=sa;pwd=f0^wyhMfl*25;TrustServerCertificate=true");
+        => optionsBuilder.UseSqlServer(GetConnectionString());
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
