@@ -29,5 +29,13 @@
             public const string BlogsEndpoint = ApiEndpoint + "/blogs";
             public const string BlogEndpoint = BlogsEndpoint + "/{id}";
         }
+        public static class Fish
+        {
+            public const string FishEndpoint = ApiEndpoint + "/fish";
+            public const string FishesEndpoint = FishEndpoint + "/{id}";
+            public const string UpdateInfoEndpoint = FishesEndpoint + "/info";
+            public const string updateImgEndpoint = FishesEndpoint + "/image";
+
+        }
     }
 }

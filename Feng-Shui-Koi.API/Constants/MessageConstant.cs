@@ -38,5 +38,12 @@
         {
             public const string LifePathNotFound = "Không tìm thấy con đường số";
         }
+
+        public static class FishMessage
+        {
+            public const string CreateFishFailed = "Tạo cá thất bại";
+            public const string EmptyFishId = "Fish id bị trống";
+            public const string FishNotFound = "Không tìm thấy cá";
+        }
     }
 }
