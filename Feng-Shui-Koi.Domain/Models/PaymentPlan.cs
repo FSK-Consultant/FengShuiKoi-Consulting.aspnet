@@ -15,7 +15,7 @@ public partial class PaymentPlan
 
     public DateTime? CreateAt { get; set; }
 
-    public DateOnly? UpdateAt { get; set; }
+    public DateTime? UpdateAt { get; set; }
 
     public int ExpiredDay { get; set; }
 

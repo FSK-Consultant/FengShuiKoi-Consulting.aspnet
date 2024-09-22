@@ -22,6 +22,12 @@
             public const string UserEndpoint = UsersEndpoint + "/{id}";
             public const string UpdateInfoEndpoint = UserEndpoint + "/info";
             public const string UpdateImgEndPoint = UserEndpoint + "/image";
+            public const string BlogsOfUserEndPoint = UserEndpoint + "/blogs";
+        }
+        public static class Blog
+        {
+            public const string BlogsEndpoint = ApiEndpoint + "/blogs";
+            public const string BlogEndpoint = BlogsEndpoint + "/{id}";
         }
     }
 }

@@ -22,10 +22,21 @@
             public const string EmptyUserId = "User id bị trống";
             public const string UserNotFound = "Không tìm thấy người dùng";
         }
+        public static class BlogMessage
+        {
+            public const string EmptyBlogId = "Blog id bị trống";
+            public const string CreateBlogFailed = "Tạo bài viết thất bại";
+            public const string BlogNotFound = "Không tìm thấy bài viết";
+
+        }
         public static class FengShuiMessage
         {
-            public const string InvalidLifePathNumber = "Số bản mệnh không hợp lệ";
             public const string FengShuiNotFound = "Không tìm thấy bản mệnh";
+        }
+
+        public static class LifePathMessage
+        {
+            public const string LifePathNotFound = "Không tìm thấy con đường số";
         }
     }
 }

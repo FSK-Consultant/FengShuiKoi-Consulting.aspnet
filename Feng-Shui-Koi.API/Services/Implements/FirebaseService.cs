@@ -1,8 +1,6 @@
 ﻿using Feng_Shui_Koi.API.Constants;
 using Feng_Shui_Koi.API.Services.Interfaces;
 using FirebaseAdmin;
-using FirebaseAdmin.Auth;
-using FirebaseAdmin.Messaging;
 using Google.Cloud.Storage.V1;
 
 namespace Feng_Shui_Koi.API.Services.Implements

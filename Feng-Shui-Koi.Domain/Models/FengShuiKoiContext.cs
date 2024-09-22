@@ -32,6 +32,8 @@ public partial class FengShuiKoiContext : DbContext
 
     public virtual DbSet<ItemType> ItemTypes { get; set; }
 
+    public virtual DbSet<LifePath> LifePaths { get; set; }
+
     public virtual DbSet<PaymentPlan> PaymentPlans { get; set; }
 
     public virtual DbSet<Pond> Ponds { get; set; }
@@ -61,14 +63,13 @@ public partial class FengShuiKoiContext : DbContext
 
             entity.Property(e => e.Id).ValueGeneratedNever();
             entity.Property(e => e.CreateAt).HasColumnType("datetime");
-            entity.Property(e => e.Description)
-                .HasMaxLength(255)
-                .IsUnicode(false);
+            entity.Property(e => e.Description).IsUnicode(false);
             entity.Property(e => e.ExpiredAt).HasColumnType("datetime");
-            entity.Property(e => e.UpdateAt).HasColumnType("datetime");
-            entity.Property(e => e.UrlImg)
-                .HasMaxLength(50)
+            entity.Property(e => e.Status)
+                .HasMaxLength(20)
                 .IsUnicode(false);
+            entity.Property(e => e.UpdateAt).HasColumnType("datetime");
+            entity.Property(e => e.UrlImg).IsUnicode(false);
 
             entity.HasOne(d => d.PaymentPlan).WithMany(p => p.Advertisings)
                 .HasForeignKey(d => d.PaymentPlanId)
@@ -87,13 +88,15 @@ public partial class FengShuiKoiContext : DbContext
 
             entity.Property(e => e.Id).ValueGeneratedNever();
             entity.Property(e => e.CreateAt).HasColumnType("datetime");
-            entity.Property(e => e.Description)
+            entity.Property(e => e.Description).IsUnicode(false);
+            entity.Property(e => e.Status)
+                .HasMaxLength(20)
+                .IsUnicode(false);
+            entity.Property(e => e.Title)
                 .HasMaxLength(255)
                 .IsUnicode(false);
             entity.Property(e => e.UpdateAt).HasColumnType("datetime");
-            entity.Property(e => e.UrlImg)
-                .HasMaxLength(255)
-                .IsUnicode(false);
+            entity.Property(e => e.UrlImg).IsUnicode(false);
 
             entity.HasOne(d => d.User).WithMany(p => p.Blogs)
                 .HasForeignKey(d => d.UserId)
@@ -106,9 +109,7 @@ public partial class FengShuiKoiContext : DbContext
             entity.ToTable("Consulting");
 
             entity.Property(e => e.Id).ValueGeneratedNever();
-            entity.Property(e => e.Description)
-                .HasMaxLength(255)
-                .IsUnicode(false);
+            entity.Property(e => e.Description).IsUnicode(false);
 
             entity.HasOne(d => d.FengShui).WithMany(p => p.Consultings)
                 .HasForeignKey(d => d.FengShuiId)
@@ -144,9 +145,7 @@ public partial class FengShuiKoiContext : DbContext
             entity.Property(e => e.Color)
                 .HasMaxLength(20)
                 .IsUnicode(false);
-            entity.Property(e => e.Description)
-                .HasMaxLength(50)
-                .IsUnicode(false);
+            entity.Property(e => e.Description).IsUnicode(false);
             entity.Property(e => e.Direction)
                 .HasMaxLength(50)
                 .IsUnicode(false);
@@ -211,6 +210,18 @@ public partial class FengShuiKoiContext : DbContext
                 .IsUnicode(false);
         });
 
+        modelBuilder.Entity<LifePath>(entity =>
+        {
+            entity.ToTable("LifePath");
+
+            entity.Property(e => e.Id).ValueGeneratedNever();
+
+            entity.HasOne(d => d.FengShui).WithMany(p => p.LifePaths)
+                .HasForeignKey(d => d.FengShuiId)
+                .OnDelete(DeleteBehavior.ClientSetNull)
+                .HasConstraintName("FK_LifePath_FengShui");
+        });
+
         modelBuilder.Entity<PaymentPlan>(entity =>
         {
             entity.HasKey(e => e.Id).HasName("PK_PaymendPlan");
@@ -225,6 +236,7 @@ public partial class FengShuiKoiContext : DbContext
             entity.Property(e => e.Status)
                 .HasMaxLength(10)
                 .IsUnicode(false);
+            entity.Property(e => e.UpdateAt).HasColumnType("datetime");
         });
 
         modelBuilder.Entity<Pond>(entity =>
@@ -257,6 +269,7 @@ public partial class FengShuiKoiContext : DbContext
             entity.ToTable("Transaction");
 
             entity.Property(e => e.Id).ValueGeneratedNever();
+            entity.Property(e => e.Amount).HasColumnType("decimal(18, 0)");
             entity.Property(e => e.CreateAt).HasColumnType("datetime");
             entity.Property(e => e.Description)
                 .HasMaxLength(255)

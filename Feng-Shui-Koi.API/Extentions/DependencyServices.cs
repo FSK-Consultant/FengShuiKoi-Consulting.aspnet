@@ -56,6 +56,7 @@ namespace Feng_Shui_Koi.API.Extentions
             services.AddSingleton(storageClient);
             services.AddScoped<IFirebaseService, FirebaseService>();
             services.AddScoped<IUserService, UserService>();
+            services.AddScoped<IBlogService, BlogService>();
             return services;
         }
 

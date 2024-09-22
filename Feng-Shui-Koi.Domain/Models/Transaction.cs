@@ -15,7 +15,7 @@ public partial class Transaction
 
     public string PaymentMethod { get; set; } = null!;
 
-    public int Amount { get; set; }
+    public decimal Amount { get; set; }
 
     public Guid AdvertisingId { get; set; }
 
