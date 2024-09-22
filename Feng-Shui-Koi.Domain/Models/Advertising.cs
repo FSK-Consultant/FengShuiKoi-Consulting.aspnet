@@ -17,6 +17,8 @@ public partial class Advertising
 
     public DateTime ExpiredAt { get; set; }
 
+    public string Status { get; set; } = null!;
+
     public Guid UserId { get; set; }
 
     public Guid PaymentPlanId { get; set; }

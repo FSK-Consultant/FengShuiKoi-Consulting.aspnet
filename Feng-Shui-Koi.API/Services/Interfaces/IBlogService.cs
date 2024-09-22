@@ -1,0 +1,14 @@
+﻿using Feng_Shui_Koi.API.Payload.Request.Blog;
+using Feng_Shui_Koi.API.Payload.Response.Blog;
+using Feng_Shui_Koi.Domain.Paginate;
+
+namespace Feng_Shui_Koi.API.Services.Interfaces
+{
+    public interface IBlogService
+    {
+        Task<CreateBlogResponse> CreateBlog(CreateBlogRequest request);
+        Task<GetBlogResponse> GetBlogById(Guid id);
+        Task<IPaginate<GetBlogResponse>> GetBlogsByUserId(string? status, Guid userId, int page, int size);
+        Task<IPaginate<GetBlogResponse>> GetBlogs(string? status, int page, int size);
+    }
+}

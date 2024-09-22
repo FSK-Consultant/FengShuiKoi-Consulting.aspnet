@@ -49,17 +49,17 @@ namespace Feng_Shui_Koi.API.Services.Implements
             newUser.FullName = string.IsNullOrEmpty(createUserRequest.FullName) ? "User" : createUserRequest.FullName; 
             newUser.Role = RoleEnum.User.GetDescriptionFromEnum();
             newUser.Status = AccountStatus.Active.GetDescriptionFromEnum();
-            newUser.CreateAt = DateTime.Now;
-            newUser.UpdateAt = DateTime.Now;
+            newUser.CreateAt = DateTime.UtcNow.AddHours(7);
+            newUser.UpdateAt = DateTime.UtcNow.AddHours(7);
             newUser.UrlImg = UrlImgConstant.UrlDefaultImg;
             int total = newUser.Birthdate.Day + newUser.Birthdate.Month + newUser.Birthdate.Year;
             while (total >= 10)
             {
                 total = SumDigits(total);
             }
-            FengShui fengShui = await _unitOfWork.GetRepository<FengShui>().SingleOrDefaultAsync(predicate: p => p.LifePathNumber == total);
-            if (fengShui == null) throw new KeyNotFoundException(MessageConstant.FengShuiMessage.FengShuiNotFound);
-            newUser.FengShuiId = fengShui.Id;
+            LifePath lifePath = await _unitOfWork.GetRepository<LifePath>().SingleOrDefaultAsync(predicate: x => x.LifePathNumber == total);
+            if (lifePath == null) throw new BadHttpRequestException(MessageConstant.LifePathMessage.LifePathNotFound);
+            newUser.FengShuiId = lifePath.FengShuiId;
             await _unitOfWork.GetRepository<User>().InsertAsync(newUser);
             bool isSuccessful = await _unitOfWork.CommitAsync() > 0;
             CreateUserResponse userResponse = null;
@@ -126,6 +126,7 @@ namespace Feng_Shui_Koi.API.Services.Implements
             user.Email = string.IsNullOrEmpty(updateUserRequest.Email) ? user.Email : updateUserRequest.Email;
             user.Gender = string.IsNullOrEmpty(updateUserRequest.Gender) ? user.Gender : updateUserRequest.Gender;
             user.Birthdate = string.IsNullOrEmpty(updateUserRequest.BirthDate) ? user.Birthdate : DateOnly.Parse(updateUserRequest.BirthDate);
+            user.UpdateAt = DateTime.UtcNow.AddHours(7);
             _unitOfWork.GetRepository<User>().UpdateAsync(user);
             bool isSuccessful = await _unitOfWork.CommitAsync() > 0;
             return isSuccessful;
@@ -141,10 +142,7 @@ namespace Feng_Shui_Koi.API.Services.Implements
             user.UrlImg = imageUrl;
             _unitOfWork.GetRepository<User>().UpdateAsync(user);
             bool isSuccessful = await _unitOfWork.CommitAsync() > 0;
-            if (!isSuccessful)
-            {
-                throw new Exception(MessageConstant.ImageMessage.UploadImgFailed);
-            }
+            if (!isSuccessful) throw new Exception(MessageConstant.ImageMessage.UploadImgFailed);
             return imageUrl;
         }
     }

@@ -1,0 +1,53 @@
+﻿using Feng_Shui_Koi.API.Constants;
+using Feng_Shui_Koi.API.Enums;
+using Feng_Shui_Koi.API.Payload.Request.Blog;
+using Feng_Shui_Koi.API.Payload.Response.Blog;
+using Feng_Shui_Koi.API.Services.Interfaces;
+using Feng_Shui_Koi.API.Validators;
+using Feng_Shui_Koi.Domain.Paginate;
+using Microsoft.AspNetCore.Mvc;
+
+namespace Feng_Shui_Koi.API.Controllers
+{
+    [ApiController]
+    public class BlogController : BaseController<BlogController>
+    {
+        private readonly IBlogService _blogService;
+        public BlogController(ILogger<BlogController> logger, IBlogService blogService) : base(logger)
+        {
+            _blogService = blogService;
+        }
+
+        [HttpPost(ApiEndPointConstant.Blog.BlogsEndpoint)]
+        [ProducesResponseType(typeof(CreateBlogResponse), StatusCodes.Status200OK)]
+        [CustomAuthorize(RoleEnum.Admin, RoleEnum.User)]
+        public async Task<IActionResult> CreateBlog([FromForm] CreateBlogRequest createBlogRequest)
+        {
+            var response = await _blogService.CreateBlog(createBlogRequest);
+            if (response == null)
+            {
+                _logger.LogError($"Create new blog failed with userId:  {createBlogRequest.UserId}");
+                return Problem($"{MessageConstant.BlogMessage.CreateBlogFailed}");
+            }
+            return CreatedAtAction(nameof(CreateBlog), response);
+        }
+
+        [HttpGet(ApiEndPointConstant.Blog.BlogEndpoint)]
+        [ProducesResponseType(typeof(GetBlogResponse), StatusCodes.Status200OK)]
+        [CustomAuthorize(RoleEnum.Admin, RoleEnum.User)]
+        public async Task<IActionResult> GetBlogById([FromRoute] Guid id)
+        {
+            var response = await _blogService.GetBlogById(id);
+            return Ok(response);
+        }
+
+        [HttpGet(ApiEndPointConstant.Blog.BlogsEndpoint)]
+        [ProducesResponseType(typeof(IPaginate<GetBlogResponse>), StatusCodes.Status200OK)]
+        [CustomAuthorize(RoleEnum.Admin, RoleEnum.User)]
+        public async Task<IActionResult> GetBlogs([FromQuery]string? status, [FromQuery] int page = 1, [FromQuery] int size = 10)
+        {
+            var response = await _blogService.GetBlogs(status, page, size);
+            return Ok(response);
+        }
+    }
+}

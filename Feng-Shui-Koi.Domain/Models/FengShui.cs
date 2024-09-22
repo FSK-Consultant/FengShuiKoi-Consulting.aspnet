@@ -15,11 +15,11 @@ public partial class FengShui
 
     public int LuckyNumber { get; set; }
 
-    public int? LifePathNumber { get; set; }
-
     public string? Description { get; set; }
 
     public virtual ICollection<Consulting> Consultings { get; set; } = new List<Consulting>();
+
+    public virtual ICollection<LifePath> LifePaths { get; set; } = new List<LifePath>();
 
     public virtual ICollection<User> Users { get; set; } = new List<User>();
 }

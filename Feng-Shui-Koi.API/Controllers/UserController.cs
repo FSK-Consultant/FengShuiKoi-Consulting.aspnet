@@ -1,7 +1,7 @@
 ﻿using Feng_Shui_Koi.API.Constants;
 using Feng_Shui_Koi.API.Enums;
-using Feng_Shui_Koi.API.Payload.Request;
 using Feng_Shui_Koi.API.Payload.Request.User;
+using Feng_Shui_Koi.API.Payload.Response.Blog;
 using Feng_Shui_Koi.API.Payload.Response.User;
 using Feng_Shui_Koi.API.Services.Interfaces;
 using Feng_Shui_Koi.API.Validators;
@@ -14,9 +14,11 @@ namespace Feng_Shui_Koi.API.Controllers
     public class UserController : BaseController<UserController>
     {
         private readonly IUserService _userService;
-        public UserController(ILogger<UserController> logger, IUserService userService) : base(logger)
+        private readonly IBlogService _blogService;
+        public UserController(ILogger<UserController> logger, IUserService userService, IBlogService blogService) : base(logger)
         {
             _userService = userService;
+            _blogService = blogService;
         }
 
         [HttpPost(ApiEndPointConstant.User.UsersEndpoint)]
@@ -66,7 +68,15 @@ namespace Feng_Shui_Koi.API.Controllers
             var response = await _userService.UpdateUserImage(id, imgFile);
             return Ok(response);
         }
-        
-        
+
+        [HttpGet(ApiEndPointConstant.User.BlogsOfUserEndPoint)]
+        [ProducesResponseType(typeof(IPaginate<GetBlogResponse>), StatusCodes.Status200OK)]
+        [CustomAuthorize(RoleEnum.Admin, RoleEnum.User)]
+        public async Task<IActionResult> GetBlogsByUserId([FromQuery] string? status, [FromRoute] Guid id, [FromQuery] int page = 1, [FromQuery] int size = 10)
+        {
+            var response = await _blogService.GetBlogsByUserId(status, id, page, size);
+            return Ok(response);
+        }
+
     }
 }
