@@ -1,6 +1,7 @@
 ﻿using Feng_Shui_Koi.API.Constants;
 using Feng_Shui_Koi.API.Services.Interfaces;
 using FirebaseAdmin;
+using FirebaseAdmin.Auth;
 using Google.Cloud.Storage.V1;
 
 namespace Feng_Shui_Koi.API.Services.Implements
@@ -10,12 +11,11 @@ namespace Feng_Shui_Koi.API.Services.Implements
         private IConfiguration _config;
         private FirebaseApp _firebaseApp;
         private StorageClient _storageClient;
-        private readonly string _bucketName = UrlImgConstant.BucketName;
 
-        public FirebaseService(IConfiguration config, StorageClient storageClient)
+        public FirebaseService(IConfiguration config, StorageClient storageClient, FirebaseApp firebaseApp)
         {
             _config = config;
-            _firebaseApp = FirebaseApp.GetInstance("[DEFAULT]");
+            _firebaseApp = firebaseApp;
             _storageClient = storageClient;
         }
         public async Task<string> UploadImage(IFormFile file)
@@ -30,13 +30,13 @@ namespace Feng_Shui_Koi.API.Services.Implements
                 using (var stream = file.OpenReadStream())
                 {
                     var contentType = file.ContentType;
-                    await _storageClient.UploadObjectAsync(_bucketName, fileName, contentType, stream);
+                    await _storageClient.UploadObjectAsync(FirebaseConstant.BucketName, fileName, contentType, stream);
                 }
             }catch(Exception e)
             {
                 throw new Exception(MessageConstant.ImageMessage.UploadImgFailed);
             }
-            return $"{UrlImgConstant.FireBaseStorageUrl}/{_bucketName}/o/{Uri.EscapeDataString(fileName)}?alt=media";
+            return $"{FirebaseConstant.FireBaseStorageUrl}/{FirebaseConstant.BucketName}/o/{Uri.EscapeDataString(fileName)}?alt=media";
         }
     }
 }

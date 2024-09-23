@@ -11,9 +11,10 @@ using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.IdentityModel.Tokens;
 using Microsoft.OpenApi.Models;
-using Swashbuckle.AspNetCore.SwaggerGen;
 using System.Text;
 using System.Text.Json;
+using Vonage;
+using Vonage.Request;
 
 namespace Feng_Shui_Koi.API.Extentions
 {
@@ -33,10 +34,13 @@ namespace Feng_Shui_Koi.API.Extentions
             return services;
         }
 
-        public static IServiceCollection AddServices(this IServiceCollection services, IConfiguration config)
+        public static IServiceCollection AddServices(this IServiceCollection services, IConfiguration configuration)
         {
+            IConfiguration config = new ConfigurationBuilder()
+                .AddEnvironmentVariables().Build();
+
             string firebaseCred = "firebasekey.json";
-            var environment = Environment.GetEnvironmentVariable("ASPNETCORE_ENVIRONMENT");
+            var environment = config.GetValue<string>("ASPNETCORE_ENVIRONMENT");
 
             if (environment == "Development")
             {
@@ -46,14 +50,23 @@ namespace Feng_Shui_Koi.API.Extentions
             {
                 firebaseCred = "/etc/secrets/firebasekey.json";
             }
-       
-            FirebaseApp.Create(new AppOptions()
+
+            var firebaseApp = FirebaseApp.Create(new AppOptions()
             {
                 Credential = GoogleCredential.FromFile(firebaseCred)
-            }, "[DEFAULT]");
-
+            });
             var storageClient = StorageClient.Create(GoogleCredential.FromFile(firebaseCred));
+
+            var credentials = Credentials.FromApiKeyAndSecret(
+                    config.GetValue<string>("VONAGE_API_KEY"),
+                    config.GetValue<string>("VONAGE_API_SECRET")
+            );
+            var vonageClient = new VonageClient(credentials);
+
+            services.AddSingleton(firebaseApp);
             services.AddSingleton(storageClient);
+            services.AddSingleton(vonageClient);
+            services.AddScoped<IAuthService, AuthService>();
             services.AddScoped<IFirebaseService, FirebaseService>();
             services.AddScoped<IUserService, UserService>();
             services.AddScoped<IBlogService, BlogService>();
@@ -124,7 +137,7 @@ namespace Feng_Shui_Koi.API.Extentions
                     {
                         context.Response.StatusCode = StatusCodes.Status401Unauthorized;
                         context.Response.ContentType = "application/json";
-                        var result = JsonSerializer.Serialize(new {code = StatusCodes.Status401Unauthorized, message = "Invalid token" });
+                        var result = JsonSerializer.Serialize(new { code = StatusCodes.Status401Unauthorized, message = "Invalid token" });
                         return context.Response.WriteAsync(result);
                     },
                     OnChallenge = context =>
@@ -145,7 +158,7 @@ namespace Feng_Shui_Koi.API.Extentions
                     {
                         context.Response.StatusCode = StatusCodes.Status403Forbidden;
                         context.Response.ContentType = "application/json";
-                        var result = JsonSerializer.Serialize(new {code = StatusCodes.Status403Forbidden, message = "You do not have access to this resource" });
+                        var result = JsonSerializer.Serialize(new { code = StatusCodes.Status403Forbidden, message = "You do not have access to this resource" });
                         return context.Response.WriteAsync(result);
                     }
                 };
