@@ -3,5 +3,6 @@
     public interface IFirebaseService
     {
         Task<string> UploadImage(IFormFile file);
+
     }
 }

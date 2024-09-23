@@ -2,6 +2,13 @@
 {
     public static class MessageConstant
     {
+        public static class AuthMessage
+        {
+            public const string SendOTPFailed = "Gửi mã OTP thất bại";
+            public const string ProcessVerifyOTPFailed = "Có lỗi xảy ra trong quá trình xác thực";
+            public const string EmptyOTP = "Mã OTP bị trống";
+            public const string EmptyAction = "Action bị trống";
+        }
 
         public static class ImageMessage
         {

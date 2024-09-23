@@ -1,6 +1,6 @@
 ﻿namespace Feng_Shui_Koi.API.Constants
 {
-    public static class UrlImgConstant
+    public static class FirebaseConstant
     {
         public const string BucketName = "fengshuikoi.appspot.com";
         public const string FireBaseStorageUrl = "https://firebasestorage.googleapis.com/v0/b";

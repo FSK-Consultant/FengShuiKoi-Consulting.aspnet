@@ -1,4 +1,5 @@
-﻿using System.ComponentModel.DataAnnotations;
+﻿using Feng_Shui_Koi.API.Payload.Request.Verification;
+using System.ComponentModel.DataAnnotations;
 
 namespace Feng_Shui_Koi.API.Payload.Request.User
 {
@@ -20,5 +21,8 @@ namespace Feng_Shui_Koi.API.Payload.Request.User
 
         [Required(ErrorMessage = "BirthDate is required")]
         public string BirthDate { get; set; }
+
+        [Required(ErrorMessage = "checkOtpRequest is required")]
+        public CheckOtpRequest checkOtpRequest { get; set; }
     }
 }

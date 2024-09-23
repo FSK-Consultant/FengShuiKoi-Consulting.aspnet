@@ -14,6 +14,7 @@
         {
             public const string AuthenticationEndpoint = ApiEndpoint + "/auth";
             public const string Login = AuthenticationEndpoint + "/login";
+            public const string SendOtpEndpoint = ApiEndpoint + "/send-otp";
         }
 
         public static class User
