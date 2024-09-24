@@ -1,6 +1,6 @@
 ﻿namespace Feng_Shui_Koi.API.Payload.Response.Fish
 {
-    public class CreateFishResponse
+    public class FishResponse
     {
         public Guid Id { get; set; }
         public string Name { get; set; }

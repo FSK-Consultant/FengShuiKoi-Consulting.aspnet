@@ -2,7 +2,7 @@
 
 namespace Feng_Shui_Koi.API.Payload.Request.Fish
 {
-    public class CreateFishRequest
+    public class FishRequest
     {
         [MaxLength(50, ErrorMessage = "Fish Name max length is 50 characters")]
         public string Name { get; set; }
