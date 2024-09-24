@@ -34,7 +34,6 @@ namespace Feng_Shui_Koi.API.Controllers
 
         [HttpGet(ApiEndPointConstant.Blog.BlogEndpoint)]
         [ProducesResponseType(typeof(GetBlogResponse), StatusCodes.Status200OK)]
-        [CustomAuthorize(RoleEnum.Admin, RoleEnum.User)]
         public async Task<IActionResult> GetBlogById([FromRoute] Guid id)
         {
             var response = await _blogService.GetBlogById(id);
@@ -43,7 +42,6 @@ namespace Feng_Shui_Koi.API.Controllers
 
         [HttpGet(ApiEndPointConstant.Blog.BlogsEndpoint)]
         [ProducesResponseType(typeof(IPaginate<GetBlogResponse>), StatusCodes.Status200OK)]
-        [CustomAuthorize(RoleEnum.Admin, RoleEnum.User)]
         public async Task<IActionResult> GetBlogs([FromQuery]string? status, [FromQuery] int page = 1, [FromQuery] int size = 10)
         {
             var response = await _blogService.GetBlogs(status, page, size);
