@@ -18,30 +18,20 @@ namespace Feng_Shui_Koi.API.Services.Implements
     public class UserService : BaseService<User>, IUserService
     {
         private readonly IFirebaseService _firebaseService;
-        public UserService(IUnitOfWork<FengShuiKoiContext> unitOfWork, ILogger<User> logger, IMapper mapper, IHttpContextAccessor httpContextAccessor, IFirebaseService firebaseService) : base(unitOfWork, logger, mapper, httpContextAccessor)
+        private readonly IAuthService _authservice;
+        public UserService(IUnitOfWork<FengShuiKoiContext> unitOfWork, ILogger<User> logger, IMapper mapper, IHttpContextAccessor httpContextAccessor, IFirebaseService firebaseService, IAuthService authService) : base(unitOfWork, logger, mapper, httpContextAccessor)
         {
             _firebaseService = firebaseService;
-        }
-
-        public async Task<LoginResponse> Login(LoginRequest loginRequest)
-        {
-            Expression<Func<User, bool>> searchFilter = p =>
-               p.PhoneNumber.Equals(loginRequest.UserId) &&
-               p.Password.Equals(PasswordUtil.HashPassword(loginRequest.Password));
-
-            User user = await _unitOfWork.GetRepository<User>().SingleOrDefaultAsync(predicate: searchFilter);
-            if(user == null) throw new BadHttpRequestException(MessageConstant.LoginMessage.InvalidUsernameOrPassword);
-            LoginResponse loginResponse = new LoginResponse(user.Id, user.FullName, user.Status, user.UrlImg, user.Role);
-            Tuple<string, Guid> guidClaim = new Tuple<string, Guid>("UserId", user.Id);
-            var token = JwtUtil.GenerateJwtToken(user, guidClaim);
-            loginResponse.AccessToken = token;  
-            return loginResponse;
+            _authservice = authService;
         }
 
         public async Task<CreateUserResponse> CreateUser(CreateUserRequest createUserRequest)
         {
-            var existUser = await _unitOfWork.GetRepository<User>().SingleOrDefaultAsync(predicate: p => p.PhoneNumber.Equals(createUserRequest.PhoneNumber));
-            if (existUser != null) throw new BadHttpRequestException(MessageConstant.UserMessage.PhoneNumberAlreadyExist);
+            CreateUserResponse userResponse = null;
+            if (string.IsNullOrEmpty(createUserRequest.checkOtpRequest.Otp) ||
+                string.IsNullOrEmpty(createUserRequest.checkOtpRequest.RequestId)) return userResponse ;
+            bool isSuccess = await _authservice.VerifyOTP(createUserRequest.checkOtpRequest);
+            if (!isSuccess) return userResponse;
             _logger.LogInformation($"Create new user account with phone number {createUserRequest.PhoneNumber}");
             User newUser = _mapper.Map<User>(createUserRequest);
             newUser.Id = Guid.NewGuid();
@@ -51,7 +41,7 @@ namespace Feng_Shui_Koi.API.Services.Implements
             newUser.Status = AccountStatus.Active.GetDescriptionFromEnum();
             newUser.CreateAt = DateTime.UtcNow.AddHours(7);
             newUser.UpdateAt = DateTime.UtcNow.AddHours(7);
-            newUser.UrlImg = UrlImgConstant.UrlDefaultImg;
+            newUser.UrlImg = FirebaseConstant.UrlDefaultImg;
             int total = newUser.Birthdate.Day + newUser.Birthdate.Month + newUser.Birthdate.Year;
             while (total >= 10)
             {
@@ -62,7 +52,6 @@ namespace Feng_Shui_Koi.API.Services.Implements
             newUser.FengShuiId = lifePath.FengShuiId;
             await _unitOfWork.GetRepository<User>().InsertAsync(newUser);
             bool isSuccessful = await _unitOfWork.CommitAsync() > 0;
-            CreateUserResponse userResponse = null;
             if (isSuccessful)
             {
                 userResponse = _mapper.Map<CreateUserResponse>(newUser);

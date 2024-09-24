@@ -71,7 +71,6 @@ namespace Feng_Shui_Koi.API.Controllers
 
         [HttpGet(ApiEndPointConstant.User.BlogsOfUserEndPoint)]
         [ProducesResponseType(typeof(IPaginate<GetBlogResponse>), StatusCodes.Status200OK)]
-        [CustomAuthorize(RoleEnum.Admin, RoleEnum.User)]
         public async Task<IActionResult> GetBlogsByUserId([FromQuery] string? status, [FromRoute] Guid id, [FromQuery] int page = 1, [FromQuery] int size = 10)
         {
             var response = await _blogService.GetBlogsByUserId(status, id, page, size);
