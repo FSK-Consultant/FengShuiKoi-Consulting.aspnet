@@ -49,7 +49,6 @@
         public static class FishMessage
         {
             public const string CreateFishFailed = "Tạo cá thất bại";
-            public const string FishNameAlreadyExist = "Tên cá đã tồn tại";
             public const string EmptyFishId = "Fish id bị trống";
             public const string FishNotFound = "Không tìm thấy cá";
         }
