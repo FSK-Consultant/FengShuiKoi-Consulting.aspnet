@@ -45,5 +45,12 @@
         {
             public const string LifePathNotFound = "Không tìm thấy con đường số";
         }
+        public static class PondMessage
+        {
+            public const string PondIdAlreadyExist = "Id hồ đã tồn tại";
+            public const string EmptyPondId = "Pond id bị trống";
+            public const string PondNotFound = "Không tìm thấy hồ";
+            public const string CreatePondFailed = "Tạo Hồ thất bại";
+        }
     }
 }
