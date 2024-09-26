@@ -10,5 +10,7 @@ namespace Feng_Shui_Koi.API.Services.Interfaces
         Task<GetBlogResponse> GetBlogById(Guid id);
         Task<IPaginate<GetBlogResponse>> GetBlogsByUserId(string? status, Guid userId, int page, int size);
         Task<IPaginate<GetBlogResponse>> GetBlogs(string? status, int page, int size);
+
+        Task<bool> ReviewBlog(Guid Id, string status);
     }
 }

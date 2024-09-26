@@ -47,5 +47,19 @@ namespace Feng_Shui_Koi.API.Controllers
             var response = await _blogService.GetBlogs(status, page, size);
             return Ok(response);
         }
+
+        [HttpPut(ApiEndPointConstant.Blog.ReviewBlogEndpoint)]
+        [ProducesResponseType(StatusCodes.Status200OK)]
+        [CustomAuthorize(RoleEnum.Admin)]
+        public async Task<IActionResult> ReviewBlog([FromRoute] Guid id, [FromBody] UpdateBlogRequest updateBlogRequest)
+        {
+            bool isSuccessful = await _blogService.ReviewBlog(id, updateBlogRequest.Status);
+            if (!isSuccessful)
+            {
+                _logger.LogError($"Review blog failed with blogId: {id}");
+                return Problem($"{MessageConstant.BlogMessage.UpdateStatusFailed}");
+            }
+            return Ok(isSuccessful);
+        }
     }
 }
