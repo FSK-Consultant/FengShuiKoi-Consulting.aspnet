@@ -108,5 +108,20 @@ namespace Feng_Shui_Koi.API.Services.Implements
                 );
             return blogs;
         }
+
+        public async Task<bool> ReviewBlog(Guid Id, string status)
+        {
+            if (Id == Guid.Empty) throw new BadHttpRequestException(MessageConstant.BlogMessage.EmptyBlogId);
+            var blog = await _unitOfWork.GetRepository<Blog>().SingleOrDefaultAsync(predicate: x => x.Id.Equals(Id));
+            if (blog == null) throw new KeyNotFoundException(MessageConstant.BlogMessage.BlogNotFound);
+            if (!status.Equals(BlogStatus.Approved.GetDescriptionFromEnum()) 
+                && !status.Equals(BlogStatus.Rejected.GetDescriptionFromEnum()))
+            throw new BadHttpRequestException(MessageConstant.BlogMessage.InvalidBlogStatus);
+            blog.Status = status;
+            blog.UpdateAt = DateTime.UtcNow.AddHours(7);
+            _unitOfWork.GetRepository<Blog>().UpdateAsync(blog);
+            bool isSuccessful = await _unitOfWork.CommitAsync() > 0;
+            return isSuccessful;
+        }
     }
 }
