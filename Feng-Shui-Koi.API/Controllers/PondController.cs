@@ -19,15 +19,10 @@ namespace Feng_Shui_Koi.API.Controllers
 
         [HttpPost(ApiEndPointConstant.Pond.PondsEndpoint)]
         [ProducesResponseType(typeof(CreatePondResponse), StatusCodes.Status200OK)]
-        public async Task<IActionResult> CreatePond([FromBody] CreatePondRequest createPondRequest)
+        public async Task<IActionResult> CreatePond([FromForm] CreatePondRequest createPondRequest)
         {
             var response = await _pondService.CreatePond(createPondRequest);
-            if (response == null)
-            {
-                _logger.LogError($"Create new pond failed with: {createPondRequest.ItemTypeId}");
-                return Problem($"{MessageConstant.PondMessage.CreatePondFailed}: {createPondRequest.ItemTypeId}");
-            }
-            return CreatedAtAction(nameof(CreatePond), response);
+            return Ok(response);
         }
 
         [HttpGet(ApiEndPointConstant.Pond.PondEndpoint)]

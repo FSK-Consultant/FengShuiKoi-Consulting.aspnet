@@ -1,6 +1,8 @@
 using Feng_Shui_Koi.API.Constants;
 using Feng_Shui_Koi.API.Extentions;
 using Feng_Shui_Koi.API.Middlewares;
+using Feng_Shui_Koi.API.Services.Implements;
+using Feng_Shui_Koi.API.Services.Interfaces;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -19,6 +21,7 @@ builder.Services.AddAutoMapper(AppDomain.CurrentDomain.GetAssemblies());
 builder.Services.AddHttpContextAccessor();
 builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddConfigSwagger();
+builder.Services.AddScoped<IPondService, PondService>();
 var app = builder.Build();
 
 app.UseMiddleware<ExceptionHandlingMiddleware>();

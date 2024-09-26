@@ -1,4 +1,6 @@
-﻿namespace Feng_Shui_Koi.API.Payload.Response.Pond
+﻿using Feng_Shui_Koi.Domain.Models;
+
+namespace Feng_Shui_Koi.API.Payload.Response.Pond
 {
     public class GetPondResponse
     {
@@ -14,6 +16,6 @@
 
         public string? UrlImg { get; set; }
 
-        public Guid ItemTypeId { get; set; }
+        public string? ItemType { get; set; }
     }
 }

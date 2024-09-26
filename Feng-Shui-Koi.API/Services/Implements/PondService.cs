@@ -26,20 +26,24 @@ namespace Feng_Shui_Koi.API.Services.Implements
 
 
         public async Task<CreatePondResponse> CreatePond(CreatePondRequest createPondRequest)
-        {
-            var existPond = await _unitOfWork.GetRepository<Pond>().SingleOrDefaultAsync(predicate: p => p.Id == createPondRequest.ItemTypeId);
-            if (existPond != null) throw new BadHttpRequestException(MessageConstant.PondMessage.PondIdAlreadyExist);
-
-            _logger.LogInformation($"Create new pond with ID {createPondRequest.ItemTypeId}");
-
+        { 
+            string? UrlImg = null;
+            var itemType = await _unitOfWork.GetRepository<ItemType>()
+    .SingleOrDefaultAsync(x => x.Name == createPondRequest.ItemType, null, null);
+            if (itemType == null)
+            {
+                throw new KeyNotFoundException("ItemType not found");
+            }
+            UrlImg = await _firebaseService.UploadImage(createPondRequest.ImageFile);
             Pond newPond = _mapper.Map<Pond>(createPondRequest);
             newPond.Id = Guid.NewGuid();
+            _logger.LogInformation($"Create new pond with ID {newPond.Id}");
             newPond.Material = createPondRequest.Material;
             newPond.Shape = createPondRequest.Shape;
             newPond.WaterLevel = createPondRequest.WaterLevel;
             newPond.Description = createPondRequest.Description;
-            newPond.UrlImg = string.IsNullOrEmpty(createPondRequest.UrlImg) ? "default-url" : createPondRequest.UrlImg; // Default URL for image
-            newPond.ItemTypeId = createPondRequest.ItemTypeId;
+            newPond.UrlImg = UrlImg;
+            newPond.ItemTypeId = itemType.Id; // Set the ItemTypeId from the retrieved ItemType
             await _unitOfWork.GetRepository<Pond>().InsertAsync(newPond);
             bool isSuccessful = await _unitOfWork.CommitAsync() > 0;
             CreatePondResponse pondResponse = null;
@@ -77,7 +81,7 @@ namespace Feng_Shui_Koi.API.Services.Implements
                     WaterLevel = x.WaterLevel,
                     Description = x.Description,
                     UrlImg = x.UrlImg,
-                    ItemTypeId = x.ItemTypeId
+                    ItemType = x.ItemType.Name
                 },
                 page: page,
                 size: size
@@ -90,14 +94,20 @@ namespace Feng_Shui_Koi.API.Services.Implements
         {
             if (id == Guid.Empty)
                 throw new BadHttpRequestException(MessageConstant.PondMessage.EmptyPondId);
+
             Pond pond = await _unitOfWork.GetRepository<Pond>().SingleOrDefaultAsync(predicate: x => x.Id.Equals(id));
             if (pond == null)
                 throw new KeyNotFoundException(MessageConstant.PondMessage.PondNotFound);
+
             pond.Material = string.IsNullOrEmpty(updatePondRequest.Material) ? pond.Material : updatePondRequest.Material;
             pond.Shape = string.IsNullOrEmpty(updatePondRequest.Shape) ? pond.Shape : updatePondRequest.Shape;
             pond.WaterLevel = string.IsNullOrEmpty(updatePondRequest.WaterLevel) ? pond.WaterLevel : updatePondRequest.WaterLevel;
             pond.Description = string.IsNullOrEmpty(updatePondRequest.Description) ? pond.Description : updatePondRequest.Description;
-            pond.UrlImg = string.IsNullOrEmpty(updatePondRequest.UrlImg) ? pond.UrlImg : updatePondRequest.UrlImg;
+            if (updatePondRequest.ImageFile != null)
+            {
+                string newImageUrl = await _firebaseService.UploadImage(updatePondRequest.ImageFile);
+                pond.UrlImg = newImageUrl;
+            }
             _unitOfWork.GetRepository<Pond>().UpdateAsync(pond);
             bool isSuccessful = await _unitOfWork.CommitAsync() > 0;
             return isSuccessful;

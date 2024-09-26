@@ -8,6 +8,6 @@
         public string? WaterLevel { get; set; }
         public string? UrlImg { get; set; }
         public string? Description { get; set; }
-        public Guid ItemTypeId { get; set; }
+
     }
 }

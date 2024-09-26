@@ -19,10 +19,10 @@ namespace Feng_Shui_Koi.API.Payload.Request.Pond
         [MaxLength(255, ErrorMessage = "Description's max length is 255 characters")]
         public string? Description { get; set; }
 
-        [MaxLength(500, ErrorMessage = "UrlImg's max length is 500 characters")]
-        public string? UrlImg { get; set; }
+        public IFormFile? ImageFile { get; set; }
 
-        [Required(ErrorMessage = "ItemTypeId is required")]
-        public Guid ItemTypeId { get; set; }
+
+        [Required(ErrorMessage = "ItemType is required")]
+        public string? ItemType { get; set; }
     }
 }
