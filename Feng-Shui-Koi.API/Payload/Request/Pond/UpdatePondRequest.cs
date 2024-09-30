@@ -16,7 +16,6 @@ namespace Feng_Shui_Koi.API.Payload.Request.Pond
 
         [MaxLength(255, ErrorMessage = "Description's max length is 255 characters")]
         public string? Description { get; set; }
-        public IFormFile? ImageFile { get; set; }
 
         [Required(ErrorMessage = "ItemType is wrong")]
         public string? ItemType { get; set; }

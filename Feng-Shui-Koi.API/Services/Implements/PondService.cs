@@ -27,14 +27,13 @@ namespace Feng_Shui_Koi.API.Services.Implements
 
         public async Task<CreatePondResponse> CreatePond(CreatePondRequest createPondRequest)
         { 
-            string? UrlImg = null;
+            
             var itemType = await _unitOfWork.GetRepository<ItemType>()
     .SingleOrDefaultAsync(x => x.Name == createPondRequest.ItemType, null, null);
             if (itemType == null)
             {
                 throw new KeyNotFoundException("ItemType not found");
             }
-            UrlImg = await _firebaseService.UploadImage(createPondRequest.ImageFile);
             Pond newPond = _mapper.Map<Pond>(createPondRequest);
             newPond.Id = Guid.NewGuid();
             _logger.LogInformation($"Create new pond with ID {newPond.Id}");
@@ -42,7 +41,6 @@ namespace Feng_Shui_Koi.API.Services.Implements
             newPond.Shape = createPondRequest.Shape;
             newPond.WaterLevel = createPondRequest.WaterLevel;
             newPond.Description = createPondRequest.Description;
-            newPond.UrlImg = UrlImg;
             newPond.ItemTypeId = itemType.Id; // Set the ItemTypeId from the retrieved ItemType
             await _unitOfWork.GetRepository<Pond>().InsertAsync(newPond);
             bool isSuccessful = await _unitOfWork.CommitAsync() > 0;
@@ -103,11 +101,6 @@ namespace Feng_Shui_Koi.API.Services.Implements
             pond.Shape = string.IsNullOrEmpty(updatePondRequest.Shape) ? pond.Shape : updatePondRequest.Shape;
             pond.WaterLevel = string.IsNullOrEmpty(updatePondRequest.WaterLevel) ? pond.WaterLevel : updatePondRequest.WaterLevel;
             pond.Description = string.IsNullOrEmpty(updatePondRequest.Description) ? pond.Description : updatePondRequest.Description;
-            if (updatePondRequest.ImageFile != null)
-            {
-                string newImageUrl = await _firebaseService.UploadImage(updatePondRequest.ImageFile);
-                pond.UrlImg = newImageUrl;
-            }
             _unitOfWork.GetRepository<Pond>().UpdateAsync(pond);
             bool isSuccessful = await _unitOfWork.CommitAsync() > 0;
             return isSuccessful;

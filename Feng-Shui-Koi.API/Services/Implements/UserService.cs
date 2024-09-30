@@ -130,7 +130,7 @@ namespace Feng_Shui_Koi.API.Services.Implements
             var imageUrl = await _firebaseService.UploadImage(imageFile);
             user.UrlImg = imageUrl;
             _unitOfWork.GetRepository<User>().UpdateAsync(user);
-            bool isSuccessful = await _unitOfWork.CommitAsync() > 0;
+            bool isSuccessful = await _unitOfWork.CommitAsync() > 0;    
             if (!isSuccessful) throw new Exception(MessageConstant.ImageMessage.UploadImgFailed);
             return imageUrl;
         }

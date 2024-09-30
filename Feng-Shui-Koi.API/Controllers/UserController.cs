@@ -57,8 +57,12 @@ namespace Feng_Shui_Koi.API.Controllers
         public async Task<IActionResult> UpdateUserInfo([FromRoute] Guid id, [FromBody] UpdateUserRequest updateUserRequest)
         {
             var response = await _userService.UpdateUserInfo(id, updateUserRequest);
+            if (response == false)
+            {
+                _logger.LogError($"Update user info failed with userId: {id}");
+                return Problem($"{MessageConstant.UserMessage.UpdateUserInfoFailed}");
+            }
             return Ok(response);    
-
         }
 
         [HttpPut(ApiEndPointConstant.User.UpdateImgEndPoint)]
