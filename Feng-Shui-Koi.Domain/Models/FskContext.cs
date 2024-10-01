@@ -5,13 +5,13 @@ using Microsoft.Extensions.Configuration;
 
 namespace Feng_Shui_Koi.Domain.Models;
 
-public partial class FengShuiKoiContext : DbContext
+public partial class FskContext : DbContext
 {
-    public FengShuiKoiContext()
+    public FskContext()
     {
     }
 
-    public FengShuiKoiContext(DbContextOptions<FengShuiKoiContext> options)
+    public FskContext(DbContextOptions<FskContext> options)
         : base(options)
     {
     }
@@ -69,7 +69,7 @@ public partial class FengShuiKoiContext : DbContext
                 .HasMaxLength(20)
                 .IsUnicode(false);
             entity.Property(e => e.UpdateAt).HasColumnType("datetime");
-            entity.Property(e => e.UrlImg).IsUnicode(false);cd 
+            entity.Property(e => e.UrlImg).IsUnicode(false);
 
             entity.HasOne(d => d.PaymentPlan).WithMany(p => p.Advertisings)
                 .HasForeignKey(d => d.PaymentPlanId)
@@ -151,6 +151,9 @@ public partial class FengShuiKoiContext : DbContext
                 .IsUnicode(false);
             entity.Property(e => e.Element)
                 .HasMaxLength(30)
+                .IsUnicode(false);
+            entity.Property(e => e.LuckyNumber)
+                .HasMaxLength(10)
                 .IsUnicode(false);
         });
 

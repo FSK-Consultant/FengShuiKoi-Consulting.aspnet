@@ -13,7 +13,7 @@ public partial class FengShui
 
     public string Color { get; set; } = null!;
 
-    public int LuckyNumber { get; set; }
+    public string LuckyNumber { get; set; } = null!;
 
     public string? Description { get; set; }
 
