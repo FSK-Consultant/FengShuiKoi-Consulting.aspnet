@@ -22,6 +22,7 @@ WORKDIR /app
 COPY --from=publish /app/publish .
 
 ENV ASPNETCORE_ENVIRONMENT=Production
-ENV ASPNETCORE_URLS="http://*:$PORT"
+ENV ASPNETCORE_URLS="http://*:8080;http://*:8081"
+
 
 ENTRYPOINT ["dotnet", "Feng-Shui-Koi.API.dll"]
