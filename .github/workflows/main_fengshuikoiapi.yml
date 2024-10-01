@@ -25,7 +25,7 @@ jobs:
         run: dotnet build --configuration Release
 
       - name: dotnet publish
-        run: dotnet publish Feng-Shui-Koi.API/Feng-Shui-Koi.API.csproj -c Release -o ${{env.DOTNET_ROOT}}/myapp
+        run: dotnet publish Feng-Shui-Koi.API/Feng-Shui-Koi.API.csproj -c Release -o "${{env.DOTNET_ROOT}}/myapp"
 
       - name: Upload artifact for deployment job
         uses: actions/upload-artifact@v4
@@ -61,5 +61,5 @@ jobs:
         with:
           app-name: 'FengShuiKoiAPI'
           slot-name: 'Production'
-          package: ${{ env.DOTNET_ROOT }}/myapp
+          package: ${{env.DOTNET_ROOT}}/myapp
           
