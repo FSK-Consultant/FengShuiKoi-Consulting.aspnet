@@ -19,7 +19,7 @@ namespace Feng_Shui_Koi.API.Services.Implements
     {
         private readonly IFirebaseService _firebaseService;
         private readonly IAuthService _authservice;
-        public UserService(IUnitOfWork<FengShuiKoiContext> unitOfWork, ILogger<User> logger, IMapper mapper, IHttpContextAccessor httpContextAccessor, IFirebaseService firebaseService, IAuthService authService) : base(unitOfWork, logger, mapper, httpContextAccessor)
+        public UserService(IUnitOfWork<FskContext> unitOfWork, ILogger<User> logger, IMapper mapper, IHttpContextAccessor httpContextAccessor, IFirebaseService firebaseService, IAuthService authService) : base(unitOfWork, logger, mapper, httpContextAccessor)
         {
             _firebaseService = firebaseService;
             _authservice = authService;
@@ -28,10 +28,10 @@ namespace Feng_Shui_Koi.API.Services.Implements
         public async Task<CreateUserResponse> CreateUser(CreateUserRequest createUserRequest)
         {
             CreateUserResponse userResponse = null;
-            if (string.IsNullOrEmpty(createUserRequest.checkOtpRequest.Otp) ||
-                string.IsNullOrEmpty(createUserRequest.checkOtpRequest.RequestId)) return userResponse ;
-            bool isSuccess = await _authservice.VerifyOTP(createUserRequest.checkOtpRequest);
-            if (!isSuccess) return userResponse;
+            //if (string.IsNullOrEmpty(createUserRequest.checkOtpRequest.Otp) ||
+            //    string.IsNullOrEmpty(createUserRequest.checkOtpRequest.RequestId)) return userResponse ;
+            //bool isSuccess = await _authservice.VerifyOTP(createUserRequest.checkOtpRequest);
+            //if (!isSuccess) return userResponse;
             _logger.LogInformation($"Create new user account with phone number {createUserRequest.PhoneNumber}");
             User newUser = _mapper.Map<User>(createUserRequest);
             newUser.Id = Guid.NewGuid();

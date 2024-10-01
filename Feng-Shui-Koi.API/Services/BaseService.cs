@@ -6,12 +6,12 @@ namespace Feng_Shui_Koi.API.Services
 {
     public abstract class BaseService<T> where T : class
     {
-        protected IUnitOfWork<FengShuiKoiContext> _unitOfWork;
+        protected IUnitOfWork<FskContext> _unitOfWork;
         protected ILogger<T> _logger;
         protected IMapper _mapper;
         protected IHttpContextAccessor _httpContextAccessor;
 
-        public BaseService(IUnitOfWork<FengShuiKoiContext> unitOfWork, ILogger<T> logger, IMapper mapper,
+        public BaseService(IUnitOfWork<FskContext> unitOfWork, ILogger<T> logger, IMapper mapper,
             IHttpContextAccessor httpContextAccessor)
         {
             _unitOfWork = unitOfWork;
