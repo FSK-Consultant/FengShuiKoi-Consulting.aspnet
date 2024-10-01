@@ -46,9 +46,12 @@ namespace Feng_Shui_Koi.API.Extentions
             {
                 firebaseCred = "firebasekey.json";
             }
-            else
+            else if (environment == "Production")
             {
-                firebaseCred = "/etc/secrets/firebasekey.json";
+                   firebaseCred = "/etc/secrets/firebasekey.json";
+            }else
+            {
+                firebaseCred = "/home/etc/secrets/firebasekey.json";
             }
 
             var firebaseApp = FirebaseApp.Create(new AppOptions()
