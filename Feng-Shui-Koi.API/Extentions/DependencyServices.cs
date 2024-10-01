@@ -22,7 +22,7 @@ namespace Feng_Shui_Koi.API.Extentions
     {
         public static IServiceCollection AddUnitOfWork(this IServiceCollection services)
         {
-            services.AddScoped<IUnitOfWork<FengShuiKoiContext>, UnitOfWork<FengShuiKoiContext>>();
+            services.AddScoped<IUnitOfWork<FskContext>, UnitOfWork<FskContext>>();
             return services;
         }
 
@@ -30,7 +30,7 @@ namespace Feng_Shui_Koi.API.Extentions
         {
             IConfiguration configuration = new ConfigurationBuilder()
                 .AddEnvironmentVariables().Build();
-            services.AddDbContext<FengShuiKoiContext>(options => options.UseSqlServer(configuration.GetValue<string>("FengShuiKoiConnectionString")));
+            services.AddDbContext<FskContext>(options => options.UseSqlServer(configuration.GetValue<string>("FengShuiKoiConnectionString")));
             return services;
         }
 
