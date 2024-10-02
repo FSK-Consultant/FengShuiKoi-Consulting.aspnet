@@ -63,13 +63,9 @@ public partial class FskContext : DbContext
 
             entity.Property(e => e.Id).ValueGeneratedNever();
             entity.Property(e => e.CreateAt).HasColumnType("datetime");
-            entity.Property(e => e.Description).IsUnicode(false);
             entity.Property(e => e.ExpiredAt).HasColumnType("datetime");
-            entity.Property(e => e.Status)
-                .HasMaxLength(20)
-                .IsUnicode(false);
+            entity.Property(e => e.Status).HasMaxLength(20);
             entity.Property(e => e.UpdateAt).HasColumnType("datetime");
-            entity.Property(e => e.UrlImg).IsUnicode(false);
 
             entity.HasOne(d => d.PaymentPlan).WithMany(p => p.Advertisings)
                 .HasForeignKey(d => d.PaymentPlanId)
@@ -88,15 +84,9 @@ public partial class FskContext : DbContext
 
             entity.Property(e => e.Id).ValueGeneratedNever();
             entity.Property(e => e.CreateAt).HasColumnType("datetime");
-            entity.Property(e => e.Description).IsUnicode(false);
-            entity.Property(e => e.Status)
-                .HasMaxLength(20)
-                .IsUnicode(false);
-            entity.Property(e => e.Title)
-                .HasMaxLength(255)
-                .IsUnicode(false);
+            entity.Property(e => e.Status).HasMaxLength(20);
+            entity.Property(e => e.Title).HasMaxLength(255);
             entity.Property(e => e.UpdateAt).HasColumnType("datetime");
-            entity.Property(e => e.UrlImg).IsUnicode(false);
 
             entity.HasOne(d => d.User).WithMany(p => p.Blogs)
                 .HasForeignKey(d => d.UserId)
@@ -109,7 +99,6 @@ public partial class FskContext : DbContext
             entity.ToTable("Consulting");
 
             entity.Property(e => e.Id).ValueGeneratedNever();
-            entity.Property(e => e.Description).IsUnicode(false);
 
             entity.HasOne(d => d.FengShui).WithMany(p => p.Consultings)
                 .HasForeignKey(d => d.FengShuiId)
@@ -122,9 +111,7 @@ public partial class FskContext : DbContext
             entity.ToTable("ConsultingDetail");
 
             entity.Property(e => e.Id).ValueGeneratedNever();
-            entity.Property(e => e.ItemType)
-                .HasMaxLength(50)
-                .IsUnicode(false);
+            entity.Property(e => e.ItemType).HasMaxLength(50);
 
             entity.HasOne(d => d.Consulting).WithMany(p => p.ConsultingDetails)
                 .HasForeignKey(d => d.ConsultingId)
@@ -142,37 +129,19 @@ public partial class FskContext : DbContext
             entity.ToTable("FengShui");
 
             entity.Property(e => e.Id).ValueGeneratedNever();
-            entity.Property(e => e.Color)
-                .HasMaxLength(20)
-                .IsUnicode(false);
-            entity.Property(e => e.Description).IsUnicode(false);
-            entity.Property(e => e.Direction)
-                .HasMaxLength(50)
-                .IsUnicode(false);
-            entity.Property(e => e.Element)
-                .HasMaxLength(30)
-                .IsUnicode(false);
-            entity.Property(e => e.LuckyNumber)
-                .HasMaxLength(10)
-                .IsUnicode(false);
+            entity.Property(e => e.Color).HasMaxLength(20);
+            entity.Property(e => e.Direction).HasMaxLength(50);
+            entity.Property(e => e.Element).HasMaxLength(30);
+            entity.Property(e => e.LuckyNumber).HasMaxLength(10);
         });
 
         modelBuilder.Entity<Fish>(entity =>
         {
             entity.Property(e => e.Id).ValueGeneratedNever();
-            entity.Property(e => e.Color)
-                .HasMaxLength(20)
-                .IsUnicode(false);
-            entity.Property(e => e.Description)
-                .HasMaxLength(255)
-                .IsUnicode(false);
-            entity.Property(e => e.Name)
-                .HasMaxLength(50)
-                .IsUnicode(false);
-            entity.Property(e => e.Size)
-                .HasMaxLength(20)
-                .IsUnicode(false);
-            entity.Property(e => e.UrlImg).IsUnicode(false);
+            entity.Property(e => e.Color).HasMaxLength(20);
+            entity.Property(e => e.Description).HasMaxLength(255);
+            entity.Property(e => e.Name).HasMaxLength(50);
+            entity.Property(e => e.Size).HasMaxLength(20);
 
             entity.HasOne(d => d.ItemType).WithMany(p => p.Fish)
                 .HasForeignKey(d => d.ItemTypeId)
@@ -185,9 +154,7 @@ public partial class FskContext : DbContext
             entity.ToTable("Harmony");
 
             entity.Property(e => e.Id).ValueGeneratedNever();
-            entity.Property(e => e.Description)
-                .HasMaxLength(255)
-                .IsUnicode(false);
+            entity.Property(e => e.Description).HasMaxLength(255);
 
             entity.HasOne(d => d.Fish).WithMany(p => p.Harmonies)
                 .HasForeignKey(d => d.FishId)
@@ -205,12 +172,8 @@ public partial class FskContext : DbContext
             entity.ToTable("ItemType");
 
             entity.Property(e => e.Id).ValueGeneratedNever();
-            entity.Property(e => e.Description)
-                .HasMaxLength(255)
-                .IsUnicode(false);
-            entity.Property(e => e.Name)
-                .HasMaxLength(20)
-                .IsUnicode(false);
+            entity.Property(e => e.Description).HasMaxLength(255);
+            entity.Property(e => e.Name).HasMaxLength(20);
         });
 
         modelBuilder.Entity<LifePath>(entity =>
@@ -232,13 +195,10 @@ public partial class FskContext : DbContext
             entity.ToTable("PaymentPlan");
 
             entity.Property(e => e.Id).ValueGeneratedNever();
+            entity.Property(e => e.Amount).HasColumnType("decimal(18, 0)");
             entity.Property(e => e.CreateAt).HasColumnType("datetime");
-            entity.Property(e => e.Description)
-                .HasMaxLength(255)
-                .IsUnicode(false);
-            entity.Property(e => e.Status)
-                .HasMaxLength(10)
-                .IsUnicode(false);
+            entity.Property(e => e.Description).HasMaxLength(255);
+            entity.Property(e => e.Status).HasMaxLength(10);
             entity.Property(e => e.UpdateAt).HasColumnType("datetime");
         });
 
@@ -247,19 +207,12 @@ public partial class FskContext : DbContext
             entity.ToTable("Pond");
 
             entity.Property(e => e.Id).ValueGeneratedNever();
-            entity.Property(e => e.Description)
-                .HasMaxLength(255)
-                .IsUnicode(false);
-            entity.Property(e => e.Material)
-                .HasMaxLength(50)
-                .IsUnicode(false);
+            entity.Property(e => e.Description).HasMaxLength(255);
+            entity.Property(e => e.Material).HasMaxLength(50);
             entity.Property(e => e.Shape)
                 .HasMaxLength(50)
                 .IsUnicode(false);
-            entity.Property(e => e.UrlImg).IsUnicode(false);
-            entity.Property(e => e.WaterLevel)
-                .HasMaxLength(20)
-                .IsUnicode(false);
+            entity.Property(e => e.WaterLevel).HasMaxLength(20);
 
             entity.HasOne(d => d.ItemType).WithMany(p => p.Ponds)
                 .HasForeignKey(d => d.ItemTypeId)
@@ -274,15 +227,9 @@ public partial class FskContext : DbContext
             entity.Property(e => e.Id).ValueGeneratedNever();
             entity.Property(e => e.Amount).HasColumnType("decimal(18, 0)");
             entity.Property(e => e.CreateAt).HasColumnType("datetime");
-            entity.Property(e => e.Description)
-                .HasMaxLength(255)
-                .IsUnicode(false);
-            entity.Property(e => e.PaymentMethod)
-                .HasMaxLength(30)
-                .IsUnicode(false);
-            entity.Property(e => e.Status)
-                .HasMaxLength(20)
-                .IsUnicode(false);
+            entity.Property(e => e.Description).HasMaxLength(255);
+            entity.Property(e => e.PaymentMethod).HasMaxLength(30);
+            entity.Property(e => e.Status).HasMaxLength(20);
 
             entity.HasOne(d => d.Advertising).WithMany(p => p.Transactions)
                 .HasForeignKey(d => d.AdvertisingId)
@@ -296,29 +243,16 @@ public partial class FskContext : DbContext
 
             entity.Property(e => e.Id).ValueGeneratedNever();
             entity.Property(e => e.CreateAt).HasColumnType("datetime");
-            entity.Property(e => e.Email)
-                .HasMaxLength(50)
-                .IsUnicode(false);
-            entity.Property(e => e.FullName)
-                .HasMaxLength(50)
-                .IsUnicode(false);
-            entity.Property(e => e.Gender)
-                .HasMaxLength(10)
-                .IsUnicode(false);
+            entity.Property(e => e.Email).HasMaxLength(50);
+            entity.Property(e => e.FullName).HasMaxLength(50);
+            entity.Property(e => e.Gender).HasMaxLength(10);
             entity.Property(e => e.Password)
                 .HasMaxLength(64)
                 .IsUnicode(false);
-            entity.Property(e => e.PhoneNumber)
-                .HasMaxLength(20)
-                .IsUnicode(false);
-            entity.Property(e => e.Role)
-                .HasMaxLength(10)
-                .IsUnicode(false);
-            entity.Property(e => e.Status)
-                .HasMaxLength(20)
-                .IsUnicode(false);
+            entity.Property(e => e.PhoneNumber).HasMaxLength(20);
+            entity.Property(e => e.Role).HasMaxLength(10);
+            entity.Property(e => e.Status).HasMaxLength(20);
             entity.Property(e => e.UpdateAt).HasColumnType("datetime");
-            entity.Property(e => e.UrlImg).IsUnicode(false);
 
             entity.HasOne(d => d.FengShui).WithMany(p => p.Users)
                 .HasForeignKey(d => d.FengShuiId)
