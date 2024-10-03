@@ -19,7 +19,7 @@ namespace Feng_Shui_Koi.API.Services.Implements
     {
         private VonageClient _vonageClient;
 
-        public AuthService(IUnitOfWork<FengShuiKoiContext> unitOfWork, ILogger<AuthService> logger, IMapper mapper, IHttpContextAccessor httpContextAccessor, VonageClient vonageClient) : base(unitOfWork, logger, mapper, httpContextAccessor)
+        public AuthService(IUnitOfWork<FskContext> unitOfWork, ILogger<AuthService> logger, IMapper mapper, IHttpContextAccessor httpContextAccessor, VonageClient vonageClient) : base(unitOfWork, logger, mapper, httpContextAccessor)
         {
             _vonageClient = vonageClient;
         }

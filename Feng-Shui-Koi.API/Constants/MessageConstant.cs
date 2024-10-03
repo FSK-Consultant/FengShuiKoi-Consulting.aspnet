@@ -28,12 +28,15 @@
             public const string CreateUserFailed = "Tạo tài khoản thất bại";
             public const string EmptyUserId = "User id bị trống";
             public const string UserNotFound = "Không tìm thấy người dùng";
+            public const string UpdateUserInfoFailed = "Cập nhật thông tin người dùng thất bại";
         }
         public static class BlogMessage
         {
             public const string EmptyBlogId = "Blog id bị trống";
             public const string CreateBlogFailed = "Tạo bài viết thất bại";
             public const string BlogNotFound = "Không tìm thấy bài viết";
+            public const string InvalidBlogStatus = "Trạng thái bài viết không hợp lệ";
+            public const string UpdateStatusFailed = "Cập nhật trạng thái thất bại";
 
         }
         public static class FengShuiMessage
@@ -65,5 +68,12 @@
             public const string CreateHarmonyFailed = "Tạo chỉ số tương hợp thất bại";
         }
 
+        public static class PondMessage
+        {
+            public const string PondIdAlreadyExist = "Id hồ đã tồn tại";
+            public const string EmptyPondId = "Pond id bị trống";
+            public const string PondNotFound = "Không tìm thấy hồ";
+            public const string CreatePondFailed = "Tạo Hồ thất bại";
+        }
     }
 }
