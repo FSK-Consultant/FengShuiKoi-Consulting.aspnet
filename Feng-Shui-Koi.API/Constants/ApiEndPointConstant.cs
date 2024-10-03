@@ -38,5 +38,11 @@
             public const string UpdateInfoEndpoint = PondEndpoint + "/info";
             public const string UpdateImgEndPoint = PondEndpoint + "/image";
         }
+        public static class PaymentPlan
+        {
+            public const string PaymentPlansEndpoint = ApiEndpoint + "/payment-plans";
+            public const string PaymentPlanEndpoint = PaymentPlansEndpoint + "/{id}";
+            public const string UpdatePaymentPlanEndpoint = PaymentPlanEndpoint + "/info";
+        }
     }
 }

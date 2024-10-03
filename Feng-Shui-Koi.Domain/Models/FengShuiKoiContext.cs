@@ -69,7 +69,7 @@ public partial class FengShuiKoiContext : DbContext
                 .HasMaxLength(20)
                 .IsUnicode(false);
             entity.Property(e => e.UpdateAt).HasColumnType("datetime");
-            entity.Property(e => e.UrlImg).IsUnicode(false);cd 
+            entity.Property(e => e.UrlImg).IsUnicode(false);
 
             entity.HasOne(d => d.PaymentPlan).WithMany(p => p.Advertisings)
                 .HasForeignKey(d => d.PaymentPlanId)

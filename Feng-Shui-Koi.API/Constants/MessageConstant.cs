@@ -54,6 +54,16 @@
             public const string EmptyPondId = "Pond id bị trống";
             public const string PondNotFound = "Không tìm thấy hồ";
             public const string CreatePondFailed = "Tạo Hồ thất bại";
+            //public const string UpdatePondFailed = "Cập nhật hồ thất bại";
+            public const string ItemtypeNotFound = "Không tìm thấy loại vật phẩm";
+        }
+        public static class PaymentPlanMessage
+        {
+            public const string PaymentPlanIdAlreadyExist = "Id gói thanh toán đã tồn tại";
+            public const string EmptyPaymentPlanId = "PaymentPlan id bị trống";
+            public const string PaymentPlanNotFound = "Không tìm thấy gói thanh toán";
+            public const string CreatePaymentPlanFailed = "Tạo gói thanh toán thất bại";
+            public const string UpdatePaymentPlanFailed = "Cập nhật gói thanh toán thất bại";
         }
     }
 }
