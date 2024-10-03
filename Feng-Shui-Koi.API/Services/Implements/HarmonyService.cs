@@ -11,10 +11,12 @@ namespace Feng_Shui_Koi.API.Services.Implements
 {
     public class HarmonyService : BaseService<Harmony>, IHarmonyService
     {
-        public HarmonyService(IUnitOfWork<FengShuiKoiContext> unitOfWork, ILogger<Harmony> logger, IMapper mapper, IHttpContextAccessor httpContextAccessor) : base(unitOfWork, logger, mapper, httpContextAccessor)
-        {
+        //public HarmonyService(IUnitOfWork<FengShuiKoiContext> unitOfWork, ILogger<Harmony> logger, IMapper mapper, IHttpContextAccessor httpContextAccessor) : base(unitOfWork, logger, mapper, httpContextAccessor)
 
+        public HarmonyService(IUnitOfWork<FskContext> unitOfWork, ILogger<Harmony> logger, IMapper mapper, IHttpContextAccessor httpContextAccessor) : base(unitOfWork, logger, mapper, httpContextAccessor)
+        {
         }
+
 
         /// <summary>
         /// CREATE HARMONY | ADMIN

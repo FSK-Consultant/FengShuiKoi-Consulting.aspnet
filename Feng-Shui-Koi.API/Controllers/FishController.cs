@@ -41,7 +41,7 @@ namespace Feng_Shui_Koi.API.Controllers
         
 
         //CRUD: R *** DONE ***
-        [HttpGet(ApiEndPointConstant.Fish.FishEndpoint)]
+        [HttpGet(ApiEndPointConstant.Fish.FishesEndpoint)]
         [ProducesResponseType(typeof(FishResponse), StatusCodes.Status200OK)]
         //[CustomAuthorize(RoleEnum.Admin, RoleEnum.User)]
         public async Task<IActionResult> GetFishById([FromRoute] Guid id)
@@ -51,7 +51,7 @@ namespace Feng_Shui_Koi.API.Controllers
         }
 
         //CRUD: Rn *** DONE ***
-        [HttpGet(ApiEndPointConstant.Fish.FishesEndpoint)]
+        [HttpGet(ApiEndPointConstant.Fish.FishEndpoint)]
         [ProducesResponseType(typeof(IPaginate<FishResponse>), StatusCodes.Status200OK)]
         //[CustomAuthorize(RoleEnum.Admin)]
         public async Task<IActionResult> GetFishes([FromQuery] int page = 1, [FromQuery] int size = 10)

@@ -12,7 +12,7 @@ namespace Feng_Shui_Koi.API.Services.Implements
     public class FishService : BaseService<Fish>, IFishService
     {
         private readonly IFirebaseService _firebaseService;
-        public FishService(IUnitOfWork<FengShuiKoiContext> unitOfWork, ILogger<Fish> logger, IMapper mapper, IHttpContextAccessor httpContextAccessor, IFirebaseService firebaseService, IAuthService authService) : base(unitOfWork, logger, mapper, httpContextAccessor)
+        public FishService(IUnitOfWork<FskContext> unitOfWork, ILogger<Fish> logger, IMapper mapper, IHttpContextAccessor httpContextAccessor, IFirebaseService firebaseService, IAuthService authService) : base(unitOfWork, logger, mapper, httpContextAccessor)
         {
             _firebaseService = firebaseService;
         }
