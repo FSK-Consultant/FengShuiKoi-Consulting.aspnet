@@ -1,6 +1,4 @@
-﻿using Feng_Shui_Koi.API.Payload.Request;
-using Feng_Shui_Koi.API.Payload.Request.Fish;
-using Feng_Shui_Koi.API.Payload.Response;
+﻿using Feng_Shui_Koi.API.Payload.Request.Fish;
 using Feng_Shui_Koi.API.Payload.Response.Fish;
 using Feng_Shui_Koi.Domain.Paginate;
 

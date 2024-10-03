@@ -26,8 +26,8 @@ namespace Feng_Shui_Koi.API.Controllers
         //CRUD: C *** DONE ***
         [HttpPost(ApiEndPointConstant.Fish.FishEndpoint)] //Đường dẫn url tạo cá
         [ProducesResponseType(typeof(FishResponse), StatusCodes.Status200OK)] //Trả về kiểu CreateFishResponse khi thành công
-        [CustomAuthorize(RoleEnum.Admin)] //Xác thực quyền truy cập, chỉ admin mới tạo cá
-        public async Task<IActionResult> CreateFish([FromBody] FishRequest createFishRequest)
+        //[CustomAuthorize(RoleEnum.Admin)] //Xác thực quyền truy cập, chỉ admin mới tạo cá
+        public async Task<IActionResult> CreateFish([FromForm] FishRequest createFishRequest)
         {
             var response = await _fishService.CreateFish(createFishRequest);
             if (response == null)
@@ -43,7 +43,7 @@ namespace Feng_Shui_Koi.API.Controllers
         //CRUD: R *** DONE ***
         [HttpGet(ApiEndPointConstant.Fish.FishEndpoint)]
         [ProducesResponseType(typeof(FishResponse), StatusCodes.Status200OK)]
-        [CustomAuthorize(RoleEnum.Admin, RoleEnum.User)]
+        //[CustomAuthorize(RoleEnum.Admin, RoleEnum.User)]
         public async Task<IActionResult> GetFishById([FromRoute] Guid id)
         {
             var response = await _fishService.GetFishById(id);
@@ -53,7 +53,7 @@ namespace Feng_Shui_Koi.API.Controllers
         //CRUD: Rn *** DONE ***
         [HttpGet(ApiEndPointConstant.Fish.FishesEndpoint)]
         [ProducesResponseType(typeof(IPaginate<FishResponse>), StatusCodes.Status200OK)]
-        [CustomAuthorize(RoleEnum.Admin)]
+        //[CustomAuthorize(RoleEnum.Admin)]
         public async Task<IActionResult> GetFishes([FromQuery] int page = 1, [FromQuery] int size = 10)
         {
             var response = await _fishService.GetFishes(page, size);
@@ -62,8 +62,8 @@ namespace Feng_Shui_Koi.API.Controllers
 
         //CRUD: U
         [HttpPut(ApiEndPointConstant.Fish.UpdateInfoEndpoint)]
-        [CustomAuthorize(RoleEnum.Admin, RoleEnum.User)]
-        public async Task<IActionResult> UpdateFishInfo([FromRoute] Guid id, [FromBody] FishRequest updateFishRequest)
+        //[CustomAuthorize(RoleEnum.Admin, RoleEnum.User)]
+        public async Task<IActionResult> UpdateFishInfo([FromRoute] Guid id, [FromForm] FishRequest updateFishRequest)
         {
             var response = await _fishService.UpdateFishInfo(id, updateFishRequest);
             return Ok(response);
@@ -72,7 +72,7 @@ namespace Feng_Shui_Koi.API.Controllers
 
         //CRUD: U - IMG
         [HttpPut(ApiEndPointConstant.Fish.updateImgEndpoint)]
-        [CustomAuthorize(RoleEnum.Admin)]
+        //[CustomAuthorize(RoleEnum.Admin)]
         public async Task<IActionResult> UpdateFishImage([FromRoute] Guid id, IFormFile imgFile)
         {
             var response = await _fishService.UpdateFishImage(id, imgFile);

@@ -53,5 +53,10 @@
             public const string EmptyFishId = "Fish id bị trống";
             public const string FishNotFound = "Không tìm thấy cá";
         }
+
+        public static class ItemTypeMessage
+        {
+            public const string ItemTypeNotFound = "Không tìm thấy loại sản phẩm";
+        }
     }
 }
