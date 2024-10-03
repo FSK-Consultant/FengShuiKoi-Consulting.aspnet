@@ -38,5 +38,12 @@
             public const string updateImgEndpoint = FishesEndpoint + "/image";
 
         }
+
+        public static class Harmony
+        {
+            public const string HarmonyEndpoint = ApiEndpoint + "/harmony";
+            public const string HarmoniesEndpoint = HarmonyEndpoint + "/{id}";
+            public const string UpdateInfoEndpoint = HarmoniesEndpoint + "/info";
+        }
     }
 }

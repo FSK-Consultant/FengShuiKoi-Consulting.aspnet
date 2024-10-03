@@ -58,5 +58,12 @@
         {
             public const string ItemTypeNotFound = "Không tìm thấy loại sản phẩm";
         }
+
+        public static class HarmonyMessage
+        {
+            public const string HarmonyAlreadyExist = "Chỉ số tương hợp đã tồn tại";
+            public const string CreateHarmonyFailed = "Tạo chỉ số tương hợp thất bại";
+        }
+
     }
 }
