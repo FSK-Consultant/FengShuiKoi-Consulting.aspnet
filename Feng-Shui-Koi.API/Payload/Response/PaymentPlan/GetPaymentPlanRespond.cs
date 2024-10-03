@@ -3,11 +3,11 @@
     public class GetPaymentPlanResponse
     {
         public Guid Id { get; set; }
-        public int Amount { get; set; }
-        public string Status { get; set; }
-        public string Description { get; set; }
-        public DateTime CreateAt { get; set; }
-        public DateTime UpdateAt { get; set; }
-        public int ExpiredDay { get; set; }
+        public decimal? Amount { get; set; }
+        public string? Status { get; set; }
+        public string? Description { get; set; }
+        public DateTime? CreateAt { get; set; }
+        public DateTime? UpdateAt { get; set; }
+        public int? ExpiredDay { get; set; }
     }
 }

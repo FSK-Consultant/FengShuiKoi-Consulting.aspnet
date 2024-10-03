@@ -38,6 +38,21 @@
             public const string UpdateInfoEndpoint = PondEndpoint + "/info";
             public const string UpdateImgEndPoint = PondEndpoint + "/image";
         }
+        public static class Fish
+        {
+            public const string FishEndpoint = ApiEndpoint + "/fish";
+            public const string FishesEndpoint = FishEndpoint + "/{id}";
+            public const string UpdateInfoEndpoint = FishesEndpoint + "/info";
+            public const string updateImgEndpoint = FishesEndpoint + "/image";
+
+        }
+
+        public static class Harmony
+        {
+            public const string HarmonyEndpoint = ApiEndpoint + "/harmony";
+            public const string HarmoniesEndpoint = HarmonyEndpoint + "/{id}";
+            public const string UpdateInfoEndpoint = HarmoniesEndpoint + "/info";
+        }
         public static class PaymentPlan
         {
             public const string PaymentPlansEndpoint = ApiEndpoint + "/payment-plans";

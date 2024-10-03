@@ -8,10 +8,10 @@ using Feng_Shui_Koi.API.Payload.Response.PaymentPlan;
 using Feng_Shui_Koi.API.Services.Interfaces;
 using Feng_Shui_Koi.API.Constants;
 using Microsoft.EntityFrameworkCore;
-using Feng_Shui_Koi.API.Payload.Response.Pond;
+
 public class PaymentPlanService : BaseService<PaymentPlan>, IPaymentPlanService
 {
-    public PaymentPlanService(IUnitOfWork<FengShuiKoiContext> unitOfWork, ILogger<PaymentPlan> logger, IMapper mapper, IHttpContextAccessor httpContextAccessor)
+    public PaymentPlanService(IUnitOfWork<FskContext> unitOfWork, ILogger<PaymentPlan> logger, IMapper mapper, IHttpContextAccessor httpContextAccessor)
         : base(unitOfWork, logger, mapper, httpContextAccessor)
     {
     }
@@ -24,10 +24,9 @@ public class PaymentPlanService : BaseService<PaymentPlan>, IPaymentPlanService
         newPaymentPlan.Id = Guid.NewGuid();
         newPaymentPlan.CreateAt = DateTime.UtcNow.AddHours(7);
         newPaymentPlan.UpdateAt = DateTime.UtcNow.AddHours(7);
-
         await _unitOfWork.GetRepository<PaymentPlan>().InsertAsync(newPaymentPlan);
         bool isSuccessful = await _unitOfWork.CommitAsync() > 0;
-        if (!isSuccessful) throw new Exception("Failed to create PaymentPlan");
+        if (!isSuccessful) throw new Exception(MessageConstant.PaymentPlanMessage.CreatePaymentPlanFailed);
 
         return _mapper.Map<CreatePaymentPlanResponse>(newPaymentPlan);
     }
@@ -35,18 +34,18 @@ public class PaymentPlanService : BaseService<PaymentPlan>, IPaymentPlanService
 
     public async Task<CreatePaymentPlanResponse> GetPaymentPlanById(Guid id)
     {
-        if (id == Guid.Empty) throw new BadHttpRequestException("Empty PaymentPlan ID");
+        if (id == Guid.Empty) throw new BadHttpRequestException(MessageConstant.PaymentPlanMessage.EmptyPaymentPlanId);
 
         PaymentPlan paymentPlan = await _unitOfWork.GetRepository<PaymentPlan>().SingleOrDefaultAsync(
             predicate: x => x.Id.Equals(id));
 
-        if (paymentPlan == null) throw new KeyNotFoundException("PaymentPlan not found");
+        if (paymentPlan == null) throw new KeyNotFoundException(MessageConstant.PaymentPlanMessage.PaymentPlanNotFound);
 
         return _mapper.Map<CreatePaymentPlanResponse>(paymentPlan);
     }
     public async Task<IPaginate<GetPaymentPlanResponse>> GetPaymentPlans(int page, int size)
     {
-        IPaginate<GetPondResponse> paymentPlans = (IPaginate<GetPondResponse>)await _unitOfWork.GetRepository<PaymentPlan>().GetPagingListAsync(
+        IPaginate<GetPaymentPlanResponse> paymentPlans = await _unitOfWork.GetRepository<PaymentPlan>().GetPagingListAsync(
 
             selector: x => new GetPaymentPlanResponse
             {
@@ -67,10 +66,10 @@ public class PaymentPlanService : BaseService<PaymentPlan>, IPaymentPlanService
 
     public async Task<bool> UpdatePaymentPlan(Guid id, UpdatePaymentPlanRequest updatePaymentPlanRequest)
     {
-        if (id == Guid.Empty) throw new BadHttpRequestException("Empty PaymentPlan ID");
+        if (id == Guid.Empty) throw new BadHttpRequestException(MessageConstant.PaymentPlanMessage.EmptyPaymentPlanId);
 
         PaymentPlan existingPaymentPlan = await _unitOfWork.GetRepository<PaymentPlan>().SingleOrDefaultAsync(predicate: x => x.Id.Equals(id));
-        if (existingPaymentPlan == null) throw new KeyNotFoundException("PaymentPlan not found");
+        if (existingPaymentPlan == null) throw new KeyNotFoundException(MessageConstant.PaymentPlanMessage.PaymentPlanNotFound);
 
         existingPaymentPlan = _mapper.Map(updatePaymentPlanRequest, existingPaymentPlan);
         existingPaymentPlan.UpdateAt = DateTime.UtcNow.AddHours(7);

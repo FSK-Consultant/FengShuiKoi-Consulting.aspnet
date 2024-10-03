@@ -8,9 +8,8 @@ namespace Feng_Shui_Koi.API.Services.Interfaces
     {
         Task<CreatePaymentPlanResponse> CreatePaymentPlan(CreatePaymentPlanRequest request);
         Task<CreatePaymentPlanResponse> GetPaymentPlanById(Guid id);
-        Task<IPaginate<GetPaymentPlanResponse>> GetPaymentPlans(int page, int size);  
+        Task<IPaginate<GetPaymentPlanResponse>> GetPaymentPlans(int page, int size);
         Task<bool> UpdatePaymentPlan(Guid id, UpdatePaymentPlanRequest request);
-       
     }
 
 }
