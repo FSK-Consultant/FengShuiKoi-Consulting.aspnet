@@ -16,7 +16,7 @@ namespace Feng_Shui_Koi.API.Services.Implements
     public class BlogService : BaseService<BlogService>, IBlogService
     {
         private readonly IFirebaseService _firebaseService;
-        public BlogService(IUnitOfWork<FengShuiKoiContext> unitOfWork, ILogger<BlogService> logger, IMapper mapper, IHttpContextAccessor httpContextAccessor, IFirebaseService firebaseService) : base(unitOfWork, logger, mapper, httpContextAccessor)
+        public BlogService(IUnitOfWork<FskContext> unitOfWork, ILogger<BlogService> logger, IMapper mapper, IHttpContextAccessor httpContextAccessor, IFirebaseService firebaseService) : base(unitOfWork, logger, mapper, httpContextAccessor)
         {
             _firebaseService = firebaseService;
         }
