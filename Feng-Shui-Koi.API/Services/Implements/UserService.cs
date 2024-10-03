@@ -36,7 +36,7 @@ namespace Feng_Shui_Koi.API.Services.Implements
             User newUser = _mapper.Map<User>(createUserRequest);
             newUser.Id = Guid.NewGuid();
             newUser.Password = PasswordUtil.HashPassword(createUserRequest.Password);
-            newUser.FullName = string.IsNullOrEmpty(createUserRequest.FullName) ? "User" : createUserRequest.FullName; 
+            newUser.FullName = string.IsNullOrEmpty(createUserRequest.FullName) ? "User" : createUserRequest.FullName;
             newUser.Role = RoleEnum.User.GetDescriptionFromEnum();
             newUser.Status = AccountStatus.Active.GetDescriptionFromEnum();
             newUser.CreateAt = DateTime.UtcNow.AddHours(7);

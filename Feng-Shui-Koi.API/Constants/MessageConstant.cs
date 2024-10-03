@@ -48,6 +48,26 @@
         {
             public const string LifePathNotFound = "Không tìm thấy con đường số";
         }
+
+        public static class FishMessage
+        {
+            public const string CreateFishFailed = "Tạo cá thất bại";
+            public const string FishNameAlreadyExist = "Tên cá đã tồn tại";
+            public const string EmptyFishId = "Fish id bị trống";
+            public const string FishNotFound = "Không tìm thấy cá";
+        }
+
+        public static class ItemTypeMessage
+        {
+            public const string ItemTypeNotFound = "Không tìm thấy loại sản phẩm";
+        }
+
+        public static class HarmonyMessage
+        {
+            public const string HarmonyAlreadyExist = "Chỉ số tương hợp đã tồn tại";
+            public const string CreateHarmonyFailed = "Tạo chỉ số tương hợp thất bại";
+        }
+
         public static class PondMessage
         {
             public const string PondIdAlreadyExist = "Id hồ đã tồn tại";

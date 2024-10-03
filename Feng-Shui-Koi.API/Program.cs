@@ -21,7 +21,8 @@ builder.Services.AddAutoMapper(AppDomain.CurrentDomain.GetAssemblies());
 builder.Services.AddHttpContextAccessor();
 builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddConfigSwagger();
-builder.Services.AddScoped<IPondService, PondService>();
+builder.Services.AddScoped<IFishService, FishService>();
+builder.Services.AddScoped<IHarmonyService, HarmonyService>();
 var app = builder.Build();
 
 app.UseMiddleware<ExceptionHandlingMiddleware>();
