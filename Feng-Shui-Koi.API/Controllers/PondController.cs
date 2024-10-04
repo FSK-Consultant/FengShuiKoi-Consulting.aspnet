@@ -1,7 +1,9 @@
 ﻿using Feng_Shui_Koi.API.Constants;
+using Feng_Shui_Koi.API.Enums;
 using Feng_Shui_Koi.API.Payload.Request.Pond;
 using Feng_Shui_Koi.API.Payload.Response.Pond;
 using Feng_Shui_Koi.API.Services.Interfaces;
+using Feng_Shui_Koi.API.Validators;
 using Feng_Shui_Koi.Domain.Paginate;
 using Microsoft.AspNetCore.Mvc;
 
@@ -27,6 +29,7 @@ namespace Feng_Shui_Koi.API.Controllers
 
         [HttpGet(ApiEndPointConstant.Pond.PondEndpoint)]
         [ProducesResponseType(typeof(GetPondResponse), StatusCodes.Status200OK)]
+        [CustomAuthorize(RoleEnum.Admin, RoleEnum.User)]
         public async Task<IActionResult> GetPondById([FromRoute] Guid id)
         {
             var response = await _pondService.GetPondById(id);
@@ -35,6 +38,7 @@ namespace Feng_Shui_Koi.API.Controllers
 
         [HttpGet(ApiEndPointConstant.Pond.PondsEndpoint)]
         [ProducesResponseType(typeof(IPaginate<GetPondResponse>), StatusCodes.Status200OK)]
+        [CustomAuthorize(RoleEnum.Admin)]
         public async Task<IActionResult> GetPonds([FromQuery] int page = 1, [FromQuery] int size = 10)
         {
             var response = await _pondService.GetPonds(page, size);
@@ -42,6 +46,7 @@ namespace Feng_Shui_Koi.API.Controllers
         }
 
         [HttpPut(ApiEndPointConstant.Pond.UpdateInfoEndpoint)]
+        [CustomAuthorize(RoleEnum.Admin, RoleEnum.User)]
         public async Task<IActionResult> UpdatePondInfo([FromRoute] Guid id, [FromBody] UpdatePondRequest updatePondRequest)
         {
             var response = await _pondService.UpdatePondInfo(id, updatePondRequest);
@@ -49,6 +54,7 @@ namespace Feng_Shui_Koi.API.Controllers
         }
 
         [HttpPut(ApiEndPointConstant.Pond.UpdateImgEndPoint)]
+        [CustomAuthorize(RoleEnum.Admin, RoleEnum.User)]
         public async Task<IActionResult> UpdatePondImage([FromRoute] Guid id, IFormFile imgFile)
         {
             var response = await _pondService.UpdatePondImage(id, imgFile);
