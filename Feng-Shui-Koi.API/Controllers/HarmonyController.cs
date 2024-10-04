@@ -8,7 +8,6 @@ using Microsoft.AspNetCore.Mvc;
 namespace Feng_Shui_Koi.API.Controllers
 {
     [ApiController]
-    [Route("api/[controller]")]
     public class HarmonyController : BaseController<HarmonyController>
     {
         private readonly IHarmonyService _harmonyService;
@@ -20,8 +19,8 @@ namespace Feng_Shui_Koi.API.Controllers
 
         [HttpPost(ApiEndPointConstant.Harmony.HarmonyEndpoint)]
         [ProducesResponseType(typeof(CreateHarmonyResponse), StatusCodes.Status200OK)]
-        //[CustomAuthorize(Enums.RoleEnum.Admin)] 
-        public async Task<IActionResult> CreateHarmony([FromForm] CreateHarmonyRequest createHarmonyRequest)
+        [CustomAuthorize(Enums.RoleEnum.Admin)]
+        public async Task<IActionResult> CreateHarmony([FromBody] CreateHarmonyRequest createHarmonyRequest)
         {
             var response = await _harmonyService.CreateHarmony(createHarmonyRequest);
             if(response == null)
