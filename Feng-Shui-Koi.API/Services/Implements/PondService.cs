@@ -1,9 +1,7 @@
 ﻿using AutoMapper;
 using Feng_Shui_Koi.API.Constants;
 using Feng_Shui_Koi.API.Enums;
-using Feng_Shui_Koi.API.Payload.Request;
 using Feng_Shui_Koi.API.Payload.Request.Pond;
-using Feng_Shui_Koi.API.Payload.Response;
 using Feng_Shui_Koi.API.Payload.Response.Pond;
 using Feng_Shui_Koi.API.Services.Interfaces;
 using Feng_Shui_Koi.API.Utils;
@@ -23,25 +21,27 @@ namespace Feng_Shui_Koi.API.Services.Implements
             _firebaseService = firebaseService;
         }
 
-
-
         public async Task<CreatePondResponse> CreatePond(CreatePondRequest createPondRequest)
         { 
             
-            var itemType = await _unitOfWork.GetRepository<ItemType>()
-    .SingleOrDefaultAsync(x => x.Name == createPondRequest.ItemType, null, null);
+            ItemType itemType = await _unitOfWork.GetRepository<ItemType>().SingleOrDefaultAsync(predicate: x => x.Name == createPondRequest.ItemType);
+            string? UrlImg = null;
+            
+            UrlImg = await _firebaseService.UploadImage(createPondRequest.ImageFile);
             if (itemType == null)
             {
-                throw new KeyNotFoundException("ItemType not found");
+                throw new KeyNotFoundException(MessageConstant.PondMessage.ItemtypeNotFound);
             }
+            
             Pond newPond = _mapper.Map<Pond>(createPondRequest);
             newPond.Id = Guid.NewGuid();
             _logger.LogInformation($"Create new pond with ID {newPond.Id}");
             newPond.Material = createPondRequest.Material;
             newPond.Shape = createPondRequest.Shape;
             newPond.WaterLevel = createPondRequest.WaterLevel;
+            newPond.UrlImg = UrlImg;
             newPond.Description = createPondRequest.Description;
-            newPond.ItemTypeId = itemType.Id; // Set the ItemTypeId from the retrieved ItemType
+            newPond.ItemTypeId = itemType.Id; 
             await _unitOfWork.GetRepository<Pond>().InsertAsync(newPond);
             bool isSuccessful = await _unitOfWork.CommitAsync() > 0;
             CreatePondResponse pondResponse = null;
