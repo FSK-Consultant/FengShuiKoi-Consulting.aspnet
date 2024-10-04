@@ -33,23 +33,23 @@
         }
         public static class Pond
         {
-            public const string PondsEndpoint = ApiEndpoint + "/Ponds";
+            public const string PondsEndpoint = ApiEndpoint + "/ponds";
             public const string PondEndpoint = PondsEndpoint + "/{id}";
             public const string UpdateInfoEndpoint = PondEndpoint + "/info";
             public const string UpdateImgEndPoint = PondEndpoint + "/image";
         }
         public static class Fish
         {
-            public const string FishEndpoint = ApiEndpoint + "/fish";
+            public const string FishEndpoint = ApiEndpoint + "/fishes";
             public const string FishesEndpoint = FishEndpoint + "/{id}";
             public const string UpdateInfoEndpoint = FishesEndpoint + "/info";
-            public const string updateImgEndpoint = FishesEndpoint + "/image";
+            public const string UpdateImgEndpoint = FishesEndpoint + "/image";
 
         }
 
         public static class Harmony
         {
-            public const string HarmonyEndpoint = ApiEndpoint + "/harmony";
+            public const string HarmonyEndpoint = ApiEndpoint + "/harmonies";
             public const string HarmoniesEndpoint = HarmonyEndpoint + "/{id}";
             public const string UpdateInfoEndpoint = HarmoniesEndpoint + "/info";
         }

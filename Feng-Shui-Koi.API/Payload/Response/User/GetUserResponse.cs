@@ -20,7 +20,7 @@
 
         public string PhoneNumber { get; set; }
 
-        public string Birthdate { get; set; }
+        public DateOnly Birthdate { get; set; }
         public string FengShui { get; set; }
         public string Role { get; set; }
     }

@@ -41,7 +41,7 @@ namespace Feng_Shui_Koi.API.Services.Implements
             newPond.Shape = createPondRequest.Shape;
             newPond.WaterLevel = createPondRequest.WaterLevel;
             newPond.Description = createPondRequest.Description;
-            newPond.ItemTypeId = itemType.Id; // Set the ItemTypeId from the retrieved ItemType
+            newPond.ItemTypeId = itemType.Id;
             await _unitOfWork.GetRepository<Pond>().InsertAsync(newPond);
             bool isSuccessful = await _unitOfWork.CommitAsync() > 0;
             CreatePondResponse pondResponse = null;

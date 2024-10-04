@@ -20,7 +20,7 @@ namespace Feng_Shui_Koi.API.Payload.Request.User
         public string? Gender { get; set; }
 
         [Required(ErrorMessage = "BirthDate is required")]
-        public string BirthDate { get; set; }
+        public DateOnly BirthDate { get; set; }
 
         //[Required(ErrorMessage = "checkOtpRequest is required")]
         //public CheckOtpRequest checkOtpRequest { get; set; }

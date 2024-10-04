@@ -9,7 +9,7 @@ namespace Feng_Shui_Koi.API.Mappers
     {
         public FishMapper()
         {
-            CreateMap<FishRequest, Fish>();
+            CreateMap<CreateFishRequest, Fish>();
             CreateMap<Fish, FishResponse>();
         }
     }

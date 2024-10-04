@@ -9,11 +9,9 @@ namespace Feng_Shui_Koi.API.Mappers
     {
         public UserMapper()
         {
-            CreateMap<CreateUserRequest, User>()
-                       .ForMember(dest => dest.Birthdate, opt => opt.MapFrom(src => DateOnly.Parse(src.BirthDate)));
+            CreateMap<CreateUserRequest, User>();
             CreateMap<User, CreateUserResponse>();
-            CreateMap<User, GetUserResponse>()
-                       .ForMember(dest => dest.Birthdate, opt => opt.MapFrom(src => src.Birthdate.ToString()));
+            CreateMap<User, GetUserResponse>();
         }
     }
 }
