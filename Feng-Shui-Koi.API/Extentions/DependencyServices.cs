@@ -15,6 +15,7 @@ using System.Text;
 using System.Text.Json;
 using Vonage;
 using Vonage.Request;
+using YourProject.API.Services.Implements;
 
 namespace Feng_Shui_Koi.API.Extentions
 {
@@ -75,6 +76,7 @@ namespace Feng_Shui_Koi.API.Extentions
             services.AddScoped<IBlogService, BlogService>();
             services.AddScoped<IPondService, PondService>();
             services.AddScoped<IPaymentPlanService, PaymentPlanService>();
+            services.AddScoped<ITransactionService, TransactionService>();
             return services;
         }
 
