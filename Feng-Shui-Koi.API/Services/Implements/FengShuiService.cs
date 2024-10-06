@@ -4,6 +4,7 @@ using Feng_Shui_Koi.API.Payload.Request.FengShui;
 using Feng_Shui_Koi.API.Payload.Response.FengShui;
 using Feng_Shui_Koi.API.Services.Interfaces;
 using Feng_Shui_Koi.Domain.Models;
+using Feng_Shui_Koi.Domain.Paginate;
 using Feng_Shui_Koi.Repository.Interfaces;
 
 namespace Feng_Shui_Koi.API.Services.Implements
@@ -15,22 +16,30 @@ namespace Feng_Shui_Koi.API.Services.Implements
             _mapper = mapper;
         }
 
-        //public async Task<GetFengShuiResponse> GetFengShuiByElement(GetFengShuiRequest getFengShuiRequest)
-        //{
-        //    if (getFengShuiRequest.Element == string.Empty) throw new BadHttpRequestException(MessageConstant.FengShuiMessage.EmptyFengShui);
-        //    FengShui fengShui = await _unitOfWork.GetRepository<FengShui>().SingleOrDefaultAsync(predicate: x => x.Element == getFengShuiRequest.Element);
-        //    if (fengShui == null) throw new KeyNotFoundException(MessageConstant.FengShuiMessage.FengShuiNotFound);
-        //    var FengShuiElementResponse = _mapper.Map<GetFengShuiResponse>(fengShui);
-        //    return FengShuiElementResponse;
-        //}
-
         public async Task<GetFengShuiResponse> GetFengShuiByElement(String Element)
         {
-            if(Element == string.Empty) throw new BadHttpRequestException(MessageConstant.FengShuiMessage.EmptyFengShui);
+            if (Element == string.Empty) throw new BadHttpRequestException(MessageConstant.FengShuiMessage.EmptyFengShui);
             FengShui fengShui = await _unitOfWork.GetRepository<FengShui>().SingleOrDefaultAsync(predicate: x => x.Element == Element);
             if (fengShui == null) throw new KeyNotFoundException(MessageConstant.FengShuiMessage.FengShuiNotFound);
             var FengShuiElementResponse = _mapper.Map<GetFengShuiResponse>(fengShui);
             return FengShuiElementResponse;
+        }
+
+        public async Task<IPaginate<GetFengShuiResponse>> GetAllFengShui(int page, int size)
+        {
+            IPaginate<GetFengShuiResponse> AllFengShui = await _unitOfWork.GetRepository<FengShui>().GetPagingListAsync(
+            selector: x => new GetFengShuiResponse
+            {
+                Element = x.Element,
+                Direction = x.Direction,
+                Color = x.Color,
+                LuckyNumber = x.LuckyNumber,
+                Description = x.Description
+            },
+            page: page,
+            size: size
+            );
+            return AllFengShui;
         }
     }
 }

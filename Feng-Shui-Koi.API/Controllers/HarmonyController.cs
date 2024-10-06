@@ -23,7 +23,7 @@ namespace Feng_Shui_Koi.API.Controllers
         // FromQuerry: Get all
 
         //CreateHarmony =================================================================
-        [HttpPost(ApiEndPointConstant.Harmony.HarmoniesEndpoint)]
+        [HttpPost(ApiEndPointConstant.Harmony.HarmonyEndpoint)]
         [ProducesResponseType(typeof(CreateHarmonyResponse), StatusCodes.Status200OK)]
         [CustomAuthorize(Enums.RoleEnum.Admin)]
         public async Task<IActionResult> CreateHarmony([FromBody] CreateHarmonyRequest createHarmonyRequest)
