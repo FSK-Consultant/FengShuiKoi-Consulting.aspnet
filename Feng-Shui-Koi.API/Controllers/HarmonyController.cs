@@ -45,6 +45,18 @@ namespace Feng_Shui_Koi.API.Controllers
             var response = await _harmonyService.GetHarmonies(page, size);
             return Ok(response);
         }
+
+
+
+        //GetHarmonyById =================================================================
+        [HttpGet(ApiEndPointConstant.Harmony.HarmonyEndpoint)]
+        [ProducesResponseType(typeof(GetHarmonyResponse), StatusCodes.Status200OK)]
+        //[CustomAuthorize(Enums.RoleEnum.Admin)]
+        public async Task<IActionResult> GetHarmonyById([FromRoute] Guid fishId, [FromRoute] Guid pondId)
+        {
+            var response = await _harmonyService.GetHarmonyById(fishId, pondId);
+            return Ok(response);
+        }
     }
 
 }

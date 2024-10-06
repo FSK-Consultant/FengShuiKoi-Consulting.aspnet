@@ -1,4 +1,6 @@
-﻿namespace Feng_Shui_Koi.API.Constants
+﻿using System.Net.NetworkInformation;
+
+namespace Feng_Shui_Koi.API.Constants
 {
     public static class ApiEndPointConstant
     {
@@ -58,6 +60,11 @@
             public const string PaymentPlansEndpoint = ApiEndpoint + "/payment-plans";
             public const string PaymentPlanEndpoint = PaymentPlansEndpoint + "/{id}";
             public const string UpdatePaymentPlanEndpoint = PaymentPlanEndpoint + "/info";
+        }
+        public static class FengShui
+        {
+            public const string FengShuiEndpoint = ApiEndpoint + "/feng-shui";
+            public const string FengShuiElementEndpoint = FengShuiEndpoint + "/{element}";
         }
     }
 }

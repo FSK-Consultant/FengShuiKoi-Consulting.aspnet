@@ -67,9 +67,13 @@ namespace Feng_Shui_Koi.API.Services.Implements
             return createHarmonyResponse;
         }
 
-        public Task<GetHarmonyResponse> GetHarmony(GetHarmonyRequest getHarmonyRequest)
+        public async Task<GetHarmonyResponse> GetHarmonyById(Guid fishId, Guid pondId)
         {
-            throw new NotImplementedException();
+            if (fishId == Guid.Empty && pondId == Guid.Empty) throw new BadHttpRequestException(MessageConstant.HarmonyMessage.EmptyHarmonyId);
+            Harmony harmony = await _unitOfWork.GetRepository<Harmony>().SingleOrDefaultAsync(predicate: get => get.FishId == fishId && get.PondId == pondId);
+            if (harmony == null) throw new KeyNotFoundException(MessageConstant.HarmonyMessage.HarmonyNotFound);
+            var harmonyResponse = _mapper.Map<GetHarmonyResponse>(harmony);
+            return harmonyResponse;
         }
 
         public async Task<IPaginate<GetHarmonyResponse>> GetHarmonies(int page, int size)

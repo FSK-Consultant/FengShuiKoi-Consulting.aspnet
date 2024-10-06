@@ -42,6 +42,7 @@
         public static class FengShuiMessage
         {
             public const string FengShuiNotFound = "Không tìm thấy bản mệnh";
+            public const string EmptyFengShui = "Bản mệnh bị trống";
         }
 
         public static class LifePathMessage
