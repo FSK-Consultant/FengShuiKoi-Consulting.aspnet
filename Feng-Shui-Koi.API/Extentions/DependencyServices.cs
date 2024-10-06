@@ -77,6 +77,9 @@ namespace Feng_Shui_Koi.API.Extentions
             services.AddScoped<IPondService, PondService>();
             services.AddScoped<IPaymentPlanService, PaymentPlanService>();
             services.AddScoped<ITransactionService, TransactionService>();
+            services.AddScoped<IFishService, FishService>();
+            services.AddScoped<IHarmonyService, HarmonyService>();
+            services.AddScoped<IAdvertisingService, AdvertisingService>();
             return services;
         }
 
