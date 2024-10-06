@@ -17,7 +17,12 @@ namespace Feng_Shui_Koi.API.Controllers
             _harmonyService = harmonyService;
         }
 
-        [HttpPost(ApiEndPointConstant.Harmony.HarmonyEndpoint)]
+        // FromForm: Khi request có gửi file hình ảnh
+        // FromRoute: Get by ID
+        // FromQuerry: Get all
+
+        //CreateHarmony =================================================================
+        [HttpPost(ApiEndPointConstant.Harmony.HarmoniesEndpoint)]
         [ProducesResponseType(typeof(CreateHarmonyResponse), StatusCodes.Status200OK)]
         [CustomAuthorize(Enums.RoleEnum.Admin)]
         public async Task<IActionResult> CreateHarmony([FromBody] CreateHarmonyRequest createHarmonyRequest)
@@ -29,6 +34,16 @@ namespace Feng_Shui_Koi.API.Controllers
                 return Problem($"{MessageConstant.HarmonyMessage.CreateHarmonyFailed}");
             }
             return CreatedAtAction(nameof(CreateHarmony), response);
+        }
+
+        //GetAllHarmonies =================================================================
+        [HttpGet(ApiEndPointConstant.Harmony.HarmoniesEndpoint)]
+        [ProducesResponseType(typeof(GetHarmonyResponse), StatusCodes.Status200OK)]
+        //[CustomAuthorize(Enums.RoleEnum.Admin)]
+        public async Task<IActionResult> GetHarmonies([FromQuery] int page =1, [FromQuery] int size = 10)
+        {
+            var response = await _harmonyService.GetHarmonies(page, size);
+            return Ok(response);
         }
     }
 

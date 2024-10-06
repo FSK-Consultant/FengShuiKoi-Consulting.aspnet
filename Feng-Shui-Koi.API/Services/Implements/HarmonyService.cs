@@ -72,9 +72,9 @@ namespace Feng_Shui_Koi.API.Services.Implements
             throw new NotImplementedException();
         }
 
-        public async Task<IPaginate<GetHarmonyResponse>> GetHarmonys(string? status, int page, int size)
+        public async Task<IPaginate<GetHarmonyResponse>> GetHarmonies(int page, int size)
         {
-            IPaginate<GetHarmonyResponse> harmonys = await _unitOfWork.GetRepository<Harmony>().GetPagingListAsync(
+            IPaginate<GetHarmonyResponse> harmonies = await _unitOfWork.GetRepository<Harmony>().GetPagingListAsync(
                 selector: x => new GetHarmonyResponse
                 {
                     Id = x.Id,
@@ -83,15 +83,10 @@ namespace Feng_Shui_Koi.API.Services.Implements
                     Point = x.Point,
                     Description = x.Description,
                 },
-                //predicate: x => string.IsNullOrEmpty(status) || x.Status.Equals(status),
-                //include: x => x.Include(x => x.Fish).Include(x => x.Pond),
-                //orderBy: x => x.OrderByDescending(x => x.Point),
                 page: page,
-                size: size);
+                size: size
+                );
+            return harmonies;
         }
-
-
-
-
     }
 }

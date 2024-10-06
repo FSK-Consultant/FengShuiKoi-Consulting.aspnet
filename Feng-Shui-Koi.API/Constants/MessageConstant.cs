@@ -66,6 +66,8 @@
         {
             public const string HarmonyAlreadyExist = "Chỉ số tương hợp đã tồn tại";
             public const string CreateHarmonyFailed = "Tạo chỉ số tương hợp thất bại";
+            public const string EmptyHarmonyId = "Chỉ số tương hợp không tồn tại";
+            public const string HarmonyNotFound = "Không tìm thấy chỉ số tương hợp";
         }
 
         public static class PondMessage

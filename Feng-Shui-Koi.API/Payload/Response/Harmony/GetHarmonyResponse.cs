@@ -3,9 +3,9 @@
     public class GetHarmonyResponse
     {
         public Guid Id { get; set; }
-        public string FishId { get; set; }
-        public string PondId { get; set; }
-        public string Point { get; set; }
+        public Guid FishId { get; set; }
+        public Guid PondId { get; set; }
+        public int Point { get; set; }
         public string Description { get; set; }
     }
 }
