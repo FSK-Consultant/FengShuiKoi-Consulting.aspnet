@@ -7,10 +7,9 @@ namespace Feng_Shui_Koi.API.Services.Interfaces
 {
     public interface IPondService
     {
-
-        Task<CreatePondResponse> CreatePond(CreatePondRequest createPondRequest);
-        Task<GetPondResponse> GetPondById(Guid id);
-        Task<IPaginate<GetPondResponse>> GetPonds(int page, int size);
+        Task<PondResponse> CreatePond(CreatePondRequest createPondRequest);
+        Task<PondResponse> GetPondById(Guid id);
+        Task<IPaginate<PondResponse>> GetPonds(int page, int size);
         Task<bool> UpdatePondInfo(Guid id, UpdatePondRequest updatePondRequest);
         Task<string> UpdatePondImage(Guid id, IFormFile imageFile);
     }

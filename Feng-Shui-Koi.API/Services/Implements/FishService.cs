@@ -29,11 +29,7 @@ namespace Feng_Shui_Koi.API.Services.Implements
 
             _logger.LogInformation($"Create new fish with name {createFishRequest.Name}");
 
-            string urlImg = null;
-            if (createFishRequest.Image != null && createFishRequest.Image.Length > 0)
-            {
-                urlImg = await _firebaseService.UploadImage(createFishRequest.Image);
-            }
+            string urlImg = await _firebaseService.UploadImage(createFishRequest.Image);
 
             Fish newFish = _mapper.Map<Fish>(createFishRequest);
 
@@ -93,7 +89,7 @@ namespace Feng_Shui_Koi.API.Services.Implements
             return imageUrl;
         }
 
-        public async Task<bool> UpdateFishInfo(Guid id, CreateFishRequest updateFishRequest)
+        public async Task<bool> UpdateFishInfo(Guid id, UpdateFishRequest updateFishRequest)
         {
             if (id == Guid.Empty) throw new BadHttpRequestException(MessageConstant.FishMessage.EmptyFishId);
             Fish fish = await _unitOfWork.GetRepository<Fish>().SingleOrDefaultAsync(predicate: x => x.Id.Equals(id));

@@ -18,6 +18,8 @@ namespace Feng_Shui_Koi.API.Payload.Request.Pond
 
         [MaxLength(255, ErrorMessage = "Description's max length is 255 characters")]
         public string? Description { get; set; }
+        [Required(ErrorMessage = "Image is required")]
+        public IFormFile? Image { get; set; }
 
     }
 }

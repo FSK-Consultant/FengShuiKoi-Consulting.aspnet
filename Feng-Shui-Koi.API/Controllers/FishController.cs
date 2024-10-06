@@ -56,7 +56,7 @@ namespace Feng_Shui_Koi.API.Controllers
 
         [HttpPut(ApiEndPointConstant.Fish.UpdateInfoEndpoint)]
         [CustomAuthorize(RoleEnum.Admin)]
-        public async Task<IActionResult> UpdateFishInfo([FromRoute] Guid id, [FromForm] CreateFishRequest updateFishRequest)
+        public async Task<IActionResult> UpdateFishInfo([FromRoute] Guid id, [FromBody] UpdateFishRequest updateFishRequest)
         {
             var response = await _fishService.UpdateFishInfo(id, updateFishRequest);
             return Ok(response);

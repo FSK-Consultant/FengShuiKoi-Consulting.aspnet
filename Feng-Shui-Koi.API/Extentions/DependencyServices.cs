@@ -73,6 +73,8 @@ namespace Feng_Shui_Koi.API.Extentions
             services.AddScoped<IFirebaseService, FirebaseService>();
             services.AddScoped<IUserService, UserService>();
             services.AddScoped<IBlogService, BlogService>();
+            services.AddScoped<IPondService, PondService>();
+            services.AddScoped<IPaymentPlanService, PaymentPlanService>();
             return services;
         }
 
