@@ -21,7 +21,7 @@ namespace Feng_Shui_Koi.API.Controllers
         }
 
 
-        [HttpPost(ApiEndPointConstant.Fish.FishEndpoint)] //Đường dẫn url tạo cá
+        [HttpPost(ApiEndPointConstant.Fish.FishesEndpoint)] //Đường dẫn url tạo cá
         [ProducesResponseType(typeof(FishResponse), StatusCodes.Status200OK)] //Trả về kiểu CreateFishResponse khi thành công
         [CustomAuthorize(RoleEnum.Admin)] //Xác thực quyền truy cập, chỉ admin mới tạo cá
         public async Task<IActionResult> CreateFish([FromForm] FishRequest createFishRequest)
@@ -36,7 +36,7 @@ namespace Feng_Shui_Koi.API.Controllers
         }
 
 
-        [HttpGet(ApiEndPointConstant.Fish.FishesEndpoint)]
+        [HttpGet(ApiEndPointConstant.Fish.FishEndpoint)]
         [ProducesResponseType(typeof(FishResponse), StatusCodes.Status200OK)]
         [CustomAuthorize(RoleEnum.Admin, RoleEnum.User)]
         public async Task<IActionResult> GetFishById([FromRoute] Guid id)
@@ -46,7 +46,7 @@ namespace Feng_Shui_Koi.API.Controllers
         }
 
 
-        [HttpGet(ApiEndPointConstant.Fish.FishEndpoint)]
+        [HttpGet(ApiEndPointConstant.Fish.FishesEndpoint)]
         [ProducesResponseType(typeof(IPaginate<FishResponse>), StatusCodes.Status200OK)]
         [CustomAuthorize(RoleEnum.Admin)]
         public async Task<IActionResult> GetFishes([FromQuery] int page = 1, [FromQuery] int size = 10)
