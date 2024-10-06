@@ -26,10 +26,7 @@ namespace Feng_Shui_Koi.API.Services.Implements
             var user = await _unitOfWork.GetRepository<User>().SingleOrDefaultAsync(predicate: p => p.Id.Equals(request.UserId));
             if (user == null) throw new BadHttpRequestException(MessageConstant.UserMessage.UserNotFound);
             string urlImg = null;
-            if(request.Image != null && request.Image.Length > 0)
-            {
-                urlImg = await _firebaseService.UploadImage(request.Image);
-            }
+            urlImg = await _firebaseService.UploadImage(request.Image);
             Blog blog = _mapper.Map<Blog>(request);
             blog.Id = Guid.NewGuid();
             blog.CreateAt = DateTime.UtcNow.AddHours(7);

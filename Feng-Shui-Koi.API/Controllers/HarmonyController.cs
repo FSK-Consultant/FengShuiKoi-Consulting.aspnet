@@ -1,4 +1,5 @@
 ﻿using Feng_Shui_Koi.API.Constants;
+using Feng_Shui_Koi.API.Enums;
 using Feng_Shui_Koi.API.Payload.Request.Harmony;
 using Feng_Shui_Koi.API.Payload.Response.Harmony;
 using Feng_Shui_Koi.API.Services.Interfaces;

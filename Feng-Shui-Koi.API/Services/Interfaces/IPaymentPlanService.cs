@@ -6,9 +6,9 @@ namespace Feng_Shui_Koi.API.Services.Interfaces
 {
     public interface IPaymentPlanService
     {
-        Task<CreatePaymentPlanResponse> CreatePaymentPlan(CreatePaymentPlanRequest request);
-        Task<CreatePaymentPlanResponse> GetPaymentPlanById(Guid id);
-        Task<IPaginate<GetPaymentPlanResponse>> GetPaymentPlans(int page, int size);
+        Task<PaymentPlanResponse> CreatePaymentPlan(CreatePaymentPlanRequest request);
+        Task<PaymentPlanResponse> GetPaymentPlanById(Guid id);
+        Task<IPaginate<PaymentPlanResponse>> GetPaymentPlans(int page, int size);
         Task<bool> UpdatePaymentPlan(Guid id, UpdatePaymentPlanRequest request);
     }
 

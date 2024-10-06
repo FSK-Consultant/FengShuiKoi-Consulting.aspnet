@@ -2,7 +2,7 @@
 
 namespace Feng_Shui_Koi.API.Payload.Request.Fish
 {
-    public class FishRequest
+    public class CreateFishRequest
     {
         [Required(ErrorMessage = "Name is required")]
         [MaxLength(50, ErrorMessage = "Fish Name max length is 50 characters")]
@@ -19,9 +19,7 @@ namespace Feng_Shui_Koi.API.Payload.Request.Fish
         [MaxLength(255, ErrorMessage = "Description max length is 255 characters")]
         public string? Description { get; set; }
 
+        [Required(ErrorMessage = "Image is required")]
         public IFormFile? Image { get; set; }
-
-        [Required(ErrorMessage = "ItemTypeName is required")]
-        public string ItemTypeName { get; set; }
     }
 }

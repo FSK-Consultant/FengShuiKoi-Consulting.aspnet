@@ -96,7 +96,7 @@ namespace Feng_Shui_Koi.API.Services.Implements
                     UpdateAt = x.UpdateAt,
                     UrlImg = x.UrlImg,
                     Status = x.Status,
-                    Birthdate = x.Birthdate.ToString(),
+                    Birthdate = x.Birthdate,
                     Role = x.Role,
                     Gender = x.Gender
                 },
@@ -114,7 +114,7 @@ namespace Feng_Shui_Koi.API.Services.Implements
             user.FullName = string.IsNullOrEmpty(updateUserRequest.FullName) ? user.FullName : updateUserRequest.FullName;
             user.Email = string.IsNullOrEmpty(updateUserRequest.Email) ? user.Email : updateUserRequest.Email;
             user.Gender = string.IsNullOrEmpty(updateUserRequest.Gender) ? user.Gender : updateUserRequest.Gender;
-            user.Birthdate = string.IsNullOrEmpty(updateUserRequest.BirthDate) ? user.Birthdate : DateOnly.Parse(updateUserRequest.BirthDate);
+            user.Birthdate = updateUserRequest.BirthDate.HasValue ? updateUserRequest.BirthDate.Value : user.Birthdate;
             user.UpdateAt = DateTime.UtcNow.AddHours(7);
             _unitOfWork.GetRepository<User>().UpdateAsync(user);
             bool isSuccessful = await _unitOfWork.CommitAsync() > 0;

@@ -64,6 +64,7 @@ public partial class FskContext : DbContext
             entity.Property(e => e.Id).ValueGeneratedNever();
             entity.Property(e => e.CreateAt).HasColumnType("datetime");
             entity.Property(e => e.ExpiredAt).HasColumnType("datetime");
+            entity.Property(e => e.ItemTypeName).HasMaxLength(20);
             entity.Property(e => e.Status).HasMaxLength(20);
             entity.Property(e => e.UpdateAt).HasColumnType("datetime");
 
@@ -198,6 +199,9 @@ public partial class FskContext : DbContext
             entity.Property(e => e.Amount).HasColumnType("decimal(18, 0)");
             entity.Property(e => e.CreateAt).HasColumnType("datetime");
             entity.Property(e => e.Description).HasMaxLength(255);
+            entity.Property(e => e.Name)
+                .HasMaxLength(50)
+                .HasColumnName(" Name");
             entity.Property(e => e.Status).HasMaxLength(10);
             entity.Property(e => e.UpdateAt).HasColumnType("datetime");
         });

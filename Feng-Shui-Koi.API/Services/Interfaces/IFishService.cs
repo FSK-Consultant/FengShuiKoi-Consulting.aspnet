@@ -6,10 +6,10 @@ namespace Feng_Shui_Koi.API.Services.Interfaces
 {
     public interface IFishService
     {
-        Task<FishResponse> CreateFish(FishRequest createFishRequest);
+        Task<FishResponse> CreateFish(CreateFishRequest createFishRequest);
         Task<FishResponse> GetFishById(Guid id);
         Task<IPaginate<FishResponse>> GetFishes(int page, int size);
-        Task<bool> UpdateFishInfo(Guid id, FishRequest updateFishRequest);
+        Task<bool> UpdateFishInfo(Guid id, UpdateFishRequest updateFishRequest);
         Task<string> UpdateFishImage(Guid id, IFormFile imageFile);
     }
 }

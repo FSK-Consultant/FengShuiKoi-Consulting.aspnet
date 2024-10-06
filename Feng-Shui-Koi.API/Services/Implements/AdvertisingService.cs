@@ -1,0 +1,116 @@
+﻿using AutoMapper;
+using Azure.Core;
+using Feng_Shui_Koi.API.Constants;
+using Feng_Shui_Koi.API.Enums;
+using Feng_Shui_Koi.API.Payload.Request.Advertising;
+using Feng_Shui_Koi.API.Payload.Response.Advertising;
+using Feng_Shui_Koi.API.Payload.Response.Blog;
+using Feng_Shui_Koi.API.Services.Interfaces;
+using Feng_Shui_Koi.API.Utils;
+using Feng_Shui_Koi.Domain.Models;
+using Feng_Shui_Koi.Domain.Paginate;
+using Feng_Shui_Koi.Repository.Interfaces;
+using Microsoft.EntityFrameworkCore;
+
+namespace Feng_Shui_Koi.API.Services.Implements
+{
+    public class AdvertisingService : BaseService<AdvertisingService>, IAdvertisingService
+    {
+        private readonly IFirebaseService _firebaseService;
+        public AdvertisingService(IUnitOfWork<FskContext> unitOfWork, ILogger<AdvertisingService> logger, IMapper mapper, IHttpContextAccessor httpContextAccessor, IFirebaseService firebaseService) : base(unitOfWork, logger, mapper, httpContextAccessor)
+        {
+            _firebaseService = firebaseService;
+        }
+
+        public async Task<CreateAdvertisingResponse> CreateAdvertising(CreateAdvertisingRequest createAdvertisingRequest)
+        {
+            var user = await _unitOfWork.GetRepository<User>().SingleOrDefaultAsync(predicate: p => p.Id.Equals(createAdvertisingRequest.UserId));
+            if (user == null) throw new BadHttpRequestException(MessageConstant.UserMessage.UserNotFound);
+            string urlImg = null;
+            urlImg = await _firebaseService.UploadImage(createAdvertisingRequest.Image);
+            Advertising advertising = _mapper.Map<Advertising>(createAdvertisingRequest);
+            advertising.Id = Guid.NewGuid();
+            advertising.CreateAt = DateTime.UtcNow.AddHours(7);
+            advertising.UpdateAt = DateTime.UtcNow.AddHours(7);
+            advertising.ExpiredAt = DateTime.UtcNow.AddHours(7);
+            advertising.Status = AdvertisingStatus.Draft.GetDescriptionFromEnum();
+            advertising.UrlImg = urlImg;
+            advertising.UserId = user.Id;
+
+
+            await _unitOfWork.GetRepository<Advertising>().InsertAsync(advertising);
+            bool isSuccessful = await _unitOfWork.CommitAsync() > 0;
+            CreateAdvertisingResponse advertisingResponse = null;
+            if (isSuccessful)
+            {
+                advertisingResponse = _mapper.Map<CreateAdvertisingResponse>(advertising);
+            }
+            return advertisingResponse;
+        }
+
+        public async Task<GetAdvertisingResponse> GetAdvertisingById(Guid id)
+        {
+            if(id == Guid.Empty) throw new BadHttpRequestException(MessageConstant.AdvertisingMessage.EmptyAdvertisingId);  
+            var advertising = await _unitOfWork.GetRepository<Advertising>().SingleOrDefaultAsync(
+                predicate: p => p.Id.Equals(id),
+                include: x => x.Include(x => x.PaymentPlan));
+            if (advertising == null) throw new KeyNotFoundException(MessageConstant.AdvertisingMessage.AdvertisingNotFound);
+            var advertisingResponse = _mapper.Map<GetAdvertisingResponse>(advertising);
+            advertisingResponse.PaymentPlanName = advertising.PaymentPlan.Name;
+            return advertisingResponse;
+        }
+
+        public async Task<IPaginate<GetAdvertisingResponse>> GetAdvertisings(string? status, int page, int size)
+        {
+            IPaginate<GetAdvertisingResponse> advertisings = await _unitOfWork.GetRepository<Advertising>().GetPagingListAsync(
+                selector: x => new GetAdvertisingResponse
+                {
+                    Id = x.Id,
+                    Description = x.Description,
+                    UrlImg = x.UrlImg,
+                    CreateAt = x.CreateAt,
+                    UpdateAt = x.UpdateAt,
+                    ExpiredAt = x.ExpiredAt,
+                    Status = x.Status,
+                    PaymentPlanName = x.PaymentPlan.Name,
+                    ItemTypeName = x.ItemTypeName,
+                    UserId = x.UserId
+                },
+                predicate: x => status == null || x.Status.Equals(status),
+                page: page,
+                size: size,
+                include: x => x.Include(x => x.PaymentPlan)
+            );
+            return advertisings;
+        }
+
+        public async Task<bool> UpdateAdvertisingStatus(Guid id, UpdateAdvertisingRequest updateAdvertisingRequest)
+        {
+            if(id == Guid.Empty) throw new BadHttpRequestException(MessageConstant.AdvertisingMessage.EmptyAdvertisingId);
+            var advertising = await _unitOfWork.GetRepository<Advertising>().SingleOrDefaultAsync(
+                predicate: p => p.Id.Equals(id),
+                include: x => x.Include(x => x.PaymentPlan));
+            if(advertising == null) throw new KeyNotFoundException(MessageConstant.AdvertisingMessage.AdvertisingNotFound);
+            switch (updateAdvertisingRequest.Status)
+            {
+                case "Pending":
+                    advertising.Status = AdvertisingStatus.Pending.GetDescriptionFromEnum();
+                    advertising.UpdateAt = DateTime.UtcNow.AddHours(7);
+                    break;
+                case "Approved":
+                    advertising.Status = AdvertisingStatus.Approved.GetDescriptionFromEnum();
+                    advertising.UpdateAt = DateTime.UtcNow.AddHours(7);
+                    advertising.ExpiredAt = DateTime.UtcNow.AddHours(7).AddDays(advertising.PaymentPlan.ExpiredDay);
+                    break;
+                case "Rejected":
+                    advertising.Status = AdvertisingStatus.Rejected.GetDescriptionFromEnum();
+                    advertising.UpdateAt = DateTime.UtcNow.AddHours(7);
+                    break;
+            }
+            _unitOfWork.GetRepository<Advertising>().UpdateAsync(advertising);
+            bool isSuccessful = await _unitOfWork.CommitAsync() > 0;
+            return isSuccessful;
+        }
+
+    }
+}
