@@ -9,8 +9,8 @@ namespace Feng_Shui_Koi.API.Mappers
         public PaymentPlanMapper()
         {
             CreateMap<CreatePaymentPlanRequest, PaymentPlan>();
-            CreateMap<PaymentPlan, CreatePaymentPlanResponse>();
-            CreateMap<PaymentPlan, GetPaymentPlanResponse>();
+            CreateMap<PaymentPlan, PaymentPlanResponse>();
+            CreateMap<PaymentPlan, PaymentPlanResponse>();
         }
     }
 }

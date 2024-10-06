@@ -19,6 +19,8 @@ public partial class Advertising
 
     public string Status { get; set; } = null!;
 
+    public string ItemTypeName { get; set; } = null!;
+
     public Guid UserId { get; set; }
 
     public Guid PaymentPlanId { get; set; }

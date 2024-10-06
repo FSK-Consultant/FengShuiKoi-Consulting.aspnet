@@ -9,10 +9,7 @@ namespace Feng_Shui_Koi.API.Mappers
     {
         public PondMapper()
         {
-            CreateMap<CreatePondRequest, Pond>()
-                .ForMember(dest => dest.ItemType, opt => opt.MapFrom(src => new ItemType { Name = src.ItemType }));
-            CreateMap<Pond, CreatePondResponse>();
-            CreateMap<Pond, GetPondResponse>();
-        }
+            CreateMap<CreatePondRequest, Pond>();
+            CreateMap<Pond, PondResponse>();        }
     }
 }

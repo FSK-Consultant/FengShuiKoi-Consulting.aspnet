@@ -21,17 +21,15 @@ namespace Feng_Shui_Koi.API.Services.Implements
             _firebaseService = firebaseService;
         }
 
-        public async Task<CreatePondResponse> CreatePond(CreatePondRequest createPondRequest)
+        public async Task<PondResponse> CreatePond(CreatePondRequest createPondRequest)
         { 
             
-            ItemType itemType = await _unitOfWork.GetRepository<ItemType>().SingleOrDefaultAsync(predicate: x => x.Name == createPondRequest.ItemType);
+            ItemType itemType = await _unitOfWork.GetRepository<ItemType>().SingleOrDefaultAsync(predicate: x => x.Name.Equals(ItemTypeEnum.Pond.GetDescriptionFromEnum()));
+            if (itemType == null) throw new KeyNotFoundException(MessageConstant.PondMessage.ItemtypeNotFound);
+             
             string? UrlImg = null;
             
-            UrlImg = await _firebaseService.UploadImage(createPondRequest.ImageFile);
-            if (itemType == null)
-            {
-                throw new KeyNotFoundException(MessageConstant.PondMessage.ItemtypeNotFound);
-            }
+            UrlImg = await _firebaseService.UploadImage(createPondRequest.Image);
             
             Pond newPond = _mapper.Map<Pond>(createPondRequest);
             newPond.Id = Guid.NewGuid();
@@ -41,20 +39,20 @@ namespace Feng_Shui_Koi.API.Services.Implements
             newPond.WaterLevel = createPondRequest.WaterLevel;
             newPond.UrlImg = UrlImg;
             newPond.Description = createPondRequest.Description;
-            newPond.ItemTypeId = itemType.Id; 
+             
             await _unitOfWork.GetRepository<Pond>().InsertAsync(newPond);
             bool isSuccessful = await _unitOfWork.CommitAsync() > 0;
-            CreatePondResponse pondResponse = null;
+            PondResponse pondResponse = null;
 
             if (isSuccessful)
             {
-                pondResponse = _mapper.Map<CreatePondResponse>(newPond);
+                pondResponse = _mapper.Map<PondResponse>(newPond);
             }
 
             return pondResponse;
         }
 
-        public async Task<GetPondResponse> GetPondById(Guid id)
+        public async Task<PondResponse> GetPondById(Guid id)
         {
             if (id == Guid.Empty)
                 throw new BadHttpRequestException(MessageConstant.PondMessage.EmptyPondId);
@@ -63,15 +61,15 @@ namespace Feng_Shui_Koi.API.Services.Implements
                 include: x => x.Include(p => p.ItemType));
             if (pond == null)
                 throw new KeyNotFoundException(MessageConstant.PondMessage.PondNotFound);
-            var pondResponse = _mapper.Map<GetPondResponse>(pond);
+            var pondResponse = _mapper.Map<PondResponse>(pond);
             return pondResponse;
         }
 
 
-        public async Task<IPaginate<GetPondResponse>> GetPonds(int page, int size)
+        public async Task<IPaginate<PondResponse>> GetPonds(int page, int size)
         {
-            IPaginate<GetPondResponse> ponds = await _unitOfWork.GetRepository<Pond>().GetPagingListAsync(
-                selector: x => new GetPondResponse
+            IPaginate<PondResponse> ponds = await _unitOfWork.GetRepository<Pond>().GetPagingListAsync(
+                selector: x => new PondResponse
                 {
                     Id = x.Id,
                     Material = x.Material,
@@ -79,7 +77,6 @@ namespace Feng_Shui_Koi.API.Services.Implements
                     WaterLevel = x.WaterLevel,
                     Description = x.Description,
                     UrlImg = x.UrlImg,
-                    ItemType = x.ItemType.Name
                 },
                 page: page,
                 size: size

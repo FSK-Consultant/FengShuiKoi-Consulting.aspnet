@@ -20,7 +20,8 @@ namespace Feng_Shui_Koi.API.Controllers
         }
 
         [HttpPost(ApiEndPointConstant.PaymentPlan.PaymentPlansEndpoint)]
-        [ProducesResponseType(typeof(CreatePaymentPlanResponse), StatusCodes.Status200OK)]
+        [ProducesResponseType(typeof(PaymentPlanResponse), StatusCodes.Status200OK)]
+        [CustomAuthorize(RoleEnum.Admin)]
         public async Task<IActionResult> CreatePaymentPlan([FromBody] CreatePaymentPlanRequest createPaymentPlanRequest)
         {
             var response = await _paymentPlanService.CreatePaymentPlan(createPaymentPlanRequest);
@@ -33,7 +34,7 @@ namespace Feng_Shui_Koi.API.Controllers
         }
 
         [HttpGet(ApiEndPointConstant.PaymentPlan.PaymentPlanEndpoint)]
-        [ProducesResponseType(typeof(CreatePaymentPlanResponse), StatusCodes.Status200OK)]
+        [ProducesResponseType(typeof(PaymentPlanResponse), StatusCodes.Status200OK)]
         [CustomAuthorize(RoleEnum.Admin, RoleEnum.User)]
         public async Task<IActionResult> GetPaymentPlanById([FromRoute] Guid id)
         {
@@ -42,8 +43,8 @@ namespace Feng_Shui_Koi.API.Controllers
         }
 
         [HttpGet(ApiEndPointConstant.PaymentPlan.PaymentPlansEndpoint)]
-        [ProducesResponseType(typeof(IPaginate<CreatePaymentPlanResponse>), StatusCodes.Status200OK)]
-        [CustomAuthorize(RoleEnum.Admin)]
+        [ProducesResponseType(typeof(IPaginate<PaymentPlanResponse>), StatusCodes.Status200OK)]
+        [CustomAuthorize(RoleEnum.Admin, RoleEnum.User)]
         public async Task<IActionResult> GetPaymentPlans([FromQuery] int page = 1, [FromQuery] int size = 10)
         {
             var response = await _paymentPlanService.GetPaymentPlans(page, size);

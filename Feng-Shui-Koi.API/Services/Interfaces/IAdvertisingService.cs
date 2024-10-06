@@ -1,0 +1,14 @@
+﻿using Feng_Shui_Koi.API.Payload.Request.Advertising;
+using Feng_Shui_Koi.API.Payload.Response.Advertising;
+using Feng_Shui_Koi.Domain.Paginate;
+
+namespace Feng_Shui_Koi.API.Services.Interfaces
+{
+    public interface IAdvertisingService
+    {
+        Task<CreateAdvertisingResponse> CreateAdvertising(CreateAdvertisingRequest createAdvertisingRequest);
+        Task<GetAdvertisingResponse> GetAdvertisingById(Guid id);
+        Task<IPaginate<GetAdvertisingResponse>> GetAdvertisings(string? status, int page, int size);
+        Task<bool> UpdateAdvertisingStatus(Guid id, UpdateAdvertisingRequest updateAdvertisingRequest);
+    }
+}

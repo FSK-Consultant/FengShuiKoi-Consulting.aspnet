@@ -92,5 +92,13 @@
             public const string CreateTransactionFailed = "Tạo giao dịch thất bại";
             public const string AdvertisingNotFound = "Không tìm thấy quảng cáo";
         }
+
+        public static class AdvertisingMessage
+        {
+            public const string EmptyAdvertisingId = "Advertising id bị trống";
+            public const string AdvertisingNotFound = "Không tìm thấy quảng cáo";
+            public const string CreateAdvertisingFailed = "Tạo quảng cáo thất bại";
+            public const string UpdateAdvertisingFailed = "Cập nhật quảng cáo thất bại";
+        }
     }
 }
