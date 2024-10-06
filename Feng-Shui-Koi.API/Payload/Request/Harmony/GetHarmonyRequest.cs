@@ -2,6 +2,7 @@
 {
     public class GetHarmonyRequest
     {
-
+        public Guid FishId { get; set; }
+        public Guid PondId { get; set; }
     }
 }

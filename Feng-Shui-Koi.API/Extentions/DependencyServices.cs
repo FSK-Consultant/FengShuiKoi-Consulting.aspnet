@@ -74,12 +74,15 @@ namespace Feng_Shui_Koi.API.Extentions
             services.AddScoped<IFirebaseService, FirebaseService>();
             services.AddScoped<IUserService, UserService>();
             services.AddScoped<IBlogService, BlogService>();
+            services.AddScoped<IFishService, FishService>();
+            services.AddScoped<IHarmonyService, HarmonyService>();
             services.AddScoped<IPondService, PondService>();
             services.AddScoped<IPaymentPlanService, PaymentPlanService>();
             services.AddScoped<ITransactionService, TransactionService>();
             services.AddScoped<IFishService, FishService>();
             services.AddScoped<IHarmonyService, HarmonyService>();
             services.AddScoped<IAdvertisingService, AdvertisingService>();
+            services.AddScoped<IFengShuiService, FengShuiService>();
             return services;
         }
 

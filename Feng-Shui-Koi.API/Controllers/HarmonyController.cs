@@ -9,7 +9,6 @@ using Microsoft.AspNetCore.Mvc;
 namespace Feng_Shui_Koi.API.Controllers
 {
     [ApiController]
-    [Route("api/[controller]")]
     public class HarmonyController : BaseController<HarmonyController>
     {
         private readonly IHarmonyService _harmonyService;
@@ -19,10 +18,15 @@ namespace Feng_Shui_Koi.API.Controllers
             _harmonyService = harmonyService;
         }
 
+        // FromForm: Khi request có gửi file hình ảnh
+        // FromRoute: Get by ID
+        // FromQuerry: Get all
+
+        //CreateHarmony =================================================================
         [HttpPost(ApiEndPointConstant.Harmony.HarmonyEndpoint)]
         [ProducesResponseType(typeof(CreateHarmonyResponse), StatusCodes.Status200OK)]
-        [CustomAuthorize(RoleEnum.Admin)]
-        public async Task<IActionResult> CreateHarmony([FromForm] CreateHarmonyRequest createHarmonyRequest)
+        [CustomAuthorize(Enums.RoleEnum.Admin)]
+        public async Task<IActionResult> CreateHarmony([FromBody] CreateHarmonyRequest createHarmonyRequest)
         {
             var response = await _harmonyService.CreateHarmony(createHarmonyRequest);
             if(response == null)
@@ -31,6 +35,28 @@ namespace Feng_Shui_Koi.API.Controllers
                 return Problem($"{MessageConstant.HarmonyMessage.CreateHarmonyFailed}");
             }
             return CreatedAtAction(nameof(CreateHarmony), response);
+        }
+
+        //GetAllHarmonies =================================================================
+        [HttpGet(ApiEndPointConstant.Harmony.HarmoniesEndpoint)]
+        [ProducesResponseType(typeof(GetHarmonyResponse), StatusCodes.Status200OK)]
+        //[CustomAuthorize(Enums.RoleEnum.Admin)]
+        public async Task<IActionResult> GetHarmonies([FromQuery] int page =1, [FromQuery] int size = 10)
+        {
+            var response = await _harmonyService.GetHarmonies(page, size);
+            return Ok(response);
+        }
+
+
+
+        //GetHarmonyById =================================================================
+        [HttpGet(ApiEndPointConstant.Harmony.HarmonyEndpoint)]
+        [ProducesResponseType(typeof(GetHarmonyResponse), StatusCodes.Status200OK)]
+        //[CustomAuthorize(Enums.RoleEnum.Admin)]
+        public async Task<IActionResult> GetHarmonyById([FromRoute] Guid fishId, [FromRoute] Guid pondId)
+        {
+            var response = await _harmonyService.GetHarmonyById(fishId, pondId);
+            return Ok(response);
         }
     }
 
