@@ -59,5 +59,10 @@
             public const string PaymentPlanEndpoint = PaymentPlansEndpoint + "/{id}";
             public const string UpdatePaymentPlanEndpoint = PaymentPlanEndpoint + "/info";
         }
+        public static class Transaction
+        {
+            public const string TransactionsEndpoint = ApiEndpoint + "/transactions";
+            public const string TransactionEndpoint = TransactionsEndpoint + "/{id}";
+        }
     }
 }

@@ -1,6 +1,4 @@
-﻿using Feng_Shui_Koi.API.Payload.Request;
-using Feng_Shui_Koi.API.Payload.Request.Pond;
-using Feng_Shui_Koi.API.Payload.Response;
+﻿using Feng_Shui_Koi.API.Payload.Request.Pond;
 using Feng_Shui_Koi.API.Payload.Response.Pond;
 using Feng_Shui_Koi.Domain.Paginate;
 namespace Feng_Shui_Koi.API.Services.Interfaces

@@ -32,7 +32,7 @@ public class PaymentPlanService : BaseService<PaymentPlan>, IPaymentPlanService
     }
 
 
-    public async Task<CreatePaymentPlanResponse> GetPaymentPlanById(Guid id)
+    public async Task<GetPaymentPlanResponse> GetPaymentPlanById(Guid id)
     {
         if (id == Guid.Empty) throw new BadHttpRequestException(MessageConstant.PaymentPlanMessage.EmptyPaymentPlanId);
 
@@ -41,7 +41,7 @@ public class PaymentPlanService : BaseService<PaymentPlan>, IPaymentPlanService
 
         if (paymentPlan == null) throw new KeyNotFoundException(MessageConstant.PaymentPlanMessage.PaymentPlanNotFound);
 
-        return _mapper.Map<CreatePaymentPlanResponse>(paymentPlan);
+        return _mapper.Map<GetPaymentPlanResponse>(paymentPlan);
     }
     public async Task<IPaginate<GetPaymentPlanResponse>> GetPaymentPlans(int page, int size)
     {
