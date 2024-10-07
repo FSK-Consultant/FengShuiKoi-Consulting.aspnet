@@ -92,5 +92,16 @@ namespace Feng_Shui_Koi.API.Services.Implements
                 );
             return harmonies;
         }
+
+        //public async Task<bool> UpdateHarmonyInfo(Guid fishId, Guid pondId, UpdateHarmonyRequest updateHarmonyRequest)
+        //{
+        //    if (fishId == Guid.Empty && pondId == Guid.Empty) throw new BadHttpRequestException(MessageConstant.HarmonyMessage.EmptyHarmonyId);
+        //    Harmony harmony = await _unitOfWork.GetRepository<Harmony>().SingleOrDefaultAsync(predicate: x => x.FishId.Equals(fishId) && x.PondId.Equals(pondId));
+        //    if (harmony == null) throw new KeyNotFoundException(MessageConstant.HarmonyMessage.HarmonyNotFound);
+        //    harmony.Point = updateHarmonyRequest.Point;
+        //    harmony.Description = updateHarmonyRequest.Description;
+        //    _unitOfWork.GetRepository<Harmony>().UpdateAsync(harmony);
+        //    return await _unitOfWork.CommitAsync() > 0;
+        //}
     }
 }
