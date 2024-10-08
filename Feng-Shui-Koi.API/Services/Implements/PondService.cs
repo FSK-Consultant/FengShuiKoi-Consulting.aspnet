@@ -34,11 +34,8 @@ namespace Feng_Shui_Koi.API.Services.Implements
             Pond newPond = _mapper.Map<Pond>(createPondRequest);
             newPond.Id = Guid.NewGuid();
             _logger.LogInformation($"Create new pond with ID {newPond.Id}");
-            newPond.Material = createPondRequest.Material;
-            newPond.Shape = createPondRequest.Shape;
-            newPond.WaterLevel = createPondRequest.WaterLevel;
             newPond.UrlImg = UrlImg;
-            newPond.Description = createPondRequest.Description;
+            newPond.ItemTypeId = itemType.Id;
              
             await _unitOfWork.GetRepository<Pond>().InsertAsync(newPond);
             bool isSuccessful = await _unitOfWork.CommitAsync() > 0;

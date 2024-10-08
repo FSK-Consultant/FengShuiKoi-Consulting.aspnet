@@ -1,8 +1,6 @@
 using Feng_Shui_Koi.API.Constants;
 using Feng_Shui_Koi.API.Extentions;
 using Feng_Shui_Koi.API.Middlewares;
-using Feng_Shui_Koi.API.Services.Implements;
-using Feng_Shui_Koi.API.Services.Interfaces;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -16,7 +14,6 @@ builder.Services.AddDatabase();
 builder.Services.AddUnitOfWork();
 builder.Services.AddServices(builder.Configuration);
 builder.Services.AddJwtValidation();
-// Learn more about configuring Swagger/OpenAPI at https://aka.ms/aspnetcore/swashbuckle
 builder.Services.AddAutoMapper(AppDomain.CurrentDomain.GetAssemblies());
 builder.Services.AddHttpContextAccessor();
 builder.Services.AddEndpointsApiExplorer();
