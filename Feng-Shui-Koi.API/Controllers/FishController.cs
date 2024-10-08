@@ -1,7 +1,6 @@
 ﻿using Feng_Shui_Koi.API.Constants;
 using Feng_Shui_Koi.API.Enums;
 using Feng_Shui_Koi.API.Payload.Request.Fish;
-
 using Feng_Shui_Koi.API.Payload.Response.Fish;
 using Feng_Shui_Koi.API.Services.Interfaces;
 using Feng_Shui_Koi.API.Validators;
@@ -69,9 +68,5 @@ namespace Feng_Shui_Koi.API.Controllers
             var response = await _fishService.UpdateFishImage(id, imgFile);
             return Ok(response);
         }
-
-
-
-
     }
 }
