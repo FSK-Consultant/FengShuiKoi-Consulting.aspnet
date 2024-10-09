@@ -16,20 +16,31 @@ namespace Feng_Shui_Koi.API.Services.Implements
             _mapper = mapper;
         }
 
-        public async Task<GetFengShuiResponse> GetFengShuiByElement(String Element)
+        //public async Task<GetFengShuiResponse> GetFengShuiByElement(String Element)
+        //{
+        //    if (Element == string.Empty) throw new BadHttpRequestException(MessageConstant.FengShuiMessage.EmptyFengShui);
+        //    FengShui fengShui = await _unitOfWork.GetRepository<FengShui>().SingleOrDefaultAsync(predicate: x => x.Element == Element);
+        //    if (fengShui == null) throw new KeyNotFoundException(MessageConstant.FengShuiMessage.FengShuiNotFound);
+        //    var FengShuiElementResponse = _mapper.Map<GetFengShuiResponse>(fengShui);
+        //    return FengShuiElementResponse;
+        //}
+
+        public async Task<GetFengShuiResponse> GetFengShuiById(Guid Id)
         {
-            if (Element == string.Empty) throw new BadHttpRequestException(MessageConstant.FengShuiMessage.EmptyFengShui);
-            FengShui fengShui = await _unitOfWork.GetRepository<FengShui>().SingleOrDefaultAsync(predicate: x => x.Element == Element);
+            if(Id == Guid.Empty) throw new BadHttpRequestException(MessageConstant.FengShuiMessage.EmptyFengShui);
+            FengShui fengShui = await _unitOfWork.GetRepository<FengShui>().SingleOrDefaultAsync(predicate: x => x.Id == Id);
             if (fengShui == null) throw new KeyNotFoundException(MessageConstant.FengShuiMessage.FengShuiNotFound);
-            var FengShuiElementResponse = _mapper.Map<GetFengShuiResponse>(fengShui);
-            return FengShuiElementResponse;
+            var FengShuiResponse = _mapper.Map<GetFengShuiResponse>(fengShui);
+            return FengShuiResponse;
         }
+
 
         public async Task<IPaginate<GetFengShuiResponse>> GetAllFengShui(int page, int size)
         {
             IPaginate<GetFengShuiResponse> AllFengShui = await _unitOfWork.GetRepository<FengShui>().GetPagingListAsync(
             selector: x => new GetFengShuiResponse
             {
+                Id = x.Id,
                 Element = x.Element,
                 Direction = x.Direction,
                 Color = x.Color,
