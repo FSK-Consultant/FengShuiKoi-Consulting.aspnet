@@ -39,9 +39,9 @@ namespace Feng_Shui_Koi.API.Controllers
 
         [HttpPost(ApiEndPointConstant.Authentication.ChangePassword)]
         [ProducesResponseType(typeof(ChangePasswordResponse), StatusCodes.Status200OK)]
-        public async Task<IActionResult> ChangePassword([FromBody] ChangePasswordRequest changePasswordRequest)
+        public async Task<IActionResult> ChangePassword([FromRoute] Guid Id, [FromBody] ChangePasswordRequest changePasswordRequest)
         {
-            var response = await _authService.ChangePassword(changePasswordRequest);
+            var response = await _authService.ChangePassword(Id, changePasswordRequest);
             return Ok(response);
         }
 

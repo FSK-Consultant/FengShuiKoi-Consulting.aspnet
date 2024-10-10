@@ -96,7 +96,7 @@ namespace Feng_Shui_Koi.API.Services.Implements
 
         }
 
-        public async Task<ChangePasswordResponse> ChangePassword(ChangePasswordRequest changePasswordRequest)
+        public async Task<bool> ChangePassword(Guid Id, ChangePasswordRequest changePasswordRequest)
         {
             User user = await _unitOfWork.GetRepository<User>().SingleOrDefaultAsync(predicate: p => p.Password.Equals(PasswordUtil.HashPassword(changePasswordRequest.OldPassword)));
             if (user == null)
@@ -104,8 +104,7 @@ namespace Feng_Shui_Koi.API.Services.Implements
             user.Password = PasswordUtil.HashPassword(changePasswordRequest.NewPassword);
             _unitOfWork.GetRepository<User>().UpdateAsync(user);
             bool isSuccessful = await _unitOfWork.CommitAsync() > 0;
-            if (!isSuccessful) throw new Exception(MessageConstant.UserMessage.UpdateUserInfoFailed);
-            return new ChangePasswordResponse("Password changed successfully");
+            return isSuccessful;
         }
     }
 }

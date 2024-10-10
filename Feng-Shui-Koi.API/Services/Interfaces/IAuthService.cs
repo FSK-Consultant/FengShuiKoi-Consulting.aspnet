@@ -12,6 +12,6 @@ namespace Feng_Shui_Koi.API.Services.Interfaces
         Task<LoginResponse> Login(LoginRequest loginRequest);
         Task<CreateOtpResponse> SendOTP(string action, CreateOtpRequest otpRequest);
         Task<bool> VerifyOTP(CheckOtpRequest checkOtpRequest);
-        Task<ChangePasswordResponse> ChangePassword(ChangePasswordRequest changePasswordRequest);
+        Task<bool> ChangePassword(Guid Id, ChangePasswordRequest changePasswordRequest);
     }
 }
