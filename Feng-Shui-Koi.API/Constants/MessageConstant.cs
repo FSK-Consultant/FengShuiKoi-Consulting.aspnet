@@ -29,6 +29,7 @@
             public const string EmptyUserId = "User id bị trống";
             public const string UserNotFound = "Không tìm thấy người dùng";
             public const string UpdateUserInfoFailed = "Cập nhật thông tin người dùng thất bại";
+            public const string InvalidOldPassword = "Mật khẩu cũ không chính xác";
         }
         public static class BlogMessage
         {

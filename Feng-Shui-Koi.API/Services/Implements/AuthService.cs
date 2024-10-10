@@ -12,6 +12,8 @@ using Vonage.Verify;
 using Feng_Shui_Koi.API.Payload.Response.Verification;
 using Feng_Shui_Koi.API.Payload.Request.Verification;
 using Azure;
+using Feng_Shui_Koi.API.Payload.Request.User;
+using Feng_Shui_Koi.API.Payload.Response.User;
 
 namespace Feng_Shui_Koi.API.Services.Implements
 {
@@ -38,7 +40,6 @@ namespace Feng_Shui_Koi.API.Services.Implements
             loginResponse.AccessToken = token;
             return loginResponse;
         }
-
 
         public async Task<CreateOtpResponse> SendOTP(string action, CreateOtpRequest createOtpRequest)
         {
@@ -93,6 +94,18 @@ namespace Feng_Shui_Koi.API.Services.Implements
                 throw new Exception(MessageConstant.AuthMessage.ProcessVerifyOTPFailed);
             }
 
+        }
+
+        public async Task<ChangePasswordResponse> ChangePassword(ChangePasswordRequest changePasswordRequest)
+        {
+            User user = await _unitOfWork.GetRepository<User>().SingleOrDefaultAsync(predicate: p => p.Password.Equals(PasswordUtil.HashPassword(changePasswordRequest.OldPassword)));
+            if (user == null)
+                throw new BadHttpRequestException(MessageConstant.UserMessage.InvalidOldPassword);
+            user.Password = PasswordUtil.HashPassword(changePasswordRequest.NewPassword);
+            _unitOfWork.GetRepository<User>().UpdateAsync(user);
+            bool isSuccessful = await _unitOfWork.CommitAsync() > 0;
+            if (!isSuccessful) throw new Exception(MessageConstant.UserMessage.UpdateUserInfoFailed);
+            return new ChangePasswordResponse("Password changed successfully");
         }
     }
 }
