@@ -36,7 +36,6 @@ namespace Feng_Shui_Koi.API.Controllers
 
         [HttpGet(ApiEndPointConstant.User.UserEndpoint)]
         [ProducesResponseType(typeof(GetUserResponse), StatusCodes.Status200OK)]
-        [CustomAuthorize(RoleEnum.Admin, RoleEnum.User)]
         public async Task<IActionResult> GetUserById([FromRoute] Guid id)
         {
             var response = await _userService.GetUserById(id);

@@ -102,6 +102,10 @@
             public const string AdvertisingNotFound = "Không tìm thấy quảng cáo";
             public const string CreateAdvertisingFailed = "Tạo quảng cáo thất bại";
             public const string UpdateAdvertisingFailed = "Cập nhật quảng cáo thất bại";
+        }        
+        public static class PaymentMessage
+        {
+            public const string CreatePaymentFailed = "Tạo thanh toán thất bại";
         }
     }
 }
