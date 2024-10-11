@@ -83,6 +83,7 @@ namespace Feng_Shui_Koi.API.Extentions
             services.AddScoped<IHarmonyService, HarmonyService>();
             services.AddScoped<IAdvertisingService, AdvertisingService>();
             services.AddScoped<IFengShuiService, FengShuiService>();
+            
             return services;
         }
 

@@ -39,10 +39,10 @@ namespace YourProject.API.Services.Implements
             newTransaction.Description = createTransactionRequest.Description;
             newTransaction.PaymentMethod = createTransactionRequest.PaymentMethod;
             newTransaction.Amount = createTransactionRequest.Amount;
-            if(createTransactionRequest.AdvertisingId == advertising.Id)
-            newTransaction.AdvertisingId = createTransactionRequest.AdvertisingId;
-            else
+            if(advertising== null)
                 throw new KeyNotFoundException(MessageConstant.TransactionMessage.AdvertisingNotFound);
+            else
+             newTransaction.AdvertisingId = createTransactionRequest.AdvertisingId;
             await _unitOfWork.GetRepository<Transaction>().InsertAsync(newTransaction);
             bool isSuccessful = await _unitOfWork.CommitAsync() > 0;
             if (!isSuccessful) throw new Exception(MessageConstant.TransactionMessage.CreateTransactionFailed);

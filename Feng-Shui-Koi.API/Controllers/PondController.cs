@@ -21,7 +21,7 @@ namespace Feng_Shui_Koi.API.Controllers
 
         [HttpPost(ApiEndPointConstant.Pond.PondsEndpoint)]
         [ProducesResponseType(typeof(PondResponse), StatusCodes.Status200OK)]
-        [CustomAuthorizeAttribute(RoleEnum.Admin)]
+        [CustomAuthorize(RoleEnum.Admin)]
         public async Task<IActionResult> CreatePond([FromForm] CreatePondRequest createPondRequest)
         {
             var response = await _pondService.CreatePond(createPondRequest);
