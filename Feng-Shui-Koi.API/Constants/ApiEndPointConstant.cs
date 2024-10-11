@@ -75,7 +75,8 @@
         {
             public const string FengShuiEndpoint = ApiEndpoint + "/feng-shui";
             public const string FengShuiElementEndpoint = FengShuiEndpoint + "/{element}";
-        }        
+            public const string ElementEndpoint = FengShuiEndpoint + "/Element";
+        }
         public static class Payment
         {
             public const string PaymentEndpoint = ApiEndpoint + "/payment";

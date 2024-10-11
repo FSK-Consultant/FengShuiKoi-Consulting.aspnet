@@ -60,7 +60,7 @@ namespace Feng_Shui_Koi.API.Services.Implements
         }
 
 
-        static int SumDigits(int number)
+        public static int SumDigits(int number)
         {
             int sum = 0;
             while (number > 0)
