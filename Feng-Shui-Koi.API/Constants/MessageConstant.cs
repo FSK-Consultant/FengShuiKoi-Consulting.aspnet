@@ -105,7 +105,11 @@
         }        
         public static class PaymentMessage
         {
-            public const string CreatePaymentFailed = "Tạo thanh toán thất bại";
+            public const string CreatePaymentFailed = "Tạo link thanh toán thất bại";
+            public const string CanclePaymentFailed = "Hủy link thanh toán thất bại";
+            public const string EmptyOrderCode = "Mã thanh toán bị trống";
+            public const string ConfirmWebhookFailed = "Tạo webhook thất bại";
+            public const string HanleWebhookFailed = "Handle webhook thất bại";
         }
     }
 }

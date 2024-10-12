@@ -4,8 +4,8 @@ namespace Feng_Shui_Koi.API.Payload.Request.Payment
 {
     public class CreatePaymentLinkRequest
     {
-        [Required(ErrorMessage = "UserId is required")]
-        public Guid UserId { get; set; }
+        [Required(ErrorMessage = "AdvertisingId is required")]
+        public Guid AdvertisingId { get; set; }
         [Required(ErrorMessage = "PaymentPlanId is required")]
         public Guid PaymentPlanId { get; set; }
         [Required(ErrorMessage = "Description is required")]
