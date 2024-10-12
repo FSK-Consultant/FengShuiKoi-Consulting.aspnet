@@ -9,9 +9,9 @@ namespace Feng_Shui_Koi.API.Mappers
     {
         public AdvertisingMapper()
         {
-            CreateMap<CreateAdvertisingRequest, Transaction>();
-            CreateMap<Transaction, CreateAdvertisingResponse>();
-            CreateMap<Transaction, GetAdvertisingResponse>();
+            CreateMap<CreateAdvertisingRequest, Advertising>();
+            CreateMap<Advertising, CreateAdvertisingResponse>();
+            CreateMap<Advertising, GetAdvertisingResponse>();
         }
     }
 }
