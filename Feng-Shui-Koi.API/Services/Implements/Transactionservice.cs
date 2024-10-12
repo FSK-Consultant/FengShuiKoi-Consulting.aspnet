@@ -30,7 +30,7 @@ namespace YourProject.API.Services.Implements
 
         public async Task<CreateTransactionResponse> CreateTransaction(CreateTransactionRequest createTransactionRequest)
         {
-            Transaction advertising = await _unitOfWork.GetRepository<Transaction>().SingleOrDefaultAsync(
+            Advertising advertising = await _unitOfWork.GetRepository<Advertising>().SingleOrDefaultAsync(
                 predicate: x => x.Id.Equals(createTransactionRequest.AdvertisingId));
             _logger.LogInformation($"Creating new transaction with details: {createTransactionRequest.Description}");
             Transaction newTransaction = _mapper.Map<Transaction>(createTransactionRequest);

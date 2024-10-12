@@ -93,7 +93,7 @@ namespace Feng_Shui_Koi.API.Services.Implements
                         Description = orderCode.ToString(),
                         AdvertisingId = createPaymentLinkRequest.AdvertisingId,
                         PaymentMethod = PaymentMethod.PayOS.GetDescriptionFromEnum(),
-                        Amount = totalAmount
+                        Amount = paymentPlan.Amount
                     });
                     if (transaction == null) 
                     {
