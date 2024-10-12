@@ -9,24 +9,24 @@ using Feng_Shui_Koi.Repository.Interfaces;
 using Feng_Shui_Koi.API.Services.Interfaces;
 using Feng_Shui_Koi.API.Services;
 using Feng_Shui_Koi.Domain.Paginate;
+using Feng_Shui_Koi.API.Enums;
+using Feng_Shui_Koi.API.Utils;
 
 
 
 namespace YourProject.API.Services.Implements
 {
-    public class TransactionService : BaseService<Transaction>, ITransactionService
+    public class TransactionService : BaseService<TransactionService>, ITransactionService
     {
+        public TransactionService(IUnitOfWork<FskContext> unitOfWork, ILogger<TransactionService> logger, IMapper mapper, IHttpContextAccessor httpContextAccessor) : base(unitOfWork, logger, mapper, httpContextAccessor)
+        {
+        }
+
         //private readonly IUnitOfWork<YourDbContext> _unitOfWork;
         //private readonly IMapper _mapper;
         //private readonly ILogger<TransactionService> _logger;
 
-        public TransactionService(IUnitOfWork<FskContext> unitOfWork,ILogger<Transaction> logger,IMapper mapper, IHttpContextAccessor httpContextAccessor) 
-            : base(unitOfWork, logger, mapper, httpContextAccessor)
-        {
-            _unitOfWork = unitOfWork;
-            _logger = logger;
-            _mapper = mapper;
-        }
+
 
         public async Task<CreateTransactionResponse> CreateTransaction(CreateTransactionRequest createTransactionRequest)
         {
@@ -36,13 +36,14 @@ namespace YourProject.API.Services.Implements
             Transaction newTransaction = _mapper.Map<Transaction>(createTransactionRequest);
             newTransaction.Id = Guid.NewGuid();
             newTransaction.CreateAt = DateTime.UtcNow.AddHours(7);
+            newTransaction.Status = TransactionStatus.Pending.GetDescriptionFromEnum();
             newTransaction.Description = createTransactionRequest.Description;
             newTransaction.PaymentMethod = createTransactionRequest.PaymentMethod;
             newTransaction.Amount = createTransactionRequest.Amount;
-            if(createTransactionRequest.AdvertisingId == advertising.Id)
-            newTransaction.AdvertisingId = createTransactionRequest.AdvertisingId;
-            else
+            if(advertising== null)
                 throw new KeyNotFoundException(MessageConstant.TransactionMessage.AdvertisingNotFound);
+            else
+             newTransaction.AdvertisingId = createTransactionRequest.AdvertisingId;
             await _unitOfWork.GetRepository<Transaction>().InsertAsync(newTransaction);
             bool isSuccessful = await _unitOfWork.CommitAsync() > 0;
             if (!isSuccessful) throw new Exception(MessageConstant.TransactionMessage.CreateTransactionFailed);
@@ -82,6 +83,14 @@ namespace YourProject.API.Services.Implements
             return transactions;
         }
 
-
+        public async Task<bool> UpdateStatus(Guid id, string status)
+        {
+            var transaction = await _unitOfWork.GetRepository<Transaction>().SingleOrDefaultAsync(predicate: x => x.Id.Equals(id));
+            if (transaction == null) throw new KeyNotFoundException(MessageConstant.TransactionMessage.TransactionNotFound);
+            transaction.Status = status;
+            _unitOfWork.GetRepository<Transaction>().UpdateAsync(transaction);
+            bool isSuccessful = await _unitOfWork.CommitAsync() > 0;
+            return isSuccessful;
+        }
     }
 }

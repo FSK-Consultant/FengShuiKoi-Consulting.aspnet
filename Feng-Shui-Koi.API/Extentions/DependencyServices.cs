@@ -11,6 +11,7 @@ using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.IdentityModel.Tokens;
 using Microsoft.OpenApi.Models;
+using Net.payOS;
 using System.Text;
 using System.Text.Json;
 using Vonage;
@@ -67,6 +68,12 @@ namespace Feng_Shui_Koi.API.Extentions
             );
             var vonageClient = new VonageClient(credentials);
 
+            var clientId = config.GetValue<string>("PAYOS_CLIENT_ID");
+            var apiKey = config.GetValue<string>("PAYOS_API_KEY");
+            var checksumKey = config.GetValue<string>("PAYOS_CHECKSUM_KEY");
+            var payOS = new PayOS(clientId, apiKey, checksumKey);
+
+            services.AddSingleton(payOS);
             services.AddSingleton(firebaseApp);
             services.AddSingleton(storageClient);
             services.AddSingleton(vonageClient);
@@ -83,6 +90,7 @@ namespace Feng_Shui_Koi.API.Extentions
             services.AddScoped<IHarmonyService, HarmonyService>();
             services.AddScoped<IAdvertisingService, AdvertisingService>();
             services.AddScoped<IFengShuiService, FengShuiService>();
+            services.AddScoped<IPaymentService, PaymentService>();
             return services;
         }
 

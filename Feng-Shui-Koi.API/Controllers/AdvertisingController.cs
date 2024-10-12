@@ -11,6 +11,7 @@ using Microsoft.AspNetCore.Mvc;
 
 namespace Feng_Shui_Koi.API.Controllers
 {
+    [ApiController]
     public class AdvertisingController : BaseController<AdvertisingController>
     {
         private readonly IAdvertisingService _advertisingService;

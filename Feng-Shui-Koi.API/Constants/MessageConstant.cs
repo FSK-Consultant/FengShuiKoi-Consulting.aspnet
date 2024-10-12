@@ -104,6 +104,14 @@
             public const string AdvertisingNotFound = "Không tìm thấy quảng cáo";
             public const string CreateAdvertisingFailed = "Tạo quảng cáo thất bại";
             public const string UpdateAdvertisingFailed = "Cập nhật quảng cáo thất bại";
+        }        
+        public static class PaymentMessage
+        {
+            public const string CreatePaymentFailed = "Tạo link thanh toán thất bại";
+            public const string CanclePaymentFailed = "Hủy link thanh toán thất bại";
+            public const string EmptyOrderCode = "Mã thanh toán bị trống";
+            public const string ConfirmWebhookFailed = "Tạo webhook thất bại";
+            public const string HanleWebhookFailed = "Handle webhook thất bại";
         }
     }
 }
