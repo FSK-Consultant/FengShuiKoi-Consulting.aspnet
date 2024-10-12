@@ -96,15 +96,26 @@ namespace Feng_Shui_Koi.API.Services.Implements
 
         }
 
-        public async Task<bool> ChangePassword(Guid Id, ChangePasswordRequest changePasswordRequest)
+        public async Task<ChangePasswordResponse> ChangePassword(Guid Id, ChangePasswordRequest changePasswordRequest)
         {
             User user = await _unitOfWork.GetRepository<User>().SingleOrDefaultAsync(predicate: p => p.Password.Equals(PasswordUtil.HashPassword(changePasswordRequest.OldPassword)));
             if (user == null)
                 throw new BadHttpRequestException(MessageConstant.UserMessage.InvalidOldPassword);
+            if (!changePasswordRequest.NewPassword.Equals(changePasswordRequest.ConfirmPassword))
+                throw new BadHttpRequestException(MessageConstant.UserMessage.PasswordsDoNotMatch);
+
             user.Password = PasswordUtil.HashPassword(changePasswordRequest.NewPassword);
             _unitOfWork.GetRepository<User>().UpdateAsync(user);
             bool isSuccessful = await _unitOfWork.CommitAsync() > 0;
-            return isSuccessful;
+            const string complete = "Cập nhật mật khẩu thành công";
+            if (isSuccessful)
+            {
+                return new ChangePasswordResponse("Password successfully updated");
+            }
+            else
+            {
+                throw new BadHttpRequestException(MessageConstant.UserMessage.UpdateUserInfoFailed);
+            }
         }
     }
 }
