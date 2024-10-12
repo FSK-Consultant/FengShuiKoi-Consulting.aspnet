@@ -9,5 +9,7 @@ namespace Feng_Shui_Koi.API.Services.Interfaces
         Task<CreateTransactionResponse> CreateTransaction(CreateTransactionRequest createTransactionRequest);
         Task<GetTransactionResponse> GetTransactionById(Guid id);
         Task<IPaginate<GetTransactionResponse>> GetTransactions(int page, int size);
+
+        Task<bool> UpdateStatus(Guid id, string status);
     }
 }
