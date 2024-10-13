@@ -8,7 +8,6 @@ namespace Feng_Shui_Koi.API.Services.Interfaces
         Task<string> CreatePaymentLink(CreatePaymentLinkRequest createPaymentLinkRequest);
         Task<bool> CanclePaymentLink(int orderCode);
         Task<string> ConfirmWebhook(ConfirmWebhookRequest confirmWebhookRequest);
-
         Task<bool> HandleWebhook(WebhookType webhookType);
     }
 }
