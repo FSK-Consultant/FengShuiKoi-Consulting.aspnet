@@ -112,5 +112,28 @@ namespace Feng_Shui_Koi.API.Services.Implements
             return isSuccessful;
         }
 
+        public async Task<AdvertisingReport> GetDailyReport(DateTime date)
+        {
+            var allPosts = await _unitOfWork.GetRepository<Advertising>()
+                .CountAsync(x => x.CreateAt.Value.Date == date.Date);
+
+            var approvedPosts = await _unitOfWork.GetRepository<Advertising>()
+                .CountAsync(x => x.CreateAt.Value.Date == date.Date && x.Status == AdvertisingStatus.Approved.GetDescriptionFromEnum());
+
+            var declinedPosts = await _unitOfWork.GetRepository<Advertising>()
+                .CountAsync(x => x.CreateAt.Value.Date == date.Date && x.Status == AdvertisingStatus.Rejected.GetDescriptionFromEnum());
+
+            var pendingPosts = await _unitOfWork.GetRepository<Advertising>()
+                .CountAsync(x => x.CreateAt.Value.Date == date.Date && x.Status == AdvertisingStatus.Pending.GetDescriptionFromEnum());
+
+            return new AdvertisingReport
+            {
+                Date = date,
+                AllPosts = allPosts,
+                ApprovedPosts = approvedPosts,
+                DeclinedPosts = declinedPosts,
+                PendingPosts = pendingPosts
+            };
+        }
     }
 }

@@ -70,6 +70,7 @@
             public const string AdvertisingsEndpoint = ApiEndpoint + "/advertisings";
             public const string AdvertisingEndpoint = AdvertisingsEndpoint + "/{id}";
             public const string AdvertisingStatusEndpoint = AdvertisingEndpoint + "/status";
+            public const string AdvertisingDailyReport = AdvertisingsEndpoint + "/daily-report";
         }
 
         public static class FengShui
