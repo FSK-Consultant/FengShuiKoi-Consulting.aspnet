@@ -1,5 +1,6 @@
 ﻿using Feng_Shui_Koi.API.Payload.Request.Advertising;
 using Feng_Shui_Koi.API.Payload.Response.Advertising;
+using Feng_Shui_Koi.Domain.Models;
 using Feng_Shui_Koi.Domain.Paginate;
 
 namespace Feng_Shui_Koi.API.Services.Interfaces
@@ -11,5 +12,6 @@ namespace Feng_Shui_Koi.API.Services.Interfaces
         Task<IPaginate<GetAdvertisingResponse>> GetAdvertisings(string? status, int page, int size);
         Task<bool> UpdateAdvertisingStatus(Guid id, UpdateAdvertisingRequest updateAdvertisingRequest);
         Task<AdvertisingReport> GetDailyReport(DateTime date);
+        Task<List<AdvertisingReport>> GetRangeReport(DateTime startDate, DateTime endDate);
     }
 }

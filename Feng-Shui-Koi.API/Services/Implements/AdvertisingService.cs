@@ -135,5 +135,20 @@ namespace Feng_Shui_Koi.API.Services.Implements
                 PendingPosts = pendingPosts
             };
         }
+
+
+        public async Task<List<AdvertisingReport>> GetRangeReport(DateTime startDate, DateTime endDate)
+        {
+            var reports = new List<AdvertisingReport>();
+
+            for (var date = startDate.Date; date <= endDate.Date; date = date.AddDays(1))
+            {
+                var report = await GetDailyReport(date);
+                reports.Add(report);
+            }
+
+            return reports;
+        }
+
     }
 }
