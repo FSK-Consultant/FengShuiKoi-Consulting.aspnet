@@ -101,6 +101,8 @@ namespace Feng_Shui_Koi.API.Services.Implements
             User user = await _unitOfWork.GetRepository<User>().SingleOrDefaultAsync(predicate: p => p.Password.Equals(PasswordUtil.HashPassword(changePasswordRequest.OldPassword)));
             if (user == null)
                 throw new BadHttpRequestException(MessageConstant.UserMessage.InvalidOldPassword);
+            if (changePasswordRequest.NewPassword.Equals(changePasswordRequest.OldPassword))
+                throw new BadHttpRequestException(MessageConstant.UserMessage.SameOldPassword);
             if (!changePasswordRequest.NewPassword.Equals(changePasswordRequest.ConfirmPassword))
                 throw new BadHttpRequestException(MessageConstant.UserMessage.PasswordsDoNotMatch);
 
