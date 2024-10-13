@@ -54,5 +54,14 @@ namespace Feng_Shui_Koi.API.Controllers
             var response = await _transactionService.GetTransactions(page, size);
             return Ok(response);
         }
+        [HttpGet(ApiEndPointConstant.Transaction.TransactionReportEndpoint)]
+        [ProducesResponseType(typeof(TransactionReportResponse), StatusCodes.Status200OK)]
+        [CustomAuthorize(RoleEnum.Admin)]
+        public async Task<IActionResult> GetTransactionReportByDateRange([FromQuery] DateOnly startDate, [FromQuery] DateOnly endDate, [FromQuery] int page = 1, [FromQuery] int size = 10)
+        {
+            // Update to pass the pagination parameters (page, size)
+            var response = await _transactionService.GetTransactionReportByDateRange(startDate, endDate, page, size);
+            return Ok(response);
+        }
     }
 }

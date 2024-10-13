@@ -63,6 +63,7 @@
         {
             public const string TransactionsEndpoint = ApiEndpoint + "/transactions";
             public const string TransactionEndpoint = TransactionsEndpoint + "/{id}";
+            public const string TransactionReportEndpoint = TransactionsEndpoint + "/report";
         }
         public static class Advertising
         {

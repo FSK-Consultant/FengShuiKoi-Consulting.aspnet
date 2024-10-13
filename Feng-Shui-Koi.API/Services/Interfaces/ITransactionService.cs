@@ -9,5 +9,6 @@ namespace Feng_Shui_Koi.API.Services.Interfaces
         Task<CreateTransactionResponse> CreateTransaction(CreateTransactionRequest createTransactionRequest);
         Task<GetTransactionResponse> GetTransactionById(Guid id);
         Task<IPaginate<GetTransactionResponse>> GetTransactions(int page, int size);
+        Task<TransactionReportResponse> GetTransactionReportByDateRange(DateOnly startDate, DateOnly endDate, int page, int size);
     }
 }

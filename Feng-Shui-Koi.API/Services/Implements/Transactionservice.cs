@@ -9,6 +9,7 @@ using Feng_Shui_Koi.Repository.Interfaces;
 using Feng_Shui_Koi.API.Services.Interfaces;
 using Feng_Shui_Koi.API.Services;
 using Feng_Shui_Koi.Domain.Paginate;
+using Microsoft.EntityFrameworkCore;
 
 
 
@@ -20,7 +21,7 @@ namespace YourProject.API.Services.Implements
         //private readonly IMapper _mapper;
         //private readonly ILogger<TransactionService> _logger;
 
-        public TransactionService(IUnitOfWork<FskContext> unitOfWork,ILogger<Transaction> logger,IMapper mapper, IHttpContextAccessor httpContextAccessor) 
+        public TransactionService(IUnitOfWork<FskContext> unitOfWork, ILogger<Transaction> logger, IMapper mapper, IHttpContextAccessor httpContextAccessor)
             : base(unitOfWork, logger, mapper, httpContextAccessor)
         {
             _unitOfWork = unitOfWork;
@@ -39,10 +40,10 @@ namespace YourProject.API.Services.Implements
             newTransaction.Description = createTransactionRequest.Description;
             newTransaction.PaymentMethod = createTransactionRequest.PaymentMethod;
             newTransaction.Amount = createTransactionRequest.Amount;
-            if(advertising== null)
+            if (advertising == null)
                 throw new KeyNotFoundException(MessageConstant.TransactionMessage.AdvertisingNotFound);
             else
-             newTransaction.AdvertisingId = createTransactionRequest.AdvertisingId;
+                newTransaction.AdvertisingId = createTransactionRequest.AdvertisingId;
             await _unitOfWork.GetRepository<Transaction>().InsertAsync(newTransaction);
             bool isSuccessful = await _unitOfWork.CommitAsync() > 0;
             if (!isSuccessful) throw new Exception(MessageConstant.TransactionMessage.CreateTransactionFailed);
@@ -81,6 +82,45 @@ namespace YourProject.API.Services.Implements
                 );
             return transactions;
         }
+
+        public async Task<TransactionReportResponse> GetTransactionReportByDateRange(DateOnly startDate, DateOnly endDate, int page, int size)
+        {
+            
+            IPaginate<GetTransactionResponse> transactions = await _unitOfWork.GetRepository<Transaction>().GetPagingListAsync(
+                selector: t => new GetTransactionResponse
+                {
+                    CreateAt = t.CreateAt, 
+                    Amount = t.Amount,
+                    Status = t.Status 
+                },
+                predicate: t => DateOnly.FromDateTime(t.CreateAt) >= startDate && DateOnly.FromDateTime(t.CreateAt) <= endDate && t.Status != "Pending",
+                orderBy: o => o.OrderBy(t => t.CreateAt),
+                page: page,
+                size: size
+            );
+
+            // Group by DateOnly and calculate the totals for each day
+            var dailyReports = transactions.Items
+    .GroupBy(t => DateOnly.FromDateTime(t.CreateAt)) // Convert DateTime to DateOnly
+    .Select(g => new DailyTransactionReport
+    {
+        Date = g.Key,
+        TotalAmount = g.Where(t => t.Status == "Success").Sum(t => t.Amount), 
+        SuccessCount = g.Count(t => t.Status == "Success"), 
+        CancelCount = g.Count(t => t.Status == "Cancel") 
+    })
+    .OrderBy(r => r.Date) // Sort by date
+    .ToList();
+
+            // Return the report with daily summaries
+            return new TransactionReportResponse
+            {
+                DailyReports = dailyReports // Set the daily report list
+            };
+        }
+
+
+
 
 
     }
