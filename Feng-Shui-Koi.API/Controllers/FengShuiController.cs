@@ -24,9 +24,10 @@ namespace Feng_Shui_Koi.API.Controllers
         [HttpGet(ApiEndPointConstant.FengShui.FengShuiElementEndpoint)]
         [ProducesResponseType(typeof(GetFengShuiResponse), StatusCodes.Status200OK)]
         [CustomAuthorize(Enums.RoleEnum.Admin)]
-        public async Task<IActionResult> GetFengShuiByElement([FromRoute] string Element)
+        public async Task<IActionResult> GetFengShuiByElement([FromRoute] Guid Id)
         {
-            var response = await _fengShuiService.GetFengShuiByElement(Element);
+            //var response = await _fengShuiService.GetFengShuiByElement(Element);
+            var response = await _fengShuiService.GetFengShuiById(Id);
             return Ok(response);
         }
 

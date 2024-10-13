@@ -1,7 +1,13 @@
-﻿namespace Feng_Shui_Koi.API.Payload.Request.FengShui
+﻿using System.ComponentModel.DataAnnotations;
+
+namespace Feng_Shui_Koi.API.Payload.Request.FengShui
 {
     public class GetFengShuiRequest
     {
-        public string Element { get; set; }
+        //[Required(ErrorMessage = "Element is required")]
+        //public string Element { get; set; }
+
+        [Required(ErrorMessage = "Id is required")]
+        public string Id { get; set; }
     }
 }
