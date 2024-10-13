@@ -8,7 +8,6 @@ using Feng_Shui_Koi.API.Services.Interfaces;
 using Feng_Shui_Koi.API.Utils;
 using Feng_Shui_Koi.Domain.Models;
 using Feng_Shui_Koi.Repository.Interfaces;
-using Microsoft.EntityFrameworkCore.Infrastructure;
 using Net.payOS;
 using Net.payOS.Types;
 
@@ -64,8 +63,16 @@ namespace Feng_Shui_Koi.API.Services.Implements
             {
                 var advertising = await _unitOfWork.GetRepository<Advertising>().SingleOrDefaultAsync(predicate: p => p.Id.Equals(createPaymentLinkRequest.AdvertisingId) && p.Status.Equals(AdvertisingStatus.Draft.GetDescriptionFromEnum()));
                 if (advertising == null) throw new BadHttpRequestException(MessageConstant.AdvertisingMessage.AdvertisingNotFound);
-                var paymentPlan = await _unitOfWork.GetRepository<PaymentPlan>().SingleOrDefaultAsync(predicate: p => p.Id.Equals(createPaymentLinkRequest.PaymentPlanId));
+
+                var paymentPlan = await _unitOfWork.GetRepository<PaymentPlan>().SingleOrDefaultAsync(predicate: p => p.Id.Equals(advertising.PaymentPlanId));
                 if (paymentPlan == null) throw new BadHttpRequestException(MessageConstant.PaymentPlanMessage.PaymentPlanNotFound);
+
+                var transactionExist = await _unitOfWork.GetRepository<Domain.Models.Transaction>().SingleOrDefaultAsync(predicate: p => p.AdvertisingId.Equals(createPaymentLinkRequest.AdvertisingId) && p.Status.Equals(TransactionStatus.Pending.GetDescriptionFromEnum()));
+                if (transactionExist != null)
+                {
+                    await _transactionService.UpdateStatus(transactionExist.Id, TransactionStatus.Cancelled.GetDescriptionFromEnum());
+                }
+
                 var totalAmount = Convert.ToInt32(paymentPlan.Amount);
                 var items = new List<ItemData>
             {
@@ -81,8 +88,8 @@ namespace Feng_Shui_Koi.API.Services.Implements
                     description: createPaymentLinkRequest.Description,
                     items: items,
                     returnUrl: createPaymentLinkRequest.ReturnUrl,
-                    cancelUrl: createPaymentLinkRequest.CanceUrl,
-                    expiredAt: (int)(DateTimeOffset.UtcNow.AddHours(7).ToUnixTimeSeconds() + 300)
+                    cancelUrl: createPaymentLinkRequest.CanceUrl
+                    //expiredAt: (int)(DateTimeOffset.UtcNow.AddHours(7).ToUnixTimeSeconds() + 300)
                 //signature: signature
                 );
                 CreatePaymentResult response = await _payOS.createPaymentLink(paymentLinkRequest);
@@ -100,9 +107,11 @@ namespace Feng_Shui_Koi.API.Services.Implements
                         await CanclePaymentLink(orderCode);
                         throw new Exception(MessageConstant.TransactionMessage.CreateTransactionFailed);
                     }
+                    return response.checkoutUrl;
                 }
-                return response.checkoutUrl;
-            }catch(Exception ex)
+                return null;
+            }
+            catch(Exception ex)
             {
                 _logger.LogError(ex, MessageConstant.PaymentMessage.CreatePaymentFailed);
                 return null;
@@ -122,6 +131,7 @@ namespace Feng_Shui_Koi.API.Services.Implements
                 return false;
             }
         }
+        
 
         public async Task<string> ConfirmWebhook(ConfirmWebhookRequest confirmWebhookRequest)
         {
@@ -141,7 +151,9 @@ namespace Feng_Shui_Koi.API.Services.Implements
             try
             {
                 WebhookData webhookData = _payOS.verifyPaymentWebhookData(webhookType);
-                var transaction = await _unitOfWork.GetRepository<Domain.Models.Transaction>().SingleOrDefaultAsync(predicate: p => p.Description.Equals(webhookData.orderCode.ToString()));
+                var transaction = await _unitOfWork.GetRepository<Domain.Models.Transaction>().SingleOrDefaultAsync(
+                    predicate: p => p.Description.Equals(webhookData.orderCode.ToString()) 
+                && p.Status.Equals(TransactionStatus.Pending.GetDescriptionFromEnum()));
                 if (webhookData.code == "00")
                 {
                     await _transactionService.UpdateStatus(transaction.Id, TransactionStatus.Success.GetDescriptionFromEnum());
@@ -150,6 +162,12 @@ namespace Feng_Shui_Koi.API.Services.Implements
                         Status = AdvertisingStatus.Pending.GetDescriptionFromEnum()
                     };
                     await _advertisingService.UpdateAdvertisingStatus(transaction.AdvertisingId, updateAdvertisingRequest);
+                }else
+                {
+                    if(transaction.Status != TransactionStatus.Success.GetDescriptionFromEnum())
+                    {
+                        await _transactionService.UpdateStatus(transaction.Id, TransactionStatus.Cancelled.GetDescriptionFromEnum());
+                    }
                 }
                 return true;
             }catch(Exception ex)

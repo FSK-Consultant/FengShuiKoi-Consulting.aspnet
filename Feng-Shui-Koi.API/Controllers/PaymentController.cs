@@ -24,13 +24,13 @@ namespace Feng_Shui_Koi.API.Controllers
             return Ok(checkoutUrl);
         }
 
-        [HttpGet(ApiEndPointConstant.Payment.CanclePaymentEndpoint)]
-        [ProducesResponseType(typeof(bool), StatusCodes.Status200OK)]
-        public async Task<IActionResult> CanclePaymentLink([FromRoute] int code)
-        {
-            var result = await _paymentService.CanclePaymentLink(code);
-            return Ok(result);
-        }
+        //[HttpGet(ApiEndPointConstant.Payment.CanclePaymentEndpoint)]
+        //[ProducesResponseType(typeof(bool), StatusCodes.Status200OK)]
+        //public async Task<IActionResult> CanclePaymentLink([FromRoute] int code)
+        //{
+        //    var result = await _paymentService.CanclePaymentLink(code);
+        //    return Ok(result);
+        //}
 
         [HttpPost(ApiEndPointConstant.Payment.ConfirmWebhookEndpoint)]
         [ProducesResponseType(typeof(string), StatusCodes.Status200OK)]
