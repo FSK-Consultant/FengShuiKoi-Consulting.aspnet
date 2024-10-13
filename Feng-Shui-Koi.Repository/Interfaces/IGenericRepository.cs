@@ -49,6 +49,9 @@ namespace Feng_Shui_Koi.Repository.Interfaces
             Func<IQueryable<T>, IIncludableQueryable<T, object>> include = null,
             int page = 1,
             int size = 10);
+        
+        Task<ICollection<T>> GetAllAsync();
+        Task<int> CountAsync(Expression<Func<T, bool>> predicate = null);
 
         #endregion
 

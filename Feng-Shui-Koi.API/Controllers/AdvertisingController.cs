@@ -62,5 +62,14 @@ namespace Feng_Shui_Koi.API.Controllers
             }
             return Ok(response);
         }
+
+        [HttpGet(ApiEndPointConstant.Advertising.AdvertisingDailyReport)]
+        [ProducesResponseType(typeof(AdvertisingReport), StatusCodes.Status200OK)]
+        [CustomAuthorize(RoleEnum.Admin)]
+        public async Task<IActionResult> GetDailyReport([FromQuery] DateTime date)
+        {
+            var response = await _advertisingService.GetDailyReport(date);
+            return Ok(response);
+        }
     }
 }
