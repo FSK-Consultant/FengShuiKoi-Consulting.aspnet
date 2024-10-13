@@ -57,10 +57,9 @@ namespace Feng_Shui_Koi.API.Controllers
         [HttpGet(ApiEndPointConstant.Transaction.TransactionReportEndpoint)]
         [ProducesResponseType(typeof(TransactionReportResponse), StatusCodes.Status200OK)]
         [CustomAuthorize(RoleEnum.Admin)]
-        public async Task<IActionResult> GetTransactionReportByDateRange([FromQuery] DateOnly startDate, [FromQuery] DateOnly endDate, [FromQuery] int page = 1, [FromQuery] int size = 10)
+        public async Task<IActionResult> GetTransactionReportByDateRange([FromQuery] DateOnly startDate, [FromQuery] DateOnly endDate)
         {
-            // Update to pass the pagination parameters (page, size)
-            var response = await _transactionService.GetTransactionReportByDateRange(startDate, endDate, page, size);
+            var response = await _transactionService.GetTransactionReportByDateRange(startDate, endDate);
             return Ok(response);
         }
     }
