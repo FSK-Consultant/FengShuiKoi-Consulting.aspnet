@@ -6,6 +6,7 @@ using Feng_Shui_Koi.API.Payload.Response.Advertising;
 using Feng_Shui_Koi.API.Services.Implements;
 using Feng_Shui_Koi.API.Services.Interfaces;
 using Feng_Shui_Koi.API.Validators;
+using Feng_Shui_Koi.Domain.Models;
 using Feng_Shui_Koi.Domain.Paginate;
 using Microsoft.AspNetCore.Mvc;
 
@@ -69,6 +70,15 @@ namespace Feng_Shui_Koi.API.Controllers
         public async Task<IActionResult> GetDailyReport([FromQuery] DateTime date)
         {
             var response = await _advertisingService.GetDailyReport(date);
+            return Ok(response);
+        }
+
+        [HttpGet(ApiEndPointConstant.Advertising.AdvertisingRangeReport)]
+        [ProducesResponseType(typeof(List<AdvertisingReport>), StatusCodes.Status200OK)]
+        [CustomAuthorize(RoleEnum.Admin)]
+        public async Task<IActionResult> GetRangeReport([FromQuery] DateTime startDate, [FromQuery] DateTime endDate)
+        {
+            var response = await _advertisingService.GetRangeReport(startDate, endDate);
             return Ok(response);
         }
     }
