@@ -112,23 +112,23 @@ namespace Feng_Shui_Koi.API.Services.Implements
             return isSuccessful;
         }
 
-        public async Task<AdvertisingReport> GetDailyReport(DateTime date)
+        public async Task<AdvertisingReport> GetDailyReport(DateOnly date)
         {
             var allPosts = await _unitOfWork.GetRepository<Advertising>()
-                .CountAsync(x => x.CreateAt.Value.Date == date.Date);
+                .CountAsync(x => DateOnly.FromDateTime(x.CreateAt.Value) == date);
 
             var approvedPosts = await _unitOfWork.GetRepository<Advertising>()
-                .CountAsync(x => x.CreateAt.Value.Date == date.Date && x.Status == AdvertisingStatus.Approved.GetDescriptionFromEnum());
+                .CountAsync(x => DateOnly.FromDateTime(x.CreateAt.Value) == date && x.Status == AdvertisingStatus.Approved.GetDescriptionFromEnum());
 
             var declinedPosts = await _unitOfWork.GetRepository<Advertising>()
-                .CountAsync(x => x.CreateAt.Value.Date == date.Date && x.Status == AdvertisingStatus.Rejected.GetDescriptionFromEnum());
+                .CountAsync(x => DateOnly.FromDateTime(x.CreateAt.Value) == date && x.Status == AdvertisingStatus.Rejected.GetDescriptionFromEnum());
 
             var pendingPosts = await _unitOfWork.GetRepository<Advertising>()
-                .CountAsync(x => x.CreateAt.Value.Date == date.Date && x.Status == AdvertisingStatus.Pending.GetDescriptionFromEnum());
+                .CountAsync(x => DateOnly.FromDateTime(x.CreateAt.Value) == date && x.Status == AdvertisingStatus.Pending.GetDescriptionFromEnum());
 
             return new AdvertisingReport
             {
-                Date = date,
+                Date = date.ToDateTime(TimeOnly.MinValue),  // Using DateOnly converted back to DateTime for consistency
                 AllPosts = allPosts,
                 ApprovedPosts = approvedPosts,
                 DeclinedPosts = declinedPosts,
@@ -136,19 +136,48 @@ namespace Feng_Shui_Koi.API.Services.Implements
             };
         }
 
-
-        public async Task<List<AdvertisingReport>> GetRangeReport(DateTime startDate, DateTime endDate)
+        public async Task<AdvertisingReport> CombinedRangeReport(DateOnly startDate, DateOnly endDate)
         {
-            var reports = new List<AdvertisingReport>();
+            // Initialize the total counts
+            int totalAllPosts = 0;
+            int totalApprovedPosts = 0;
+            int totalDeclinedPosts = 0;
+            int totalPendingPosts = 0;
 
-            for (var date = startDate.Date; date <= endDate.Date; date = date.AddDays(1))
+            // Iterate through each day in the date range
+            for (DateOnly date = startDate; date <= endDate; date = date.AddDays(1))
             {
-                var report = await GetDailyReport(date);
-                reports.Add(report);
+                // Count all posts for the current day
+                totalAllPosts += await _unitOfWork.GetRepository<Advertising>()
+                    .CountAsync(x => DateOnly.FromDateTime(x.CreateAt.Value) == date);
+
+                // Count approved posts for the current day
+                totalApprovedPosts += await _unitOfWork.GetRepository<Advertising>()
+                    .CountAsync(x => DateOnly.FromDateTime(x.CreateAt.Value) == date &&
+                                     x.Status == AdvertisingStatus.Approved.GetDescriptionFromEnum());
+
+                // Count declined posts for the current day
+                totalDeclinedPosts += await _unitOfWork.GetRepository<Advertising>()
+                    .CountAsync(x => DateOnly.FromDateTime(x.CreateAt.Value) == date &&
+                                     x.Status == AdvertisingStatus.Rejected.GetDescriptionFromEnum());
+
+                // Count pending posts for the current day
+                totalPendingPosts += await _unitOfWork.GetRepository<Advertising>()
+                    .CountAsync(x => DateOnly.FromDateTime(x.CreateAt.Value) == date &&
+                                     x.Status == AdvertisingStatus.Pending.GetDescriptionFromEnum());
             }
 
-            return reports;
+            // Return the accumulated totals in a new report
+            return new AdvertisingReport
+            {
+                Date = DateTime.Now, // The report generation time
+                AllPosts = totalAllPosts,
+                ApprovedPosts = totalApprovedPosts,
+                DeclinedPosts = totalDeclinedPosts,
+                PendingPosts = totalPendingPosts
+            };
         }
+
 
     }
 }
