@@ -21,9 +21,9 @@ namespace Feng_Shui_Koi.API.Services.Implements
         {
             var consulting = await _unitOfWork.GetRepository<Consulting>().SingleOrDefaultAsync(predicate: x => x.FengShuiId.Equals(createConsultingRequest.FengShuiId));
             if (consulting != null) throw new BadHttpRequestException(MessageConstant.ConsultingMessage.ConsultingExist);
-            var newConsulting = _mapper.Map<Consulting>(createConsultingRequest);  
+            var newConsulting = _mapper.Map<Consulting>(createConsultingRequest);
             newConsulting.Id = Guid.NewGuid();
-         
+
             var fishes = await _unitOfWork.GetRepository<Fish>()
                 .GetListAsync(predicate: x => createConsultingRequest.ItemIds.Contains(x.Id));
             var ponds = await _unitOfWork.GetRepository<Pond>()
@@ -57,7 +57,7 @@ namespace Feng_Shui_Koi.API.Services.Implements
             {
                 consultingResponse = _mapper.Map<ConsultingResponse>(newConsulting);
                 consultingResponse.Fishes = _mapper.Map<List<FishResponse>>(fishes);
-                consultingResponse.Ponds = _mapper.Map<List<PondResponse>>(ponds);  
+                consultingResponse.Ponds = _mapper.Map<List<PondResponse>>(ponds);
             }
             return consultingResponse;
         }
@@ -72,6 +72,11 @@ namespace Feng_Shui_Koi.API.Services.Implements
 
             if (consulting == null) throw new KeyNotFoundException(MessageConstant.ConsultingMessage.ConsultingNotFound);
             var itemIds = consulting.ConsultingDetails.Select(cd => cd.ItemId).ToList();
+            return await GetListDetail(consulting, itemIds);
+        }
+
+        public async Task<ConsultingResponse> GetListDetail(Consulting consulting, List<Guid> itemIds)
+        {
 
             var fishes = await _unitOfWork.GetRepository<Fish>()
                 .GetListAsync(predicate: x => itemIds.Contains(x.Id));
@@ -83,6 +88,7 @@ namespace Feng_Shui_Koi.API.Services.Implements
             consultingResponse.Fishes = _mapper.Map<List<FishResponse>>(fishes);
             consultingResponse.Ponds = _mapper.Map<List<PondResponse>>(ponds);
             return consultingResponse;
+
         }
     }
 }
