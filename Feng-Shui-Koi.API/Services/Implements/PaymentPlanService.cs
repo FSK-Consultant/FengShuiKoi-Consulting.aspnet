@@ -54,6 +54,7 @@ public class PaymentPlanService : BaseService<PaymentPlan>, IPaymentPlanService
             {
                 Id = x.Id,
                 Amount = x.Amount,
+                Name = x.Name,
                 Status = x.Status,
                 Description = x.Description,
                 CreateAt = x.CreateAt,
