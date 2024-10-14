@@ -112,6 +112,8 @@ namespace Feng_Shui_Koi.API.Services.Implements
 
         public async Task<AdvertisingReport> GetDailyReport(DateOnly date)
         {
+            if (date > DateOnly.FromDateTime(DateTime.UtcNow.AddHours(7)))
+                throw new BadHttpRequestException(MessageConstant.AdvertisingMessage.ReportDateIsInFuture);
             var allPosts = await _unitOfWork.GetRepository<Advertising>()
                 .CountAsync(x => DateOnly.FromDateTime(x.CreateAt.Value) == date);
 
@@ -126,7 +128,7 @@ namespace Feng_Shui_Koi.API.Services.Implements
 
             return new AdvertisingReport
             {
-                Date = date.ToDateTime(TimeOnly.MinValue),  // Using DateOnly converted back to DateTime for consistency
+                Date = date.ToDateTime(TimeOnly.MinValue), 
                 AllPosts = allPosts,
                 ApprovedPosts = approvedPosts,
                 DeclinedPosts = declinedPosts,
@@ -136,39 +138,44 @@ namespace Feng_Shui_Koi.API.Services.Implements
 
         public async Task<AdvertisingReport> CombinedRangeReport(DateOnly startDate, DateOnly endDate)
         {
-            // Initialize the total counts
+            DateOnly currentDate = DateOnly.FromDateTime(DateTime.UtcNow.AddHours(7));
+            if(startDate > endDate)
+                throw new BadHttpRequestException(MessageConstant.AdvertisingMessage.StartDateIsGreaterThanEndDate);
+            if(startDate > currentDate || endDate > currentDate)
+                throw new BadHttpRequestException(MessageConstant.AdvertisingMessage.ReportDateIsInFuture);
+
             int totalAllPosts = 0;
             int totalApprovedPosts = 0;
             int totalDeclinedPosts = 0;
             int totalPendingPosts = 0;
 
-            // Iterate through each day in the date range
+            
             for (DateOnly date = startDate; date <= endDate; date = date.AddDays(1))
             {
-                // Count all posts for the current day
+                
                 totalAllPosts += await _unitOfWork.GetRepository<Advertising>()
                     .CountAsync(x => DateOnly.FromDateTime(x.CreateAt.Value) == date);
 
-                // Count approved posts for the current day
+                
                 totalApprovedPosts += await _unitOfWork.GetRepository<Advertising>()
                     .CountAsync(x => DateOnly.FromDateTime(x.CreateAt.Value) == date &&
                                      x.Status == AdvertisingStatus.Approved.GetDescriptionFromEnum());
 
-                // Count declined posts for the current day
+                
                 totalDeclinedPosts += await _unitOfWork.GetRepository<Advertising>()
                     .CountAsync(x => DateOnly.FromDateTime(x.CreateAt.Value) == date &&
                                      x.Status == AdvertisingStatus.Rejected.GetDescriptionFromEnum());
 
-                // Count pending posts for the current day
+                
                 totalPendingPosts += await _unitOfWork.GetRepository<Advertising>()
                     .CountAsync(x => DateOnly.FromDateTime(x.CreateAt.Value) == date &&
                                      x.Status == AdvertisingStatus.Pending.GetDescriptionFromEnum());
             }
 
-            // Return the accumulated totals in a new report
+            
             return new AdvertisingReport
             {
-                Date = DateTime.Now, // The report generation time
+                Date = DateTime.Now,
                 AllPosts = totalAllPosts,
                 ApprovedPosts = totalApprovedPosts,
                 DeclinedPosts = totalDeclinedPosts,
