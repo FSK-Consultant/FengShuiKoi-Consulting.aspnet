@@ -64,6 +64,7 @@
         {
             public const string TransactionsEndpoint = ApiEndpoint + "/transactions";
             public const string TransactionEndpoint = TransactionsEndpoint + "/{id}";
+            public const string TransactionReportEndpoint = TransactionsEndpoint + "/report";
         }
         public static class Advertising
         {
@@ -76,9 +77,9 @@
 
         public static class FengShui
         {
-            public const string FengShuiEndpoint = ApiEndpoint + "/feng-shui";
-            public const string FengShuiElementEndpoint = FengShuiEndpoint + "/{element}";
-            public const string ElementEndpoint = FengShuiEndpoint + "/Element";
+            public const string FengShuiElementsEndpoint = ApiEndpoint + "/feng-shui";
+            public const string FengShuiElementEndpoint = FengShuiElementsEndpoint + "/{id}";
+            public const string BirthInFengShuiEndpoint = FengShuiElementsEndpoint + "/birth";
         }
         public static class Payment
         {

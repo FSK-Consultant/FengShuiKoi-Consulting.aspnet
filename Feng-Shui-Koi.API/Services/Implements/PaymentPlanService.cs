@@ -1,6 +1,6 @@
 ﻿using AutoMapper;
 using Feng_Shui_Koi.API.Services;
-using Feng_Shui_Koi.Domain.Models;
+using Feng_Shui_Koi.Domain.Entites;
 using Feng_Shui_Koi.Domain.Paginate;
 using Feng_Shui_Koi.Repository.Interfaces;
 using Feng_Shui_Koi.API.Payload.Request.PaymentPlan;
@@ -13,7 +13,7 @@ using Feng_Shui_Koi.API.Utils;
 
 public class PaymentPlanService : BaseService<PaymentPlan>, IPaymentPlanService
 {
-    public PaymentPlanService(IUnitOfWork<FskContext> unitOfWork, ILogger<PaymentPlan> logger, IMapper mapper, IHttpContextAccessor httpContextAccessor)
+    public PaymentPlanService(IUnitOfWork<PhongthuyContext> unitOfWork, ILogger<PaymentPlan> logger, IMapper mapper, IHttpContextAccessor httpContextAccessor)
         : base(unitOfWork, logger, mapper, httpContextAccessor)
     {
     }

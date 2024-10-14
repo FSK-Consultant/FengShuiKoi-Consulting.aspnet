@@ -1,10 +1,8 @@
 ﻿using AutoMapper;
 using Feng_Shui_Koi.API.Constants;
-using Feng_Shui_Koi.API.Payload.Request.FengShui;
-using Feng_Shui_Koi.API.Payload.Response.Element;
 using Feng_Shui_Koi.API.Payload.Response.FengShui;
 using Feng_Shui_Koi.API.Services.Interfaces;
-using Feng_Shui_Koi.Domain.Models;
+using Feng_Shui_Koi.Domain.Entites;
 using Feng_Shui_Koi.Domain.Paginate;
 using Feng_Shui_Koi.Repository.Interfaces;
 
@@ -12,7 +10,7 @@ namespace Feng_Shui_Koi.API.Services.Implements
 {
     public class FengShuiService : BaseService<FengShuiService>, IFengShuiService
     {
-        public FengShuiService(IUnitOfWork<FskContext> unitOfWork, ILogger<FengShuiService> logger, IMapper mapper, IHttpContextAccessor httpContextAccessor) : base(unitOfWork, logger, mapper, httpContextAccessor)
+        public FengShuiService(IUnitOfWork<PhongthuyContext> unitOfWork, ILogger<FengShuiService> logger, IMapper mapper, IHttpContextAccessor httpContextAccessor) : base(unitOfWork, logger, mapper, httpContextAccessor)
         {
             _mapper = mapper;
         }
@@ -53,32 +51,28 @@ namespace Feng_Shui_Koi.API.Services.Implements
             );
             return AllFengShui;
         }
-         public async Task<ElementRespond> GetElementByBirthDate(DateOnly BirthDate)
+         public async Task<GetFengShuiResponse> GetFengShuiByBirthDate(DateOnly BirthDate)
         {
-            int lifePathNumber = BirthDate.Year + BirthDate.Month + BirthDate.Day;
-            while (lifePathNumber > 9)
+            try
             {
-                lifePathNumber = UserService.SumDigits(lifePathNumber);
+                int lifePathNumber = BirthDate.Year + BirthDate.Month + BirthDate.Day;
+                while (lifePathNumber > 9)
+                {
+                    lifePathNumber = UserService.SumDigits(lifePathNumber);
+                }
+
+                LifePath lifePath = await _unitOfWork.GetRepository<LifePath>().SingleOrDefaultAsync(predicate: x => x.LifePathNumber == lifePathNumber);
+
+                FengShui fengShui = await _unitOfWork.GetRepository<FengShui>().SingleOrDefaultAsync(predicate: fs => fs.Id.Equals(lifePath.FengShuiId));
+                GetFengShuiResponse getFengShuiResponse = _mapper.Map<GetFengShuiResponse>(fengShui);
+
+                return getFengShuiResponse;
+            }
+            catch
+            {
+                return null;
             }
 
-            LifePath lifePath = await _unitOfWork.GetRepository<LifePath>().SingleOrDefaultAsync(predicate: x => x.LifePathNumber==lifePathNumber);
-
-            if (lifePath == null)
-            {
-                throw new Exception("LifePath not found");
-            }
-
-            FengShui fengShui = await _unitOfWork.GetRepository<FengShui>().SingleOrDefaultAsync(predicate: fs => fs.Id.Equals( lifePath.FengShuiId));
-
-            if (fengShui == null)
-            {
-                throw new Exception("FengShui not found");
-            }
-
-            return new ElementRespond
-            {
-                Element = fengShui.Element
-            };
     }
 }
 }

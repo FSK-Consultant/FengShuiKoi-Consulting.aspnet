@@ -5,7 +5,7 @@ using Feng_Shui_Koi.API.Payload.Request.Fish;
 using Feng_Shui_Koi.API.Payload.Response.Fish;
 using Feng_Shui_Koi.API.Services.Interfaces;
 using Feng_Shui_Koi.API.Utils;
-using Feng_Shui_Koi.Domain.Models;
+using Feng_Shui_Koi.Domain.Entites;
 using Feng_Shui_Koi.Domain.Paginate;
 using Feng_Shui_Koi.Repository.Interfaces;
 
@@ -14,7 +14,7 @@ namespace Feng_Shui_Koi.API.Services.Implements
     public class FishService : BaseService<Fish>, IFishService
     {
         private readonly IFirebaseService _firebaseService;
-        public FishService(IUnitOfWork<FskContext> unitOfWork, ILogger<Fish> logger, IMapper mapper, IHttpContextAccessor httpContextAccessor, IFirebaseService firebaseService, IAuthService authService) : base(unitOfWork, logger, mapper, httpContextAccessor)
+        public FishService(IUnitOfWork<PhongthuyContext> unitOfWork, ILogger<Fish> logger, IMapper mapper, IHttpContextAccessor httpContextAccessor, IFirebaseService firebaseService, IAuthService authService) : base(unitOfWork, logger, mapper, httpContextAccessor)
         {
             _firebaseService = firebaseService;
         }

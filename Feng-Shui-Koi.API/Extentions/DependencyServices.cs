@@ -1,7 +1,7 @@
 ﻿using Feng_Shui_Koi.API.Constants;
 using Feng_Shui_Koi.API.Services.Implements;
 using Feng_Shui_Koi.API.Services.Interfaces;
-using Feng_Shui_Koi.Domain.Models;
+using Feng_Shui_Koi.Domain.Entites;
 using Feng_Shui_Koi.Repository.Implements;
 using Feng_Shui_Koi.Repository.Interfaces;
 using FirebaseAdmin;
@@ -24,7 +24,7 @@ namespace Feng_Shui_Koi.API.Extentions
     {
         public static IServiceCollection AddUnitOfWork(this IServiceCollection services)
         {
-            services.AddScoped<IUnitOfWork<FskContext>, UnitOfWork<FskContext>>();
+            services.AddScoped<IUnitOfWork<PhongthuyContext>, UnitOfWork<PhongthuyContext>>();
             return services;
         }
 
@@ -32,7 +32,7 @@ namespace Feng_Shui_Koi.API.Extentions
         {
             IConfiguration configuration = new ConfigurationBuilder()
                 .AddEnvironmentVariables().Build();
-            services.AddDbContext<FskContext>(options => options.UseSqlServer(configuration.GetValue<string>("FengShuiKoiConnectionString")));
+            services.AddDbContext<PhongthuyContext>(options => options.UseSqlServer(configuration.GetValue<string>("FengShuiKoiConnectionString")));
             return services;
         }
 

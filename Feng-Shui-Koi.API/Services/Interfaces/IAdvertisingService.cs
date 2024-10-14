@@ -1,6 +1,6 @@
 ﻿using Feng_Shui_Koi.API.Payload.Request.Advertising;
 using Feng_Shui_Koi.API.Payload.Response.Advertising;
-using Feng_Shui_Koi.Domain.Models;
+using Feng_Shui_Koi.Domain.Entites;
 using Feng_Shui_Koi.Domain.Paginate;
 
 namespace Feng_Shui_Koi.API.Services.Interfaces

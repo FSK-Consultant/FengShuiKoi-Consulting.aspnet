@@ -4,7 +4,7 @@ using Feng_Shui_Koi.API.Payload.Response;
 using Feng_Shui_Koi.API.Utils;
 using System.Linq.Expressions;
 using Feng_Shui_Koi.API.Payload.Request;
-using Feng_Shui_Koi.Domain.Models;
+using Feng_Shui_Koi.Domain.Entites;
 using Feng_Shui_Koi.Repository.Interfaces;
 using AutoMapper;
 using Vonage;
@@ -21,7 +21,7 @@ namespace Feng_Shui_Koi.API.Services.Implements
     {
         private VonageClient _vonageClient;
 
-        public AuthService(IUnitOfWork<FskContext> unitOfWork, ILogger<AuthService> logger, IMapper mapper, IHttpContextAccessor httpContextAccessor, VonageClient vonageClient) : base(unitOfWork, logger, mapper, httpContextAccessor)
+        public AuthService(IUnitOfWork<PhongthuyContext> unitOfWork, ILogger<AuthService> logger, IMapper mapper, IHttpContextAccessor httpContextAccessor, VonageClient vonageClient) : base(unitOfWork, logger, mapper, httpContextAccessor)
         {
             _vonageClient = vonageClient;
         }
