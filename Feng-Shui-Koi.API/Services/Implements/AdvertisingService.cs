@@ -128,7 +128,7 @@ namespace Feng_Shui_Koi.API.Services.Implements
 
             return new AdvertisingReport
             {
-                Date = date.ToDateTime(TimeOnly.MinValue), 
+                Date = date,
                 AllPosts = allPosts,
                 ApprovedPosts = approvedPosts,
                 DeclinedPosts = declinedPosts,
@@ -175,7 +175,7 @@ namespace Feng_Shui_Koi.API.Services.Implements
             
             return new AdvertisingReport
             {
-                Date = DateTime.Now,
+                Date = startDate,
                 AllPosts = totalAllPosts,
                 ApprovedPosts = totalApprovedPosts,
                 DeclinedPosts = totalDeclinedPosts,
