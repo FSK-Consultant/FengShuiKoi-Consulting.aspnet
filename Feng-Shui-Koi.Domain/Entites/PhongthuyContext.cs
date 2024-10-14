@@ -3,15 +3,15 @@ using System.Collections.Generic;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
 
-namespace Feng_Shui_Koi.Domain.Models;
+namespace Feng_Shui_Koi.Domain.Entites;
 
-public partial class FskContext : DbContext
+public partial class PhongthuyContext : DbContext
 {
-    public FskContext()
+    public PhongthuyContext()
     {
     }
 
-    public FskContext(DbContextOptions<FskContext> options)
+    public PhongthuyContext(DbContextOptions<PhongthuyContext> options)
         : base(options)
     {
     }
@@ -112,15 +112,14 @@ public partial class FskContext : DbContext
             entity.ToTable("ConsultingDetail");
 
             entity.Property(e => e.Id).ValueGeneratedNever();
-            entity.Property(e => e.ItemType).HasMaxLength(50);
 
             entity.HasOne(d => d.Consulting).WithMany(p => p.ConsultingDetails)
                 .HasForeignKey(d => d.ConsultingId)
                 .OnDelete(DeleteBehavior.ClientSetNull)
                 .HasConstraintName("FK_ConsultingDetail_Consulting");
 
-            entity.HasOne(d => d.Item).WithMany(p => p.ConsultingDetails)
-                .HasForeignKey(d => d.ItemId)
+            entity.HasOne(d => d.ItemType).WithMany(p => p.ConsultingDetails)
+                .HasForeignKey(d => d.ItemTypeId)
                 .OnDelete(DeleteBehavior.ClientSetNull)
                 .HasConstraintName("FK_ConsultingDetail_ItemType");
         });

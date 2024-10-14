@@ -6,7 +6,7 @@ using Feng_Shui_Koi.API.Payload.Request.Payment;
 using Feng_Shui_Koi.API.Payload.Request.Transaction;
 using Feng_Shui_Koi.API.Services.Interfaces;
 using Feng_Shui_Koi.API.Utils;
-using Feng_Shui_Koi.Domain.Models;
+using Feng_Shui_Koi.Domain.Entites;
 using Feng_Shui_Koi.Repository.Interfaces;
 using Net.payOS;
 using Net.payOS.Types;
@@ -19,7 +19,7 @@ namespace Feng_Shui_Koi.API.Services.Implements
         private readonly ITransactionService _transactionService;
         private readonly IAdvertisingService _advertisingService;
         //private string _checkSumKey;
-        public PaymentService(IUnitOfWork<FskContext> unitOfWork, ILogger<PaymentService> logger, IMapper mapper, IHttpContextAccessor httpContextAccessor, PayOS payOS, ITransactionService transactionService, IAdvertisingService advertisingService) : base(unitOfWork, logger, mapper, httpContextAccessor)
+        public PaymentService(IUnitOfWork<PhongthuyContext> unitOfWork, ILogger<PaymentService> logger, IMapper mapper, IHttpContextAccessor httpContextAccessor, PayOS payOS, ITransactionService transactionService, IAdvertisingService advertisingService) : base(unitOfWork, logger, mapper, httpContextAccessor)
         {
             _payOS = payOS;
             _transactionService = transactionService;
@@ -67,7 +67,7 @@ namespace Feng_Shui_Koi.API.Services.Implements
                 var paymentPlan = await _unitOfWork.GetRepository<PaymentPlan>().SingleOrDefaultAsync(predicate: p => p.Id.Equals(advertising.PaymentPlanId));
                 if (paymentPlan == null) throw new BadHttpRequestException(MessageConstant.PaymentPlanMessage.PaymentPlanNotFound);
 
-                var transactionExist = await _unitOfWork.GetRepository<Domain.Models.Transaction>().SingleOrDefaultAsync(
+                var transactionExist = await _unitOfWork.GetRepository<Domain.Entites.Transaction>().SingleOrDefaultAsync(
                     predicate: p => p.AdvertisingId.Equals(createPaymentLinkRequest.AdvertisingId) 
                     && p.Status.Equals(TransactionStatus.Pending.GetDescriptionFromEnum()));
 
@@ -155,7 +155,7 @@ namespace Feng_Shui_Koi.API.Services.Implements
             try
             {
                 WebhookData webhookData = _payOS.verifyPaymentWebhookData(webhookType);
-                var transaction = await _unitOfWork.GetRepository<Domain.Models.Transaction>().SingleOrDefaultAsync(
+                var transaction = await _unitOfWork.GetRepository<Domain.Entites.Transaction>().SingleOrDefaultAsync(
                     predicate: p => p.Description.Equals(webhookData.orderCode.ToString()) 
                 && p.Status.Equals(TransactionStatus.Pending.GetDescriptionFromEnum()));
                 if (webhookData.code == "00")

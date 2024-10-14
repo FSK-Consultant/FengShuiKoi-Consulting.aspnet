@@ -100,11 +100,6 @@ namespace Feng_Shui_Koi.Repository.Implements
             return query.AsNoTracking().Select(selector).ToPaginateAsync(page, size, 1);
         }
 
-        public virtual async Task<ICollection<T>> GetAllAsync()
-        {
-            return await _dbSet.AsNoTracking().ToListAsync();
-        }
-
         public virtual async Task<int> CountAsync(Expression<Func<T, bool>> predicate = null)
         {
             if (predicate != null) return await _dbSet.CountAsync(predicate);

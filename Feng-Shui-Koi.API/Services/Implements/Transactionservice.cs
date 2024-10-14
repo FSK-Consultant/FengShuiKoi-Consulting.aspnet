@@ -4,7 +4,7 @@ using AutoMapper;
 using Feng_Shui_Koi.API.Constants;
 using Feng_Shui_Koi.API.Payload.Request.Transaction;
 using Feng_Shui_Koi.API.Payload.Response.Transaction;
-using Feng_Shui_Koi.Domain.Models;
+using Feng_Shui_Koi.Domain.Entites;
 using Feng_Shui_Koi.Repository.Interfaces;
 using Feng_Shui_Koi.API.Services.Interfaces;
 using Feng_Shui_Koi.API.Services;
@@ -18,7 +18,7 @@ namespace YourProject.API.Services.Implements
 {
     public class TransactionService : BaseService<TransactionService>, ITransactionService
     {
-        public TransactionService(IUnitOfWork<FskContext> unitOfWork, ILogger<TransactionService> logger, IMapper mapper, IHttpContextAccessor httpContextAccessor) : base(unitOfWork, logger, mapper, httpContextAccessor)
+        public TransactionService(IUnitOfWork<PhongthuyContext> unitOfWork, ILogger<TransactionService> logger, IMapper mapper, IHttpContextAccessor httpContextAccessor) : base(unitOfWork, logger, mapper, httpContextAccessor)
         {
         }
 

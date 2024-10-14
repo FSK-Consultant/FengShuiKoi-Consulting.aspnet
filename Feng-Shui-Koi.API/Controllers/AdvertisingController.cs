@@ -1,12 +1,9 @@
 ﻿using Feng_Shui_Koi.API.Constants;
 using Feng_Shui_Koi.API.Enums;
 using Feng_Shui_Koi.API.Payload.Request.Advertising;
-using Feng_Shui_Koi.API.Payload.Request.Blog;
 using Feng_Shui_Koi.API.Payload.Response.Advertising;
-using Feng_Shui_Koi.API.Services.Implements;
 using Feng_Shui_Koi.API.Services.Interfaces;
 using Feng_Shui_Koi.API.Validators;
-using Feng_Shui_Koi.Domain.Models;
 using Feng_Shui_Koi.Domain.Paginate;
 using Microsoft.AspNetCore.Mvc;
 

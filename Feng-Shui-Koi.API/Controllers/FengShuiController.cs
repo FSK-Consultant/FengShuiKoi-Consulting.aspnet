@@ -1,12 +1,10 @@
 ﻿using Feng_Shui_Koi.API.Constants;
-using Feng_Shui_Koi.API.Payload.Request.FengShui;
-using Feng_Shui_Koi.API.Payload.Response.Element;
+using Feng_Shui_Koi.API.Enums;
 using Feng_Shui_Koi.API.Payload.Response.FengShui;
 using Feng_Shui_Koi.API.Services.Interfaces;
 using Feng_Shui_Koi.API.Validators;
 using Feng_Shui_Koi.Domain.Paginate;
 using Microsoft.AspNetCore.Mvc;
-using Feng_Shui_Koi.API.Payload.Request.Element;
 namespace Feng_Shui_Koi.API.Controllers
 {
     [ApiController]
@@ -23,27 +21,28 @@ namespace Feng_Shui_Koi.API.Controllers
 
         [HttpGet(ApiEndPointConstant.FengShui.FengShuiElementEndpoint)]
         [ProducesResponseType(typeof(GetFengShuiResponse), StatusCodes.Status200OK)]
-        [CustomAuthorize(Enums.RoleEnum.Admin)]
-        public async Task<IActionResult> GetFengShuiByElement([FromRoute] Guid Id)
+        [CustomAuthorize(RoleEnum.Admin, RoleEnum.User)]
+        public async Task<IActionResult> GetFengShui([FromRoute] Guid Id)
         {
             //var response = await _fengShuiService.GetFengShuiByElement(Element);
             var response = await _fengShuiService.GetFengShuiById(Id);
             return Ok(response);
         }
 
-        [HttpGet(ApiEndPointConstant.FengShui.FengShuiEndpoint)]
+        [HttpGet(ApiEndPointConstant.FengShui.FengShuiElementsEndpoint)]
         [ProducesResponseType(typeof(IPaginate<GetFengShuiResponse>), StatusCodes.Status200OK)]
-        [CustomAuthorize(Enums.RoleEnum.Admin)]
+        [CustomAuthorize(RoleEnum.Admin, RoleEnum.User)]
         public async Task<IActionResult> GetAllFengShui([FromQuery] int page = 1, [FromQuery] int size = 10)
         {
             var response = await _fengShuiService.GetAllFengShui(page, size);
             return Ok(response);
         }
-        [HttpGet(ApiEndPointConstant.FengShui.ElementEndpoint)]
-        [ProducesResponseType(typeof(ElementRespond), StatusCodes.Status200OK)]
-        public async Task<IActionResult> GetElementByBirthDate([FromQuery] DateOnly Birthdate)
+
+        [HttpGet(ApiEndPointConstant.FengShui.BirthInFengShuiEndpoint)]
+        [ProducesResponseType(typeof(GetFengShuiResponse), StatusCodes.Status200OK)]
+        public async Task<IActionResult> GetFengShuiByBirthDate([FromQuery] DateOnly Birthdate)
         {
-            var response = await _fengShuiService.GetElementByBirthDate(Birthdate);
+            var response = await _fengShuiService.GetFengShuiByBirthDate(Birthdate);
             return Ok(response);
         }
     }

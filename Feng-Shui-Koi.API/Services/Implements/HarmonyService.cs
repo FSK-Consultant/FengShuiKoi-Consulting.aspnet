@@ -3,7 +3,7 @@ using Feng_Shui_Koi.API.Constants;
 using Feng_Shui_Koi.API.Payload.Request.Harmony;
 using Feng_Shui_Koi.API.Payload.Response.Harmony;
 using Feng_Shui_Koi.API.Services.Interfaces;
-using Feng_Shui_Koi.Domain.Models;
+using Feng_Shui_Koi.Domain.Entites;
 using Feng_Shui_Koi.Domain.Paginate;
 using Feng_Shui_Koi.Repository.Interfaces;
 using Microsoft.EntityFrameworkCore;
@@ -12,7 +12,7 @@ namespace Feng_Shui_Koi.API.Services.Implements
 {
     public class HarmonyService : BaseService<Harmony>, IHarmonyService
     {
-        public HarmonyService(IUnitOfWork<FskContext> unitOfWork, ILogger<Harmony> logger, IMapper mapper, IHttpContextAccessor httpContextAccessor) : base(unitOfWork, logger, mapper, httpContextAccessor)
+        public HarmonyService(IUnitOfWork<PhongthuyContext> unitOfWork, ILogger<Harmony> logger, IMapper mapper, IHttpContextAccessor httpContextAccessor) : base(unitOfWork, logger, mapper, httpContextAccessor)
         {
             _mapper = mapper;
         }

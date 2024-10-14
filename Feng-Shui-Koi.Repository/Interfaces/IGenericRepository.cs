@@ -50,7 +50,6 @@ namespace Feng_Shui_Koi.Repository.Interfaces
             int page = 1,
             int size = 10);
         
-        Task<ICollection<T>> GetAllAsync();
         Task<int> CountAsync(Expression<Func<T, bool>> predicate = null);
 
         #endregion

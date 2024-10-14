@@ -77,9 +77,9 @@
 
         public static class FengShui
         {
-            public const string FengShuiEndpoint = ApiEndpoint + "/feng-shui";
-            public const string FengShuiElementEndpoint = FengShuiEndpoint + "/{element}";
-            public const string ElementEndpoint = FengShuiEndpoint + "/Element";
+            public const string FengShuiElementsEndpoint = ApiEndpoint + "/feng-shui";
+            public const string FengShuiElementEndpoint = FengShuiElementsEndpoint + "/{id}";
+            public const string BirthInFengShuiEndpoint = FengShuiElementsEndpoint + "/birth";
         }
         public static class Payment
         {
