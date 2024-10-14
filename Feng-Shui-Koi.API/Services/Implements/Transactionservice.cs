@@ -46,8 +46,13 @@ namespace YourProject.API.Services.Implements
              newTransaction.AdvertisingId = createTransactionRequest.AdvertisingId;
             await _unitOfWork.GetRepository<Transaction>().InsertAsync(newTransaction);
             bool isSuccessful = await _unitOfWork.CommitAsync() > 0;
-            if (!isSuccessful) throw new Exception(MessageConstant.TransactionMessage.CreateTransactionFailed);
-            return _mapper.Map<CreateTransactionResponse>(newTransaction);
+            CreateTransactionResponse createTransactionResponse = null;
+            if (isSuccessful)
+            {
+                createTransactionResponse = _mapper.Map<CreateTransactionResponse>(newTransaction);
+            }
+            return createTransactionResponse;
+
         }
 
         public async Task<GetTransactionResponse> GetTransactionById(Guid id)

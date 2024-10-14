@@ -67,9 +67,13 @@ namespace Feng_Shui_Koi.API.Services.Implements
                 var paymentPlan = await _unitOfWork.GetRepository<PaymentPlan>().SingleOrDefaultAsync(predicate: p => p.Id.Equals(advertising.PaymentPlanId));
                 if (paymentPlan == null) throw new BadHttpRequestException(MessageConstant.PaymentPlanMessage.PaymentPlanNotFound);
 
-                var transactionExist = await _unitOfWork.GetRepository<Domain.Models.Transaction>().SingleOrDefaultAsync(predicate: p => p.AdvertisingId.Equals(createPaymentLinkRequest.AdvertisingId) && p.Status.Equals(TransactionStatus.Pending.GetDescriptionFromEnum()));
+                var transactionExist = await _unitOfWork.GetRepository<Domain.Models.Transaction>().SingleOrDefaultAsync(
+                    predicate: p => p.AdvertisingId.Equals(createPaymentLinkRequest.AdvertisingId) 
+                    && p.Status.Equals(TransactionStatus.Pending.GetDescriptionFromEnum()));
+
                 if (transactionExist != null)
                 {
+                    await CanclePaymentLink(int.Parse(transactionExist.Description));
                     await _transactionService.UpdateStatus(transactionExist.Id, TransactionStatus.Cancelled.GetDescriptionFromEnum());
                 }
 
