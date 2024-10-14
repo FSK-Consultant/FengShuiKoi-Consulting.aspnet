@@ -5,7 +5,7 @@ using Feng_Shui_Koi.API.Payload.Request.Blog;
 using Feng_Shui_Koi.API.Payload.Response.Blog;
 using Feng_Shui_Koi.API.Services.Interfaces;
 using Feng_Shui_Koi.API.Utils;
-using Feng_Shui_Koi.Domain.Models;
+using Feng_Shui_Koi.Domain.Entites;
 using Feng_Shui_Koi.Domain.Paginate;
 using Feng_Shui_Koi.Repository.Interfaces;
 using Microsoft.EntityFrameworkCore;
@@ -16,7 +16,7 @@ namespace Feng_Shui_Koi.API.Services.Implements
     public class BlogService : BaseService<BlogService>, IBlogService
     {
         private readonly IFirebaseService _firebaseService;
-        public BlogService(IUnitOfWork<FskContext> unitOfWork, ILogger<BlogService> logger, IMapper mapper, IHttpContextAccessor httpContextAccessor, IFirebaseService firebaseService) : base(unitOfWork, logger, mapper, httpContextAccessor)
+        public BlogService(IUnitOfWork<PhongthuyContext> unitOfWork, ILogger<BlogService> logger, IMapper mapper, IHttpContextAccessor httpContextAccessor, IFirebaseService firebaseService) : base(unitOfWork, logger, mapper, httpContextAccessor)
         {
             _firebaseService = firebaseService;
         }

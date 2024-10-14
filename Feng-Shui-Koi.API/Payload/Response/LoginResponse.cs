@@ -1,6 +1,6 @@
 ﻿using Feng_Shui_Koi.API.Enums;
 using Feng_Shui_Koi.API.Utils;
-using Feng_Shui_Koi.Domain.Models;
+using Feng_Shui_Koi.Domain.Entites;
 
 namespace Feng_Shui_Koi.API.Payload.Response
 {

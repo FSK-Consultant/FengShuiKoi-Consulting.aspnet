@@ -5,7 +5,7 @@ using Feng_Shui_Koi.API.Payload.Request.Pond;
 using Feng_Shui_Koi.API.Payload.Response.Pond;
 using Feng_Shui_Koi.API.Services.Interfaces;
 using Feng_Shui_Koi.API.Utils;
-using Feng_Shui_Koi.Domain.Models;
+using Feng_Shui_Koi.Domain.Entites;
 using Feng_Shui_Koi.Domain.Paginate;
 using Feng_Shui_Koi.Repository.Interfaces;
 using Microsoft.EntityFrameworkCore;
@@ -16,7 +16,7 @@ namespace Feng_Shui_Koi.API.Services.Implements
     public class PondService : BaseService<Pond>, IPondService
     {
         private readonly IFirebaseService _firebaseService;
-        public PondService(IUnitOfWork<FskContext> unitOfWork, ILogger<Pond> logger, IMapper mapper, IHttpContextAccessor httpContextAccessor, IFirebaseService firebaseService) : base(unitOfWork, logger, mapper, httpContextAccessor)
+        public PondService(IUnitOfWork<PhongthuyContext> unitOfWork, ILogger<Pond> logger, IMapper mapper, IHttpContextAccessor httpContextAccessor, IFirebaseService firebaseService) : base(unitOfWork, logger, mapper, httpContextAccessor)
         {
             _firebaseService = firebaseService;
         }

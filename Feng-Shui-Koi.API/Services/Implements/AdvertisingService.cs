@@ -1,13 +1,11 @@
 ﻿using AutoMapper;
-using Azure.Core;
 using Feng_Shui_Koi.API.Constants;
 using Feng_Shui_Koi.API.Enums;
 using Feng_Shui_Koi.API.Payload.Request.Advertising;
 using Feng_Shui_Koi.API.Payload.Response.Advertising;
-using Feng_Shui_Koi.API.Payload.Response.Blog;
 using Feng_Shui_Koi.API.Services.Interfaces;
 using Feng_Shui_Koi.API.Utils;
-using Feng_Shui_Koi.Domain.Models;
+using Feng_Shui_Koi.Domain.Entites;
 using Feng_Shui_Koi.Domain.Paginate;
 using Feng_Shui_Koi.Repository.Interfaces;
 using Microsoft.EntityFrameworkCore;
@@ -17,7 +15,7 @@ namespace Feng_Shui_Koi.API.Services.Implements
     public class AdvertisingService : BaseService<AdvertisingService>, IAdvertisingService
     {
         private readonly IFirebaseService _firebaseService;
-        public AdvertisingService(IUnitOfWork<FskContext> unitOfWork, ILogger<AdvertisingService> logger, IMapper mapper, IHttpContextAccessor httpContextAccessor, IFirebaseService firebaseService) : base(unitOfWork, logger, mapper, httpContextAccessor)
+        public AdvertisingService(IUnitOfWork<PhongthuyContext> unitOfWork, ILogger<AdvertisingService> logger, IMapper mapper, IHttpContextAccessor httpContextAccessor, IFirebaseService firebaseService) : base(unitOfWork, logger, mapper, httpContextAccessor)
         {
             _firebaseService = firebaseService;
         }

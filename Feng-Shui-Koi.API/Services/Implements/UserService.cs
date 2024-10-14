@@ -7,7 +7,7 @@ using Feng_Shui_Koi.API.Payload.Response;
 using Feng_Shui_Koi.API.Payload.Response.User;
 using Feng_Shui_Koi.API.Services.Interfaces;
 using Feng_Shui_Koi.API.Utils;
-using Feng_Shui_Koi.Domain.Models;
+using Feng_Shui_Koi.Domain.Entites;
 using Feng_Shui_Koi.Domain.Paginate;
 using Feng_Shui_Koi.Repository.Interfaces;
 using Microsoft.EntityFrameworkCore;
@@ -19,7 +19,7 @@ namespace Feng_Shui_Koi.API.Services.Implements
     {
         private readonly IFirebaseService _firebaseService;
         private readonly IAuthService _authservice;
-        public UserService(IUnitOfWork<FskContext> unitOfWork, ILogger<User> logger, IMapper mapper, IHttpContextAccessor httpContextAccessor, IFirebaseService firebaseService, IAuthService authService) : base(unitOfWork, logger, mapper, httpContextAccessor)
+        public UserService(IUnitOfWork<PhongthuyContext> unitOfWork, ILogger<User> logger, IMapper mapper, IHttpContextAccessor httpContextAccessor, IFirebaseService firebaseService, IAuthService authService) : base(unitOfWork, logger, mapper, httpContextAccessor)
         {
             _firebaseService = firebaseService;
             _authservice = authService;
@@ -58,8 +58,6 @@ namespace Feng_Shui_Koi.API.Services.Implements
             }
             return userResponse;
         }
-
-
         public static int SumDigits(int number)
         {
             int sum = 0;
@@ -79,7 +77,7 @@ namespace Feng_Shui_Koi.API.Services.Implements
                 include: x => x.Include(x => x.FengShui));
             if(user == null) throw new KeyNotFoundException(MessageConstant.UserMessage.UserNotFound);
             var userResponse = _mapper.Map<GetUserResponse>(user);
-            userResponse.FengShui = user.FengShui.Element;
+            userResponse.FengShuiName = user.FengShui.Element;
             return userResponse;
         }
 
@@ -116,6 +114,13 @@ namespace Feng_Shui_Koi.API.Services.Implements
             user.Gender = string.IsNullOrEmpty(updateUserRequest.Gender) ? user.Gender : updateUserRequest.Gender;
             user.Birthdate = updateUserRequest.BirthDate.HasValue ? updateUserRequest.BirthDate.Value : user.Birthdate;
             user.UpdateAt = DateTime.UtcNow.AddHours(7);
+            int total = user.Birthdate.Day + user.Birthdate.Month + user.Birthdate.Year;
+            while (total >= 10)
+            {
+                total = SumDigits(total);
+            }
+            LifePath lifePath = await _unitOfWork.GetRepository<LifePath>().SingleOrDefaultAsync(predicate: x => x.LifePathNumber == total);
+            if (lifePath == null) throw new BadHttpRequestException(MessageConstant.LifePathMessage.LifePathNotFound);
             _unitOfWork.GetRepository<User>().UpdateAsync(user);
             bool isSuccessful = await _unitOfWork.CommitAsync() > 0;
             return isSuccessful;

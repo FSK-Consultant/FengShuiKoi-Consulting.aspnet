@@ -21,7 +21,9 @@
         public string PhoneNumber { get; set; }
 
         public DateOnly Birthdate { get; set; }
-        public string FengShui { get; set; }
+
+        public Guid FengShuiId { get; set; }
+        public string FengShuiName { get; set; }
         public string Role { get; set; }
     }
 }

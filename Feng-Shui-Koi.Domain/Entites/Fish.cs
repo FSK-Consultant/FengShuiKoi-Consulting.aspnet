@@ -1,17 +1,17 @@
 ﻿using System;
 using System.Collections.Generic;
 
-namespace Feng_Shui_Koi.Domain.Models;
+namespace Feng_Shui_Koi.Domain.Entites;
 
-public partial class Pond
+public partial class Fish
 {
     public Guid Id { get; set; }
 
-    public string Material { get; set; } = null!;
+    public string Name { get; set; } = null!;
 
-    public string Shape { get; set; } = null!;
+    public string Color { get; set; } = null!;
 
-    public string WaterLevel { get; set; } = null!;
+    public string Size { get; set; } = null!;
 
     public string? Description { get; set; }
 

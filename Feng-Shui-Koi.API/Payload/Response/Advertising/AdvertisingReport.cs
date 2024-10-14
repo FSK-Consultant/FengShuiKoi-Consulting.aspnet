@@ -1,10 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-
-namespace Feng_Shui_Koi.Domain.Models
+﻿namespace Feng_Shui_Koi.API.Payload.Response.Advertising
 {
     public class AdvertisingReport
     {

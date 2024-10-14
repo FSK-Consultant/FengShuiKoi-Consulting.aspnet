@@ -1,4 +1,4 @@
-﻿using Feng_Shui_Koi.Domain.Models;
+﻿using Feng_Shui_Koi.Domain.Entites;
 using System.ComponentModel.DataAnnotations;
 
 namespace Feng_Shui_Koi.API.Payload.Request.Pond

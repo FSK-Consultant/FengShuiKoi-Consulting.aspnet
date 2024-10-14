@@ -1,7 +1,7 @@
 ﻿using AutoMapper;
 using Feng_Shui_Koi.API.Payload.Request.Pond;
 using Feng_Shui_Koi.API.Payload.Response.Pond;
-using Feng_Shui_Koi.Domain.Models;
+using Feng_Shui_Koi.Domain.Entites;
 
 namespace Feng_Shui_Koi.API.Mappers
 {
