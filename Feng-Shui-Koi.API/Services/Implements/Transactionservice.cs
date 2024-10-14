@@ -9,10 +9,10 @@ using Feng_Shui_Koi.Repository.Interfaces;
 using Feng_Shui_Koi.API.Services.Interfaces;
 using Feng_Shui_Koi.API.Services;
 using Feng_Shui_Koi.Domain.Paginate;
+using Microsoft.EntityFrameworkCore;
 using Feng_Shui_Koi.API.Enums;
 using Feng_Shui_Koi.API.Utils;
-
-
+using Feng_Shui_Koi.Repository.Implements;
 
 namespace YourProject.API.Services.Implements
 {
@@ -21,12 +21,6 @@ namespace YourProject.API.Services.Implements
         public TransactionService(IUnitOfWork<FskContext> unitOfWork, ILogger<TransactionService> logger, IMapper mapper, IHttpContextAccessor httpContextAccessor) : base(unitOfWork, logger, mapper, httpContextAccessor)
         {
         }
-
-        //private readonly IUnitOfWork<YourDbContext> _unitOfWork;
-        //private readonly IMapper _mapper;
-        //private readonly ILogger<TransactionService> _logger;
-
-
 
         public async Task<CreateTransactionResponse> CreateTransaction(CreateTransactionRequest createTransactionRequest)
         {
@@ -40,10 +34,10 @@ namespace YourProject.API.Services.Implements
             newTransaction.Description = createTransactionRequest.Description;
             newTransaction.PaymentMethod = createTransactionRequest.PaymentMethod;
             newTransaction.Amount = createTransactionRequest.Amount;
-            if(advertising== null)
+            if (advertising == null)
                 throw new KeyNotFoundException(MessageConstant.TransactionMessage.AdvertisingNotFound);
             else
-             newTransaction.AdvertisingId = createTransactionRequest.AdvertisingId;
+                newTransaction.AdvertisingId = createTransactionRequest.AdvertisingId;
             await _unitOfWork.GetRepository<Transaction>().InsertAsync(newTransaction);
             bool isSuccessful = await _unitOfWork.CommitAsync() > 0;
             CreateTransactionResponse createTransactionResponse = null;
@@ -68,6 +62,7 @@ namespace YourProject.API.Services.Implements
             // Map the transaction entity to response
             return _mapper.Map<GetTransactionResponse>(transaction);
         }
+
 
         public async Task<IPaginate<GetTransactionResponse>> GetTransactions(int page, int size)
         {
@@ -96,6 +91,34 @@ namespace YourProject.API.Services.Implements
             _unitOfWork.GetRepository<Transaction>().UpdateAsync(transaction);
             bool isSuccessful = await _unitOfWork.CommitAsync() > 0;
             return isSuccessful;
+        }
+        public async Task<TransactionReportResponse> GetTransactionReportByDateRange(DateOnly startDate, DateOnly endDate)
+        {
+            if (endDate.ToDateTime(TimeOnly.MinValue) - startDate.ToDateTime(TimeOnly.MinValue) > TimeSpan.FromDays(30))
+            {
+                throw new BadHttpRequestException(MessageConstant.TransactionMessage.DateTimeRangeExceeded);
+            }
+            var transactions = await _unitOfWork.GetRepository<Transaction>().GetListAsync(
+                predicate: t => DateOnly.FromDateTime(t.CreateAt) >= startDate
+                                && DateOnly.FromDateTime(t.CreateAt) <= endDate
+                                && t.Status != "Pending",
+                orderBy: o => o.OrderBy(t => t.CreateAt)
+            );
+            var dailyReports = transactions
+                .GroupBy(t => DateOnly.FromDateTime(t.CreateAt))
+                .Select(g => new DailyTransactionReport
+                {
+                    Date = g.Key,
+                    TotalAmount = g.Where(t => t.Status == "Success").Sum(t => t.Amount),
+                    SuccessCount = g.Count(t => t.Status == "Success"),
+                    CancelCount = g.Count(t => t.Status == "Cancel")
+                })
+                .OrderBy(r => r.Date)
+                .ToList();
+            return new TransactionReportResponse
+            {
+                DailyReports = dailyReports
+            };
         }
     }
 }

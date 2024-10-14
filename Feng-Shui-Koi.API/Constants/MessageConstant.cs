@@ -97,6 +97,7 @@
             public const string TransactionNotFound = "Không tìm thấy giao dịch";
             public const string CreateTransactionFailed = "Tạo giao dịch thất bại";
             public const string AdvertisingNotFound = "Không tìm thấy quảng cáo";
+            public const string DateTimeRangeExceeded ="Vượt quá 30 ngày";
         }
 
         public static class AdvertisingMessage
