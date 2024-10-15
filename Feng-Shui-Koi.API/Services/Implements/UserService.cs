@@ -120,7 +120,10 @@ namespace Feng_Shui_Koi.API.Services.Implements
                 total = SumDigits(total);
             }
             LifePath lifePath = await _unitOfWork.GetRepository<LifePath>().SingleOrDefaultAsync(predicate: x => x.LifePathNumber == total);
-            if (lifePath == null) throw new BadHttpRequestException(MessageConstant.LifePathMessage.LifePathNotFound);
+            if (lifePath != null)
+            {
+                   user.FengShuiId = lifePath.FengShuiId;
+            }
             _unitOfWork.GetRepository<User>().UpdateAsync(user);
             bool isSuccessful = await _unitOfWork.CommitAsync() > 0;
             return isSuccessful;

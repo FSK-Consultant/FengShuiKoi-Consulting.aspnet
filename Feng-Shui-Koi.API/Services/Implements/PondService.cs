@@ -13,10 +13,10 @@ using Microsoft.EntityFrameworkCore;
 
 namespace Feng_Shui_Koi.API.Services.Implements
 {
-    public class PondService : BaseService<Pond>, IPondService
+    public class PondService : BaseService<PondService>, IPondService
     {
         private readonly IFirebaseService _firebaseService;
-        public PondService(IUnitOfWork<PhongthuyContext> unitOfWork, ILogger<Pond> logger, IMapper mapper, IHttpContextAccessor httpContextAccessor, IFirebaseService firebaseService) : base(unitOfWork, logger, mapper, httpContextAccessor)
+        public PondService(IUnitOfWork<PhongthuyContext> unitOfWork, ILogger<PondService> logger, IMapper mapper, IHttpContextAccessor httpContextAccessor, IFirebaseService firebaseService) : base(unitOfWork, logger, mapper, httpContextAccessor)
         {
             _firebaseService = firebaseService;
         }

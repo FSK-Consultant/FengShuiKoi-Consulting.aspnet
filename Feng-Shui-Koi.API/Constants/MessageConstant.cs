@@ -47,6 +47,13 @@
             public const string FengShuiNotFound = "Không tìm thấy bản mệnh";
             public const string EmptyFengShui = "Bản mệnh bị trống";
         }
+        public static class ConsultingMessage
+        {
+            public const string CreateConsultingFailed = "Tạo consulting thất bại";
+            public const string ConsultingExist = "Consulting đã tồn tại, hãy update consulting";
+            public const string ConsultingNotFound = "Không tìm thấy consulting";
+
+        }
 
         public static class LifePathMessage
         {

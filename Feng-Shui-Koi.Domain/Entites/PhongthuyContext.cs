@@ -120,7 +120,6 @@ public partial class PhongthuyContext : DbContext
 
             entity.HasOne(d => d.ItemType).WithMany(p => p.ConsultingDetails)
                 .HasForeignKey(d => d.ItemTypeId)
-                .OnDelete(DeleteBehavior.ClientSetNull)
                 .HasConstraintName("FK_ConsultingDetail_ItemType");
         });
 

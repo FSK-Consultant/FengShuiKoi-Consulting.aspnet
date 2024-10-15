@@ -1,17 +1,16 @@
-﻿namespace Feng_Shui_Koi.API.Payload.Request.Consulting
+﻿using System.ComponentModel.DataAnnotations;
+
+namespace Feng_Shui_Koi.API.Payload.Request.Consulting
 {
     public class CreateConsultingRequest
     {
+        [Required(ErrorMessage = "Description required")]
         public string? Description { get; set; }
+        [Required(ErrorMessage = "FengShuiId required")]
+
         public Guid FengShuiId { get; set; }
 
-        List<ConsultingDetailRequest> ConsultingDetails { get; set; }
-
-    }
-
-    public class ConsultingDetailRequest
-    {
-        public string ItemType { get; set; }
-        public Guid ItemId { get; set; }
+        [Required(ErrorMessage = "ItemIds required")]
+        public List<Guid> ItemIds { get; set; }
     }
 }

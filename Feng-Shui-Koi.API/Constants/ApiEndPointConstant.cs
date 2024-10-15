@@ -31,6 +31,11 @@
             public const string BlogsEndpoint = ApiEndpoint + "/blogs";
             public const string BlogEndpoint = BlogsEndpoint + "/{id}";
             public const string ReviewBlogEndpoint = BlogEndpoint + "/status";
+        }        
+        public static class Consulting
+        {
+            public const string ConsultingsEndpoint = ApiEndpoint + "/consultings";
+            public const string ConsultingEndpoint = ConsultingsEndpoint + "/{id}";
         }
         public static class Pond
         {
