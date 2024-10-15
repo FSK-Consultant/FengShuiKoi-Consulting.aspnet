@@ -8,6 +8,7 @@ using Feng_Shui_Koi.API.Utils;
 using Feng_Shui_Koi.Domain.Entites;
 using Feng_Shui_Koi.Domain.Paginate;
 using Feng_Shui_Koi.Repository.Interfaces;
+using Hangfire;
 using Microsoft.EntityFrameworkCore;
 
 namespace Feng_Shui_Koi.API.Services.Implements
@@ -15,9 +16,11 @@ namespace Feng_Shui_Koi.API.Services.Implements
     public class AdvertisingService : BaseService<AdvertisingService>, IAdvertisingService
     {
         private readonly IFirebaseService _firebaseService;
-        public AdvertisingService(IUnitOfWork<PhongthuyContext> unitOfWork, ILogger<AdvertisingService> logger, IMapper mapper, IHttpContextAccessor httpContextAccessor, IFirebaseService firebaseService) : base(unitOfWork, logger, mapper, httpContextAccessor)
+        private readonly IBackgroundJobClient _backgroundJobClient;
+        public AdvertisingService(IUnitOfWork<PhongthuyContext> unitOfWork, ILogger<AdvertisingService> logger, IMapper mapper, IHttpContextAccessor httpContextAccessor, IFirebaseService firebaseService, IBackgroundJobClient backgroundJobClient) : base(unitOfWork, logger, mapper, httpContextAccessor)
         {
             _firebaseService = firebaseService;
+            _backgroundJobClient = backgroundJobClient;
         }
 
         public async Task<CreateAdvertisingResponse> CreateAdvertising(CreateAdvertisingRequest createAdvertisingRequest)
@@ -99,9 +102,16 @@ namespace Feng_Shui_Koi.API.Services.Implements
                     advertising.Status = AdvertisingStatus.Approved.GetDescriptionFromEnum();
                     advertising.UpdateAt = DateTime.UtcNow.AddHours(7);
                     advertising.ExpiredAt = DateTime.UtcNow.AddHours(7).AddDays(advertising.PaymentPlan.ExpiredDay);
+                    _backgroundJobClient.Schedule(() => UpdateAdvertisingStatus(advertising.Id, 
+                        new UpdateAdvertisingRequest { Status = AdvertisingStatus.Expired.GetDescriptionFromEnum() }), 
+                        TimeSpan.FromDays(advertising.PaymentPlan.ExpiredDay)); 
                     break;
                 case "Rejected":
                     advertising.Status = AdvertisingStatus.Rejected.GetDescriptionFromEnum();
+                    advertising.UpdateAt = DateTime.UtcNow.AddHours(7);
+                    break;
+                case "Expired":
+                    advertising.Status = AdvertisingStatus.Expired.GetDescriptionFromEnum();
                     advertising.UpdateAt = DateTime.UtcNow.AddHours(7);
                     break;
             }

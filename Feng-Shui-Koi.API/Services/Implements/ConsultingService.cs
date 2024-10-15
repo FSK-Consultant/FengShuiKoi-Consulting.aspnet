@@ -6,6 +6,7 @@ using Feng_Shui_Koi.API.Payload.Response.Fish;
 using Feng_Shui_Koi.API.Payload.Response.Pond;
 using Feng_Shui_Koi.API.Services.Interfaces;
 using Feng_Shui_Koi.Domain.Entites;
+using Feng_Shui_Koi.Domain.Paginate;
 using Feng_Shui_Koi.Repository.Interfaces;
 using Microsoft.EntityFrameworkCore;
 
@@ -19,8 +20,6 @@ namespace Feng_Shui_Koi.API.Services.Implements
 
         public async Task<ConsultingResponse> CreateConsulting(CreateConsultingRequest createConsultingRequest)
         {
-            var consulting = await _unitOfWork.GetRepository<Consulting>().SingleOrDefaultAsync(predicate: x => x.FengShuiId.Equals(createConsultingRequest.FengShuiId));
-            if (consulting != null) throw new BadHttpRequestException(MessageConstant.ConsultingMessage.ConsultingExist);
             var newConsulting = _mapper.Map<Consulting>(createConsultingRequest);
             newConsulting.Id = Guid.NewGuid();
 
@@ -63,16 +62,22 @@ namespace Feng_Shui_Koi.API.Services.Implements
         }
 
 
-        public async Task<ConsultingResponse> GetConsultingByFengShuiId(Guid id)
+        public async Task<IPaginate<ConsultingResponse>> GetConsultingsByFengShuiId(Guid id, int page, int size)
         {
-            var consulting = await _unitOfWork.GetRepository<Consulting>().SingleOrDefaultAsync(
+            var consultings = await _unitOfWork.GetRepository<Consulting>().GetPagingListAsync(
                 predicate: x => x.FengShuiId.Equals(id),
-                include: x => x.Include(x => x.ConsultingDetails)
+                include: x => x.Include(x => x.ConsultingDetails),
+                page: page,
+                size: size
             );
 
-            if (consulting == null) throw new KeyNotFoundException(MessageConstant.ConsultingMessage.ConsultingNotFound);
-            var itemIds = consulting.ConsultingDetails.Select(cd => cd.ItemId).ToList();
-            return await GetListDetail(consulting, itemIds);
+            var consultingResponses = new List<ConsultingResponse>();
+            foreach (var consulting in consultings.Items)
+            {
+                var itemIds = consulting.ConsultingDetails.Select(cd => cd.ItemId).ToList();
+                consultingResponses.Add(await GetListDetail(consulting, itemIds));
+            }
+            return new Paginate<ConsultingResponse>(consultingResponses, page, size);
         }
 
         public async Task<ConsultingResponse> GetListDetail(Consulting consulting, List<Guid> itemIds)
@@ -90,5 +95,6 @@ namespace Feng_Shui_Koi.API.Services.Implements
             return consultingResponse;
 
         }
+
     }
 }

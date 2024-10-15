@@ -34,12 +34,6 @@ namespace Feng_Shui_Koi.API.Controllers
             return CreatedAtAction(nameof(CreateConsulting), response);
         }
 
-        [HttpGet(ApiEndPointConstant.Consulting.ConsultingsEndpoint)]
-        [ProducesResponseType(typeof(ConsultingResponse), StatusCodes.Status200OK)]
-        public async Task<IActionResult> GetConsultingByFengShuiId([FromQuery] Guid fengShuiId)
-        {
-            var response = await _consultingService.GetConsultingByFengShuiId(fengShuiId);
-            return Ok(response);
-        }
+
     }
 }
