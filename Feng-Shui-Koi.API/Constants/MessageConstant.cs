@@ -113,6 +113,8 @@
             public const string AdvertisingNotFound = "Không tìm thấy quảng cáo";
             public const string CreateAdvertisingFailed = "Tạo quảng cáo thất bại";
             public const string UpdateAdvertisingFailed = "Cập nhật quảng cáo thất bại";
+            public const string ReportDateIsInFuture = "Ngày vượt quá thời điểm hiện tại";
+            public const string StartDateIsGreaterThanEndDate = "Ngày bắt đầu lớn hơn ngày kết thúc";
         }        
         public static class PaymentMessage
         {

@@ -64,18 +64,18 @@ namespace Feng_Shui_Koi.API.Controllers
         [HttpGet(ApiEndPointConstant.Advertising.AdvertisingDailyReport)]
         [ProducesResponseType(typeof(AdvertisingReport), StatusCodes.Status200OK)]
         [CustomAuthorize(RoleEnum.Admin)]
-        public async Task<IActionResult> GetDailyReport([FromQuery] DateTime date)
+        public async Task<IActionResult> GetDailyReport([FromQuery] DateOnly date)
         {
             var response = await _advertisingService.GetDailyReport(date);
             return Ok(response);
         }
 
         [HttpGet(ApiEndPointConstant.Advertising.AdvertisingRangeReport)]
-        [ProducesResponseType(typeof(List<AdvertisingReport>), StatusCodes.Status200OK)]
+        [ProducesResponseType(typeof(AdvertisingReport), StatusCodes.Status200OK)]
         [CustomAuthorize(RoleEnum.Admin)]
-        public async Task<IActionResult> GetRangeReport([FromQuery] DateTime startDate, [FromQuery] DateTime endDate)
+        public async Task<IActionResult> GetCombinedRangeReport([FromQuery] DateOnly startDate, [FromQuery] DateOnly endDate)
         {
-            var response = await _advertisingService.GetRangeReport(startDate, endDate);
+            var response = await _advertisingService.CombinedRangeReport(startDate, endDate);
             return Ok(response);
         }
     }
