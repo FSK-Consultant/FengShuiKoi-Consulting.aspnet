@@ -85,6 +85,7 @@
             public const string FengShuiElementsEndpoint = ApiEndpoint + "/feng-shui";
             public const string FengShuiElementEndpoint = FengShuiElementsEndpoint + "/{id}";
             public const string BirthInFengShuiEndpoint = FengShuiElementsEndpoint + "/birth";
+            public const string ConsultingsInFengShuiEndpoint = FengShuiElementEndpoint + "/consultings";
         }
         public static class Payment
         {

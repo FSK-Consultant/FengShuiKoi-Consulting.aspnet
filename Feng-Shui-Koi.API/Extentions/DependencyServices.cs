@@ -7,6 +7,7 @@ using Feng_Shui_Koi.Repository.Interfaces;
 using FirebaseAdmin;
 using Google.Apis.Auth.OAuth2;
 using Google.Cloud.Storage.V1;
+using Hangfire;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.IdentityModel.Tokens;
@@ -77,6 +78,10 @@ namespace Feng_Shui_Koi.API.Extentions
             services.AddSingleton(firebaseApp);
             services.AddSingleton(storageClient);
             services.AddSingleton(vonageClient);
+
+            services.AddHangfire(configuration => configuration.UseSqlServerStorage(config.GetValue<string>("HangfireConnectionString")));
+            services.AddHangfireServer();
+
             services.AddScoped<IAuthService, AuthService>();
             services.AddScoped<IFirebaseService, FirebaseService>();
             services.AddScoped<IUserService, UserService>();

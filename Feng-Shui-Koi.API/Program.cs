@@ -1,6 +1,8 @@
 using Feng_Shui_Koi.API.Constants;
 using Feng_Shui_Koi.API.Extentions;
 using Feng_Shui_Koi.API.Middlewares;
+using Feng_Shui_Koi.API.Validators;
+using Hangfire;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -31,6 +33,10 @@ if (app.Environment.IsDevelopment())
 {
     app.UseHttpsRedirection();
 }
+app.UseHangfireDashboard("/hangfire", new DashboardOptions
+{
+    Authorization = new[] { new AllowAllAuthorizationFilter() }
+});
 
 app.UseAuthentication();
 app.UseAuthorization();

@@ -1,6 +1,8 @@
 ﻿using Feng_Shui_Koi.API.Constants;
 using Feng_Shui_Koi.API.Enums;
+using Feng_Shui_Koi.API.Payload.Response.Consulting;
 using Feng_Shui_Koi.API.Payload.Response.FengShui;
+using Feng_Shui_Koi.API.Services.Implements;
 using Feng_Shui_Koi.API.Services.Interfaces;
 using Feng_Shui_Koi.API.Validators;
 using Feng_Shui_Koi.Domain.Paginate;
@@ -11,11 +13,13 @@ namespace Feng_Shui_Koi.API.Controllers
     public class FengShuiController : BaseController<FengShuiController>
     {
         private readonly IFengShuiService _fengShuiService;
+        private readonly IConsultingService _consultingService;
          
 
-        public FengShuiController(ILogger<FengShuiController> logger, IFengShuiService fengShuiService) : base(logger)
+        public FengShuiController(ILogger<FengShuiController> logger, IFengShuiService fengShuiService, IConsultingService consultingService) : base(logger)
         {
             _fengShuiService = fengShuiService;
+            _consultingService = consultingService;
            
         }
 
@@ -42,6 +46,14 @@ namespace Feng_Shui_Koi.API.Controllers
         public async Task<IActionResult> GetFengShuiByBirthDate([FromQuery] DateOnly Birthdate)
         {
             var response = await _fengShuiService.GetFengShuiByBirthDate(Birthdate);
+            return Ok(response);
+        }
+
+        [HttpGet(ApiEndPointConstant.FengShui.ConsultingsInFengShuiEndpoint)]
+        [ProducesResponseType(typeof(ConsultingResponse), StatusCodes.Status200OK)]
+        public async Task<IActionResult> GetConsultingByFengShuiId([FromRoute] Guid id,[FromQuery] int page = 1, [FromQuery] int size = 10)
+        {
+            var response = await _consultingService.GetConsultingsByFengShuiId(id, page, size);
             return Ok(response);
         }
     }
