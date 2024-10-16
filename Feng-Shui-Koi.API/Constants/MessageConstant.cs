@@ -79,6 +79,8 @@
             public const string CreateHarmonyFailed = "Tạo chỉ số tương hợp thất bại";
             public const string EmptyHarmonyId = "Chỉ số tương hợp không tồn tại";
             public const string HarmonyNotFound = "Không tìm thấy chỉ số tương hợp";
+            public const string EmptyFishId = "Id cá bị rỗng";
+            public const string EmptyPondId = "Id hồ bị rỗng";
         }
 
         public static class PondMessage

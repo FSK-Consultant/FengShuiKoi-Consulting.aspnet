@@ -38,25 +38,34 @@ namespace Feng_Shui_Koi.API.Controllers
         }
 
         //GetAllHarmonies =================================================================
-        [HttpGet(ApiEndPointConstant.Harmony.HarmoniesEndpoint)]
+        [HttpGet(ApiEndPointConstant.Harmony.HarmonyEndpoint)]
         [ProducesResponseType(typeof(GetHarmonyResponse), StatusCodes.Status200OK)]
         //[CustomAuthorize(Enums.RoleEnum.Admin)]
-        public async Task<IActionResult> GetHarmonies([FromQuery] int page =1, [FromQuery] int size = 10)
+        public async Task<IActionResult> GetHarmonies([FromRoute] int page =1, [FromRoute] int size = 10)
         {
             var response = await _harmonyService.GetHarmonies(page, size);
             return Ok(response);
         }
 
-
-
         //GetHarmonyById =================================================================
-        [HttpGet(ApiEndPointConstant.Harmony.HarmonyEndpoint)]
+        //[HttpGet(ApiEndPointConstant.Harmony.HarmoniesEndpoint)]
+        [HttpGet("api/vl/harmonies/{fishId}/{pondId}")]
         [ProducesResponseType(typeof(GetHarmonyResponse), StatusCodes.Status200OK)]
         //[CustomAuthorize(Enums.RoleEnum.Admin)]
         public async Task<IActionResult> GetHarmonyById([FromRoute] Guid fishId, [FromRoute] Guid pondId)
         {
-            var response = await _harmonyService.GetHarmonyById(fishId, pondId);
-            return Ok(response);
+            _logger.LogInformation($"GetHarmonyById called with fishId: {fishId} and pondId: {pondId}");
+
+            try
+            {
+                var harmonyResponse = await _harmonyService.GetHarmonyById(fishId, pondId);
+                return Ok(harmonyResponse);
+            }
+            catch (KeyNotFoundException ex)
+            {
+                _logger.LogWarning(ex.Message);
+                return NotFound(ex.Message);
+            }
         }
     }
 
