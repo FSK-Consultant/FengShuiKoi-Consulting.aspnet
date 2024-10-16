@@ -10,8 +10,8 @@ namespace Feng_Shui_Koi.API.Mappers
         public HarmonyMapper()
         {
             CreateMap<CreateHarmonyRequest, Harmony>();
-
             CreateMap<Harmony, CreateHarmonyResponse>();
+            CreateMap<Harmony, GetHarmonyResponse>();
         }
     }
 }
