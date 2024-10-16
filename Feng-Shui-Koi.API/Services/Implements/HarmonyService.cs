@@ -69,10 +69,8 @@ namespace Feng_Shui_Koi.API.Services.Implements
 
         public async Task<GetHarmonyResponse> GetHarmonyById(Guid fishId, Guid pondId)
         {
-            //if (fishId == Guid.Empty && pondId == Guid.Empty) throw new BadHttpRequestException(MessageConstant.HarmonyMessage.EmptyHarmonyId);
             if (pondId == Guid.Empty) throw new BadHttpRequestException(MessageConstant.HarmonyMessage.EmptyPondId);
             if (fishId == Guid.Empty) throw new BadHttpRequestException(MessageConstant.HarmonyMessage.EmptyFishId);
-
             _logger.LogInformation($"GetHarmonyById started with fishId: {fishId} and pondId: {pondId}");
 
             Harmony harmony = await _unitOfWork.GetRepository<Harmony>().SingleOrDefaultAsync(

@@ -40,7 +40,7 @@ namespace Feng_Shui_Koi.API.Controllers
         //GetAllHarmonies =================================================================
         [HttpGet(ApiEndPointConstant.Harmony.HarmonyEndpoint)]
         [ProducesResponseType(typeof(GetHarmonyResponse), StatusCodes.Status200OK)]
-        //[CustomAuthorize(Enums.RoleEnum.Admin)]
+        [CustomAuthorize(Enums.RoleEnum.Admin)]
         public async Task<IActionResult> GetHarmonies([FromRoute] int page =1, [FromRoute] int size = 10)
         {
             var response = await _harmonyService.GetHarmonies(page, size);
@@ -48,24 +48,14 @@ namespace Feng_Shui_Koi.API.Controllers
         }
 
         //GetHarmonyById =================================================================
-        //[HttpGet(ApiEndPointConstant.Harmony.HarmoniesEndpoint)]
-        [HttpGet("api/vl/harmonies/{fishId}/{pondId}")]
+        [HttpGet(ApiEndPointConstant.Harmony.HarmoniesEndpoint)]
         [ProducesResponseType(typeof(GetHarmonyResponse), StatusCodes.Status200OK)]
-        //[CustomAuthorize(Enums.RoleEnum.Admin)]
         public async Task<IActionResult> GetHarmonyById([FromRoute] Guid fishId, [FromRoute] Guid pondId)
         {
             _logger.LogInformation($"GetHarmonyById called with fishId: {fishId} and pondId: {pondId}");
 
-            try
-            {
                 var harmonyResponse = await _harmonyService.GetHarmonyById(fishId, pondId);
                 return Ok(harmonyResponse);
-            }
-            catch (KeyNotFoundException ex)
-            {
-                _logger.LogWarning(ex.Message);
-                return NotFound(ex.Message);
-            }
         }
     }
 
