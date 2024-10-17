@@ -35,7 +35,7 @@ namespace Feng_Shui_Koi.API.Controllers
 
         [HttpGet(ApiEndPointConstant.Harmony.HarmoniesEndpoint)]
         [ProducesResponseType(typeof(GetHarmonyResponse), StatusCodes.Status200OK)]
-        [CustomAuthorize(Enums.RoleEnum.Admin)]
+        [CustomAuthorize(RoleEnum.Admin, RoleEnum.User)]
         public async Task<IActionResult> GetHarmonies([FromQuery] Guid fishId, [FromQuery] Guid pondId,  [FromRoute] int page =1, [FromRoute] int size = 10)
         {
             var response = await _harmonyService.GetHarmonies(fishId, pondId, page, size);
@@ -51,12 +51,12 @@ namespace Feng_Shui_Koi.API.Controllers
         //        return Ok(harmonyResponse);
         //}
 
-        [HttpDelete(ApiEndPointConstant.Harmony.HarmoniesEndpoint)]
+        [HttpDelete(ApiEndPointConstant.Harmony.HarmonyEndpoint)]
         [ProducesResponseType(typeof(bool), StatusCodes.Status200OK)]
         [CustomAuthorize(Enums.RoleEnum.Admin)]
-        public async Task<IActionResult> DeleteHarmonyById([FromRoute] Guid fishId, [FromRoute] Guid pondId)
+        public async Task<IActionResult> DeleteHarmonyById([FromRoute] Guid id)
         {
-            var harmonyResponse = await _harmonyService.DeleteHarmonyById(fishId, pondId);
+            var harmonyResponse = await _harmonyService.DeleteHarmonyById(id);
             return Ok(harmonyResponse);
         }
 

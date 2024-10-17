@@ -107,14 +107,11 @@ namespace Feng_Shui_Koi.API.Services.Implements
         //    return await _unitOfWork.CommitAsync() > 0;
         //}
 
-        public async Task<bool> DeleteHarmonyById(Guid fishId, Guid pondId)
+        public async Task<bool> DeleteHarmonyById(Guid id)
         {
-            if (fishId == Guid.Empty && pondId == Guid.Empty) throw new BadHttpRequestException(MessageConstant.HarmonyMessage.EmptyHarmonyId);
+            if (id == Guid.Empty) throw new BadHttpRequestException(MessageConstant.HarmonyMessage.EmptyHarmonyId);
 
-            Harmony harmony = await _unitOfWork.GetRepository<Harmony>().SingleOrDefaultAsync(
-                predicate: get => get.FishId == fishId && get.PondId == pondId,
-                include: query => query.Include(h => h.Fish).Include(h => h.Pond));
-
+            Harmony harmony = await _unitOfWork.GetRepository<Harmony>().SingleOrDefaultAsync(predicate: x => x.Id.Equals(id));
             if (harmony == null) throw new KeyNotFoundException(MessageConstant.HarmonyMessage.HarmonyNotFound);
             
             _unitOfWork.GetRepository<Harmony>().DeleteAsync(harmony);
