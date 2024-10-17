@@ -61,7 +61,7 @@ namespace Feng_Shui_Koi.API.Controllers
         //DeleteHarmonyById ==============================================================
         [HttpDelete(ApiEndPointConstant.Harmony.HarmoniesEndpoint)]
         [ProducesResponseType(typeof(bool), StatusCodes.Status200OK)]
-        //[CustomAuthorize(Enums.RoleEnum.Admin)]
+        [CustomAuthorize(Enums.RoleEnum.Admin)]
         public async Task<IActionResult> DeleteHarmonyById([FromRoute] Guid fishId, [FromRoute] Guid pondId)
         {
             _logger.LogInformation($"DeleteHarmonyById called with fishId: {fishId} and pondId: {pondId}");
