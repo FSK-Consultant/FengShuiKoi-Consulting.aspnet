@@ -55,9 +55,8 @@
 
         public static class Harmony
         {
-            public const string HarmonyEndpoint = ApiEndpoint + "/harmonies";
-            public const string HarmoniesEndpoint = HarmonyEndpoint + "/{fishId}/{pondId}";
-            public const string UpdateInfoEndpoint = HarmoniesEndpoint + "/info";
+            public const string HarmoniesEndpoint = ApiEndpoint + "/harmonies";
+            public const string HarmonyEndpoint = HarmoniesEndpoint + "/{id}";
         }
         public static class PaymentPlan
         {
