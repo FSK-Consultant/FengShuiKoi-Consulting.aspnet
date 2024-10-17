@@ -41,24 +41,21 @@ namespace Feng_Shui_Koi.API.Services.Implements
 
             if (fish == null)
             {
-                throw new KeyNotFoundException($"Không tìm thấy Fish với ID {createHarmonyRequest.FishId}.");
+                throw new KeyNotFoundException(MessageConstant.FishMessage.FishNotFound);
             }
 
-            // Truy vấn đối tượng Pond bằng PondId
             var pond = await _unitOfWork.GetRepository<Pond>().SingleOrDefaultAsync(
                 predicate: p => p.Id.Equals(createHarmonyRequest.PondId));
 
             if (pond == null)
             {
-                throw new KeyNotFoundException($"Không tìm thấy Pond với ID {createHarmonyRequest.PondId}.");
+                throw new KeyNotFoundException(MessageConstant.PondMessage.PondNotFound);
             }
 
-            // Lưu thay đổi
             bool isSuccessful = await _unitOfWork.CommitAsync() > 0;
             CreateHarmonyResponse createHarmonyResponse = null;
             if (isSuccessful)
             {
-                // Ánh xạ kết quả và thêm tên Fish và Pond
                 createHarmonyResponse = _mapper.Map<CreateHarmonyResponse>(newHarmony);
                 createHarmonyResponse.FishName = fish.Name;
                 createHarmonyResponse.PondMaterial = pond.Material;
@@ -67,27 +64,21 @@ namespace Feng_Shui_Koi.API.Services.Implements
             return createHarmonyResponse;
         }
 
-        public async Task<GetHarmonyResponse> GetHarmonyById(Guid fishId, Guid pondId)
-        {
-            if (pondId == Guid.Empty) throw new BadHttpRequestException(MessageConstant.HarmonyMessage.EmptyPondId);
-            if (fishId == Guid.Empty) throw new BadHttpRequestException(MessageConstant.HarmonyMessage.EmptyFishId);
-            _logger.LogInformation($"GetHarmonyById started with fishId: {fishId} and pondId: {pondId}");
+        //public async Task<GetHarmonyResponse> GetHarmony(Guid fishId, Guid pondId)
+        //{
+        //    if (pondId == Guid.Empty) throw new BadHttpRequestException(MessageConstant.HarmonyMessage.EmptyPondId);
+        //    if (fishId == Guid.Empty) throw new BadHttpRequestException(MessageConstant.HarmonyMessage.EmptyFishId);
 
-            Harmony harmony = await _unitOfWork.GetRepository<Harmony>().SingleOrDefaultAsync(
-                predicate: get => get.FishId == fishId && get.PondId == pondId,
-                include: query => query.Include(h => h.Fish).Include(h => h.Pond));
+        //    Harmony harmony = await _unitOfWork.GetRepository<Harmony>().SingleOrDefaultAsync(
+        //        predicate: get => get.FishId == fishId && get.PondId == pondId);
 
-            if (harmony == null)
-            {
-                _logger.LogWarning($"No harmony found for fishId: {fishId} and pondId: {pondId}");
-                throw new KeyNotFoundException(MessageConstant.HarmonyMessage.HarmonyNotFound);
-            }
-            var harmonyResponse = _mapper.Map<GetHarmonyResponse>(harmony);
-            _logger.LogInformation($"GetHarmonyById successfully found and mapped harmony for fishId: {fishId} and pondId: {pondId}");
-            return harmonyResponse;
-        }
+        //    if (harmony == null) throw new KeyNotFoundException(MessageConstant.HarmonyMessage.HarmonyNotFound);
 
-        public async Task<IPaginate<GetHarmonyResponse>> GetHarmonies(int page, int size)
+        //    var harmonyResponse = _mapper.Map<GetHarmonyResponse>(harmony);
+        //    return harmonyResponse;
+        //}
+
+        public async Task<IPaginate<GetHarmonyResponse>> GetHarmonies(Guid fishId, Guid pondId, int page, int size)
         {
             IPaginate<GetHarmonyResponse> harmonies = await _unitOfWork.GetRepository<Harmony>().GetPagingListAsync(
                 selector: x => new GetHarmonyResponse
@@ -98,6 +89,7 @@ namespace Feng_Shui_Koi.API.Services.Implements
                     Point = x.Point,
                     Description = x.Description,
                 },
+                predicate: x => (fishId == Guid.Empty || x.FishId == fishId) && (pondId == Guid.Empty || x.PondId == pondId),
                 page: page,
                 size: size
                 );
@@ -115,22 +107,14 @@ namespace Feng_Shui_Koi.API.Services.Implements
         //    return await _unitOfWork.CommitAsync() > 0;
         //}
 
-        public async Task<bool> DeleteHarmonyById(Guid fishId, Guid pondId)
+        public async Task<bool> DeleteHarmonyById(Guid id)
         {
-            if (fishId == Guid.Empty && pondId == Guid.Empty) throw new BadHttpRequestException(MessageConstant.HarmonyMessage.EmptyHarmonyId);
-            _logger.LogInformation($"Delete harmony with fish id {fishId} and pond id {pondId}");
+            if (id == Guid.Empty) throw new BadHttpRequestException(MessageConstant.HarmonyMessage.EmptyHarmonyId);
 
-            Harmony harmony = await _unitOfWork.GetRepository<Harmony>().SingleOrDefaultAsync(
-                predicate: get => get.FishId == fishId && get.PondId == pondId,
-                include: query => query.Include(h => h.Fish).Include(h => h.Pond));
-
-            if (harmony == null)
-            {
-                _logger.LogWarning($"No harmony found for fishId: {fishId} and pondId: {pondId}");
-                throw new KeyNotFoundException(MessageConstant.HarmonyMessage.HarmonyNotFound);
-            }
+            Harmony harmony = await _unitOfWork.GetRepository<Harmony>().SingleOrDefaultAsync(predicate: x => x.Id.Equals(id));
+            if (harmony == null) throw new KeyNotFoundException(MessageConstant.HarmonyMessage.HarmonyNotFound);
+            
             _unitOfWork.GetRepository<Harmony>().DeleteAsync(harmony);
-            _logger.LogInformation($"Delete harmony with fish id {fishId} and pond id {pondId}");
             return await _unitOfWork.CommitAsync() > 0;
         }
     }
