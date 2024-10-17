@@ -26,7 +26,7 @@ namespace Feng_Shui_Koi.API.Controllers
         [HttpPost(ApiEndPointConstant.Harmony.HarmonyEndpoint)]
         [ProducesResponseType(typeof(CreateHarmonyResponse), StatusCodes.Status200OK)]
         [CustomAuthorize(Enums.RoleEnum.Admin)]
-        public async Task<IActionResult> CreateHarmony([FromBody] CreateHarmonyRequest createHarmonyRequest)
+        public async Task<IActionResult> CreateHarmony([FromQuery] CreateHarmonyRequest createHarmonyRequest)
         {
             var response = await _harmonyService.CreateHarmony(createHarmonyRequest);
             if(response == null)
