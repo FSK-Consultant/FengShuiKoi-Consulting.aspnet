@@ -102,6 +102,10 @@ namespace YourProject.API.Services.Implements
             {
                 throw new BadHttpRequestException(MessageConstant.TransactionMessage.EndDateExceeded);
             }
+            if( startDate > endDate )
+            {
+                throw new BadHttpRequestException(MessageConstant.TransactionMessage.EndDateExceededStartDate);
+            }
             var transactions = await _unitOfWork.GetRepository<Transaction>().GetListAsync(
                 predicate: t => DateOnly.FromDateTime(t.CreateAt) >= startDate
                                 && DateOnly.FromDateTime(t.CreateAt) <= endDate
