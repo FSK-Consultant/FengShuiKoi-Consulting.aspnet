@@ -81,7 +81,7 @@ namespace Feng_Shui_Koi.API.Services.Implements
             {
                 _logger.LogWarning($"No harmony found for fishId: {fishId} and pondId: {pondId}");
                 throw new KeyNotFoundException(MessageConstant.HarmonyMessage.HarmonyNotFound);
-            } 
+            }
             var harmonyResponse = _mapper.Map<GetHarmonyResponse>(harmony);
             _logger.LogInformation($"GetHarmonyById successfully found and mapped harmony for fishId: {fishId} and pondId: {pondId}");
             return harmonyResponse;
@@ -114,5 +114,24 @@ namespace Feng_Shui_Koi.API.Services.Implements
         //    _unitOfWork.GetRepository<Harmony>().UpdateAsync(harmony);
         //    return await _unitOfWork.CommitAsync() > 0;
         //}
+
+        public async Task<bool> DeleteHarmonyById(Guid fishId, Guid pondId)
+        {
+            if (fishId == Guid.Empty && pondId == Guid.Empty) throw new BadHttpRequestException(MessageConstant.HarmonyMessage.EmptyHarmonyId);
+            _logger.LogInformation($"Delete harmony with fish id {fishId} and pond id {pondId}");
+
+            Harmony harmony = await _unitOfWork.GetRepository<Harmony>().SingleOrDefaultAsync(
+                predicate: get => get.FishId == fishId && get.PondId == pondId,
+                include: query => query.Include(h => h.Fish).Include(h => h.Pond));
+
+            if (harmony == null)
+            {
+                _logger.LogWarning($"No harmony found for fishId: {fishId} and pondId: {pondId}");
+                throw new KeyNotFoundException(MessageConstant.HarmonyMessage.HarmonyNotFound);
+            }
+            _unitOfWork.GetRepository<Harmony>().DeleteAsync(harmony);
+            _logger.LogInformation($"Delete harmony with fish id {fishId} and pond id {pondId}");
+            return await _unitOfWork.CommitAsync() > 0;
+        }
     }
 }
