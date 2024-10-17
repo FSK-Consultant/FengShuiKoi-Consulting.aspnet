@@ -107,6 +107,7 @@
             public const string CreateTransactionFailed = "Tạo giao dịch thất bại";
             public const string AdvertisingNotFound = "Không tìm thấy quảng cáo";
             public const string DateTimeRangeExceeded ="Vượt quá 30 ngày";
+            public const string EndDateExceeded = "Ngày kết thúc vượt quá thời điểm hiện tại";
         }
 
         public static class AdvertisingMessage

@@ -98,6 +98,10 @@ namespace YourProject.API.Services.Implements
             {
                 throw new BadHttpRequestException(MessageConstant.TransactionMessage.DateTimeRangeExceeded);
             }
+            if (endDate > DateOnly.FromDateTime(DateTime.UtcNow.AddHours(7)))
+            {
+                throw new BadHttpRequestException(MessageConstant.TransactionMessage.EndDateExceeded);
+            }
             var transactions = await _unitOfWork.GetRepository<Transaction>().GetListAsync(
                 predicate: t => DateOnly.FromDateTime(t.CreateAt) >= startDate
                                 && DateOnly.FromDateTime(t.CreateAt) <= endDate
