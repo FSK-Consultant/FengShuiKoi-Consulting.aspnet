@@ -5,9 +5,9 @@ namespace Feng_Shui_Koi.API.Payload.Request.Harmony
     public class UpdateHarmonyRequest
     {
         [Required(ErrorMessage = "Point is required")]
-        public string Point { get; set; }
+        public int point { get; set; }
 
         [Required(ErrorMessage = "Description is required")]
-        public string Description { get; set; }
+        public string description { get; set; }
     }
 }

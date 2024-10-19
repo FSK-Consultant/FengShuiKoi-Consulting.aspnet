@@ -8,7 +8,7 @@ namespace Feng_Shui_Koi.API.Services.Interfaces
     {
         Task<CreateHarmonyResponse> CreateHarmony(CreateHarmonyRequest createHarmonyRequest);
         Task<IPaginate<GetHarmonyResponse>> GetHarmonies(Guid fishId, Guid pondId, int page, int size);
-        //Task<GetHarmonyResponse> GetHarmony(Guid fishId, Guid pondId);
         Task<bool> DeleteHarmonyById(Guid id);
+        Task<bool> UpdateHarmonyInfo(Guid Id, UpdateHarmonyRequest updateHarmonyRequest);
     }
 }
