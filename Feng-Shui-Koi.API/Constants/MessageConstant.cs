@@ -109,6 +109,7 @@
             public const string AdvertisingNotFound = "Không tìm thấy quảng cáo";
             public const string DateTimeRangeExceeded ="Vượt quá 30 ngày";
             public const string EndDateExceeded = "Ngày kết thúc vượt quá thời điểm hiện tại";
+            public const string EndDateExceededStartDate ="Ngày kết thúc vượt quá ngày bắt đầu";
         }
 
         public static class AdvertisingMessage
