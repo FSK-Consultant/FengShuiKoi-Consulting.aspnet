@@ -43,6 +43,7 @@
             public const string PondEndpoint = PondsEndpoint + "/{id}";
             public const string UpdateInfoEndpoint = PondEndpoint + "/info";
             public const string UpdateImgEndPoint = PondEndpoint + "/image";
+            public const string PondDeleteEndpoint = PondEndpoint + "/delete";
         }
         public static class Fish
         {

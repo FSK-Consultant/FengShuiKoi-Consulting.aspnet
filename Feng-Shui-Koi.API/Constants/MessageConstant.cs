@@ -93,6 +93,7 @@
             public const string CreatePondFailed = "Tạo Hồ thất bại";
             //public const string UpdatePondFailed = "Cập nhật hồ thất bại";
             public const string ItemtypeNotFound = "Không tìm thấy loại vật phẩm";
+            public const string DeletePondFailed = "Xóa hồ thất bại";
         }
         public static class PaymentPlanMessage
         {
