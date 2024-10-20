@@ -10,5 +10,6 @@ namespace Feng_Shui_Koi.API.Services.Interfaces
         Task<IPaginate<PondResponse>> GetPonds(int page, int size);
         Task<bool> UpdatePondInfo(Guid id, UpdatePondRequest updatePondRequest);
         Task<string> UpdatePondImage(Guid id, IFormFile imageFile);
+        Task<bool> DeletePondById(Guid id);
     }
 }

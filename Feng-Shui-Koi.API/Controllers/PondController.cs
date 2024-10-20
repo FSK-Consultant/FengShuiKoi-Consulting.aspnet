@@ -45,6 +45,14 @@ namespace Feng_Shui_Koi.API.Controllers
             var response = await _pondService.GetPonds(page, size);
             return Ok(response);
         }
+        [HttpDelete(ApiEndPointConstant.Pond.PondDeleteEndpoint)]
+        [ProducesResponseType(typeof(PondResponse), StatusCodes.Status200OK)]
+        [CustomAuthorize(RoleEnum.Admin)]
+        public async Task<IActionResult> DeletePond([FromRoute] Guid id)
+        {
+            var response = await _pondService.DeletePondById(id);
+            return Ok(response);
+        }
 
         [HttpPut(ApiEndPointConstant.Pond.UpdateInfoEndpoint)]
         [CustomAuthorize(RoleEnum.Admin)]
@@ -61,5 +69,6 @@ namespace Feng_Shui_Koi.API.Controllers
             var response = await _pondService.UpdatePondImage(id, imgFile);
             return Ok(response);
         }
+
     }
 }
