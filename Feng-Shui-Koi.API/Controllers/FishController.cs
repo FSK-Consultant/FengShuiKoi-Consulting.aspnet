@@ -33,7 +33,7 @@ namespace Feng_Shui_Koi.API.Controllers
             return CreatedAtAction(nameof(CreateFish), response);
         }
 
-        
+
 
         [HttpGet(ApiEndPointConstant.Fish.FishesEndpoint)]
         [ProducesResponseType(typeof(FishResponse), StatusCodes.Status200OK)]
@@ -67,6 +67,15 @@ namespace Feng_Shui_Koi.API.Controllers
         {
             var response = await _fishService.UpdateFishImage(id, imgFile);
             return Ok(response);
+        }
+
+        [HttpDelete(ApiEndPointConstant.Fish.FishesEndpoint)]
+        [ProducesResponseType(typeof(bool), StatusCodes.Status200OK)]
+        [CustomAuthorize(RoleEnum.Admin)]
+        public async Task<IActionResult> DeleteFishById([FromRoute] Guid id)
+        {
+            var fishResponse = await _fishService.DeleteFishById(id);
+            return Ok(fishResponse);
         }
     }
 }
