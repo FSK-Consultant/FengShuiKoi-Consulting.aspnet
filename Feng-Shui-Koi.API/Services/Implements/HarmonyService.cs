@@ -85,7 +85,6 @@ namespace Feng_Shui_Koi.API.Services.Implements
         public async Task<bool> UpdateHarmonyInfo(Guid Id, UpdateHarmonyRequest updateHarmonyRequest)
         {
             if (Id == Guid.Empty) throw new BadHttpRequestException(MessageConstant.HarmonyMessage.EmptyHarmonyId);
-            _logger.LogInformation($"UPDATE HARMONY WITH THIS ID {Id}");
             Harmony harmony = await _unitOfWork.GetRepository<Harmony>().SingleOrDefaultAsync(predicate: x => x.Id.Equals(Id));
             if (harmony == null) throw new KeyNotFoundException(MessageConstant.HarmonyMessage.HarmonyNotFound);
             harmony.Point = updateHarmonyRequest.point;

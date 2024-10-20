@@ -102,5 +102,14 @@ namespace Feng_Shui_Koi.API.Services.Implements
             bool isSuccessful = await _unitOfWork.CommitAsync() > 0;
             return isSuccessful;
         }
+
+        public async Task<bool> DeleteFishById(Guid id)
+        {
+            if (id == Guid.Empty) throw new BadHttpRequestException(MessageConstant.FishMessage.EmptyFishId);
+            Fish fish = await _unitOfWork.GetRepository<Fish>().SingleOrDefaultAsync(predicate: x => x.Id.Equals(id));
+            if (fish == null) throw new KeyNotFoundException(MessageConstant.FishMessage.FishNotFound);
+            _unitOfWork.GetRepository<Fish>().DeleteAsync(fish);
+            return await _unitOfWork.CommitAsync() > 0;
+        }
     }
 }

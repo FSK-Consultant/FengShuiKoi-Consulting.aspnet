@@ -36,7 +36,7 @@ namespace Feng_Shui_Koi.API.Controllers
         [HttpGet(ApiEndPointConstant.Harmony.HarmoniesEndpoint)]
         [ProducesResponseType(typeof(GetHarmonyResponse), StatusCodes.Status200OK)]
         [CustomAuthorize(RoleEnum.Admin, RoleEnum.User)]
-        public async Task<IActionResult> GetHarmonies([FromQuery] Guid fishId, [FromQuery] Guid pondId,  [FromRoute] int page =1, [FromRoute] int size = 10)
+        public async Task<IActionResult> GetHarmonies([FromQuery] Guid fishId, [FromQuery] Guid pondId, [FromQuery] int page = 1, [FromQuery] int size = 10)
         {
             var response = await _harmonyService.GetHarmonies(fishId, pondId, page, size);
             return Ok(response);
