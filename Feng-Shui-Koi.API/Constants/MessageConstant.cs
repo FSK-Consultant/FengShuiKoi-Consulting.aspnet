@@ -81,6 +81,7 @@
             public const string HarmonyNotFound = "Không tìm thấy chỉ số tương hợp";
             public const string EmptyFishId = "Id cá bị rỗng";
             public const string EmptyPondId = "Id hồ bị rỗng";
+            public const string UpdateFailed = "Cập nhật thông tin hòa họp thất bại";
         }
 
         public static class PondMessage
