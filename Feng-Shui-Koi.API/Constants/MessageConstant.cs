@@ -66,6 +66,7 @@
             public const string FishNameAlreadyExist = "Tên cá đã tồn tại";
             public const string EmptyFishId = "Fish id bị trống";
             public const string FishNotFound = "Không tìm thấy cá";
+            public const string ExistedInHarmony = "Cá đã được liên kết hòa hợp với hồ, không thể xóa";
         }
 
         public static class ItemTypeMessage
