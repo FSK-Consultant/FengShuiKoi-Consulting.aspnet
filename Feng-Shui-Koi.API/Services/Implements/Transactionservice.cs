@@ -119,7 +119,7 @@ namespace YourProject.API.Services.Implements
                     Date = g.Key,
                     TotalAmount = g.Where(t => t.Status == "Success").Sum(t => t.Amount),
                     SuccessCount = g.Count(t => t.Status == "Success"),
-                    CancelCount = g.Count(t => t.Status == "Cancel")
+                    CancelCount = g.Count(t => t.Status == "Cancelled")
                 })
                 .OrderBy(r => r.Date)
                 .ToList();
