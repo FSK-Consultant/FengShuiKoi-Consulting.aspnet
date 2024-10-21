@@ -51,7 +51,7 @@ namespace Feng_Shui_Koi.API.Services.Implements
         public async Task<FishResponse> GetFishById(Guid id)
         {
             if (id == Guid.Empty) throw new BadHttpRequestException(MessageConstant.FishMessage.EmptyFishId);
-            Fish fish = await _unitOfWork.GetRepository<Fish>().SingleOrDefaultAsync();
+            Fish fish = await _unitOfWork.GetRepository<Fish>().SingleOrDefaultAsync(predicate: x => x.Id.Equals(id));
             if (fish == null) throw new BadHttpRequestException(MessageConstant.FishMessage.FishNotFound);
             var fishResponse = _mapper.Map<FishResponse>(fish);
             return fishResponse;
@@ -111,10 +111,14 @@ namespace Feng_Shui_Koi.API.Services.Implements
             if (fish == null) throw new KeyNotFoundException(MessageConstant.FishMessage.FishNotFound);
 
             Harmony harmony = await _unitOfWork.GetRepository<Harmony>().SingleOrDefaultAsync(predicate: x => x.FishId.Equals(id));
-            if (fish != null) throw new BadHttpRequestException(MessageConstant.FishMessage.ExistedInHarmony);
+            if (harmony != null) throw new BadHttpRequestException(MessageConstant.FishMessage.ExistedInHarmony);
 
             _unitOfWork.GetRepository<Fish>().DeleteAsync(fish);
-            return await _unitOfWork.CommitAsync() > 0;
+           
+            bool isSuccessfull = await _unitOfWork.CommitAsync() > 0;
+
+            if (!isSuccessfull) throw new Exception(MessageConstant.FishMessage.DeleteFishFailed);
+            return isSuccessfull;
         }
     }
 }

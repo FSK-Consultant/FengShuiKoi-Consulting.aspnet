@@ -62,7 +62,6 @@ namespace Feng_Shui_Koi.API.Services.Implements
             return pondResponse;
         }
 
-
         public async Task<IPaginate<PondResponse>> GetPonds(int page, int size)
         {
             IPaginate<PondResponse> ponds = await _unitOfWork.GetRepository<Pond>().GetPagingListAsync(
@@ -80,7 +79,6 @@ namespace Feng_Shui_Koi.API.Services.Implements
             );
             return ponds;
         }
-
 
         public async Task<bool> UpdatePondInfo(Guid id, UpdatePondRequest updatePondRequest)
         {
@@ -100,7 +98,6 @@ namespace Feng_Shui_Koi.API.Services.Implements
             return isSuccessful;
         }
 
-
         public async Task<string> UpdatePondImage(Guid id, IFormFile imageFile)
         {
             if (id == Guid.Empty) throw new BadHttpRequestException(MessageConstant.PondMessage.EmptyPondId);
@@ -117,6 +114,7 @@ namespace Feng_Shui_Koi.API.Services.Implements
             }
             return imageUrl;
         }
+
         public async Task<bool> DeletePondById(Guid id)
         {
             if (id == Guid.Empty)
@@ -124,6 +122,9 @@ namespace Feng_Shui_Koi.API.Services.Implements
             var pond = await _unitOfWork.GetRepository<Pond>().SingleOrDefaultAsync(predicate: x => x.Id.Equals(id));
             if (pond == null)
                 throw new KeyNotFoundException(MessageConstant.PondMessage.PondNotFound);
+            var harmony = await _unitOfWork.GetRepository<Harmony>().SingleOrDefaultAsync(predicate: x => x.PondId.Equals(id));
+            if (harmony != null)
+                throw new BadHttpRequestException(MessageConstant.PondMessage.ExistedInHarmony);
             _unitOfWork.GetRepository<Pond>().DeleteAsync(pond);
             bool isSuccessful = await _unitOfWork.CommitAsync() > 0;
             if (!isSuccessful)

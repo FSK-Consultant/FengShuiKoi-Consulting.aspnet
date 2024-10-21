@@ -66,7 +66,8 @@
             public const string FishNameAlreadyExist = "Tên cá đã tồn tại";
             public const string EmptyFishId = "Fish id bị trống";
             public const string FishNotFound = "Không tìm thấy cá";
-            public const string ExistedInHarmony = "Cá đã được liên kết hòa hợp với hồ, không thể xóa";
+            public const string ExistedInHarmony = "Không được phép xóa do cá này đã được liên kết hòa hợp với ít nhất một hồ trong bảng Harmony";
+            public const string DeleteFishFailed = "Xóa cá thất bại";
         }
 
         public static class ItemTypeMessage
@@ -94,6 +95,7 @@
             //public const string UpdatePondFailed = "Cập nhật hồ thất bại";
             public const string ItemtypeNotFound = "Không tìm thấy loại vật phẩm";
             public const string DeletePondFailed = "Xóa hồ thất bại";
+            public const string ExistedInHarmony = "Không được phép xóa do hồ này đã được liên kết hòa hợp với ít nhất một cá trong bảng Harmony";
         }
         public static class PaymentPlanMessage
         {
