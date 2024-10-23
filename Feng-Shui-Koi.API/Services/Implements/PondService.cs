@@ -22,21 +22,21 @@ namespace Feng_Shui_Koi.API.Services.Implements
         }
 
         public async Task<PondResponse> CreatePond(CreatePondRequest createPondRequest)
-        { 
-            
+        {
+
             ItemType itemType = await _unitOfWork.GetRepository<ItemType>().SingleOrDefaultAsync(predicate: x => x.Name.Equals(ItemTypeEnum.Pond.GetDescriptionFromEnum()));
             if (itemType == null) throw new KeyNotFoundException(MessageConstant.PondMessage.ItemtypeNotFound);
-             
+
             string? UrlImg = null;
-            
+
             UrlImg = await _firebaseService.UploadImage(createPondRequest.Image);
-            
+
             Pond newPond = _mapper.Map<Pond>(createPondRequest);
             newPond.Id = Guid.NewGuid();
             _logger.LogInformation($"Create new pond with ID {newPond.Id}");
             newPond.UrlImg = UrlImg;
             newPond.ItemTypeId = itemType.Id;
-             
+
             await _unitOfWork.GetRepository<Pond>().InsertAsync(newPond);
             bool isSuccessful = await _unitOfWork.CommitAsync() > 0;
             PondResponse pondResponse = null;
@@ -62,7 +62,6 @@ namespace Feng_Shui_Koi.API.Services.Implements
             return pondResponse;
         }
 
-
         public async Task<IPaginate<PondResponse>> GetPonds(int page, int size)
         {
             IPaginate<PondResponse> ponds = await _unitOfWork.GetRepository<Pond>().GetPagingListAsync(
@@ -80,7 +79,6 @@ namespace Feng_Shui_Koi.API.Services.Implements
             );
             return ponds;
         }
-
 
         public async Task<bool> UpdatePondInfo(Guid id, UpdatePondRequest updatePondRequest)
         {
@@ -100,7 +98,6 @@ namespace Feng_Shui_Koi.API.Services.Implements
             return isSuccessful;
         }
 
-
         public async Task<string> UpdatePondImage(Guid id, IFormFile imageFile)
         {
             if (id == Guid.Empty) throw new BadHttpRequestException(MessageConstant.PondMessage.EmptyPondId);
@@ -116,6 +113,23 @@ namespace Feng_Shui_Koi.API.Services.Implements
                 throw new Exception(MessageConstant.ImageMessage.UploadImgFailed);
             }
             return imageUrl;
+        }
+
+        public async Task<bool> DeletePondById(Guid id)
+        {
+            if (id == Guid.Empty)
+                throw new BadHttpRequestException(MessageConstant.PondMessage.EmptyPondId);
+            var pond = await _unitOfWork.GetRepository<Pond>().SingleOrDefaultAsync(predicate: x => x.Id.Equals(id));
+            if (pond == null)
+                throw new KeyNotFoundException(MessageConstant.PondMessage.PondNotFound);
+            var harmony = await _unitOfWork.GetRepository<Harmony>().SingleOrDefaultAsync(predicate: x => x.PondId.Equals(id));
+            if (harmony != null)
+                throw new BadHttpRequestException(MessageConstant.PondMessage.ExistedInHarmony);
+            _unitOfWork.GetRepository<Pond>().DeleteAsync(pond);
+            bool isSuccessful = await _unitOfWork.CommitAsync() > 0;
+            if (!isSuccessful)
+                throw new Exception(MessageConstant.PondMessage.DeletePondFailed);
+            return isSuccessful;
         }
     }
 }

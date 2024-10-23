@@ -66,6 +66,8 @@
             public const string FishNameAlreadyExist = "Tên cá đã tồn tại";
             public const string EmptyFishId = "Fish id bị trống";
             public const string FishNotFound = "Không tìm thấy cá";
+            public const string ExistedInHarmony = "Không được phép xóa do cá này đã được liên kết hòa hợp với ít nhất một hồ trong bảng Harmony";
+            public const string DeleteFishFailed = "Xóa cá thất bại";
         }
 
         public static class ItemTypeMessage
@@ -81,6 +83,7 @@
             public const string HarmonyNotFound = "Không tìm thấy chỉ số tương hợp";
             public const string EmptyFishId = "Id cá bị rỗng";
             public const string EmptyPondId = "Id hồ bị rỗng";
+            public const string UpdateFailed = "Cập nhật thông tin hòa họp thất bại";
         }
 
         public static class PondMessage
@@ -91,6 +94,8 @@
             public const string CreatePondFailed = "Tạo Hồ thất bại";
             //public const string UpdatePondFailed = "Cập nhật hồ thất bại";
             public const string ItemtypeNotFound = "Không tìm thấy loại vật phẩm";
+            public const string DeletePondFailed = "Xóa hồ thất bại";
+            public const string ExistedInHarmony = "Không được phép xóa do hồ này đã được liên kết hòa hợp với ít nhất một cá trong bảng Harmony";
         }
         public static class PaymentPlanMessage
         {
@@ -108,6 +113,7 @@
             public const string AdvertisingNotFound = "Không tìm thấy quảng cáo";
             public const string DateTimeRangeExceeded ="Vượt quá 30 ngày";
             public const string EndDateExceeded = "Ngày kết thúc vượt quá thời điểm hiện tại";
+            public const string EndDateExceededStartDate ="Ngày kết thúc vượt quá ngày bắt đầu";
         }
 
         public static class AdvertisingMessage

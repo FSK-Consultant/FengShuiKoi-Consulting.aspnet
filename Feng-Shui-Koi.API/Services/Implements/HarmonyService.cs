@@ -64,20 +64,6 @@ namespace Feng_Shui_Koi.API.Services.Implements
             return createHarmonyResponse;
         }
 
-        //public async Task<GetHarmonyResponse> GetHarmony(Guid fishId, Guid pondId)
-        //{
-        //    if (pondId == Guid.Empty) throw new BadHttpRequestException(MessageConstant.HarmonyMessage.EmptyPondId);
-        //    if (fishId == Guid.Empty) throw new BadHttpRequestException(MessageConstant.HarmonyMessage.EmptyFishId);
-
-        //    Harmony harmony = await _unitOfWork.GetRepository<Harmony>().SingleOrDefaultAsync(
-        //        predicate: get => get.FishId == fishId && get.PondId == pondId);
-
-        //    if (harmony == null) throw new KeyNotFoundException(MessageConstant.HarmonyMessage.HarmonyNotFound);
-
-        //    var harmonyResponse = _mapper.Map<GetHarmonyResponse>(harmony);
-        //    return harmonyResponse;
-        //}
-
         public async Task<IPaginate<GetHarmonyResponse>> GetHarmonies(Guid fishId, Guid pondId, int page, int size)
         {
             IPaginate<GetHarmonyResponse> harmonies = await _unitOfWork.GetRepository<Harmony>().GetPagingListAsync(
@@ -96,16 +82,16 @@ namespace Feng_Shui_Koi.API.Services.Implements
             return harmonies;
         }
 
-        //public async Task<bool> UpdateHarmonyInfo(Guid fishId, Guid pondId, UpdateHarmonyRequest updateHarmonyRequest)
-        //{
-        //    if (fishId == Guid.Empty && pondId == Guid.Empty) throw new BadHttpRequestException(MessageConstant.HarmonyMessage.EmptyHarmonyId);
-        //    Harmony harmony = await _unitOfWork.GetRepository<Harmony>().SingleOrDefaultAsync(predicate: x => x.FishId.Equals(fishId) && x.PondId.Equals(pondId));
-        //    if (harmony == null) throw new KeyNotFoundException(MessageConstant.HarmonyMessage.HarmonyNotFound);
-        //    harmony.Point = updateHarmonyRequest.Point;
-        //    harmony.Description = updateHarmonyRequest.Description;
-        //    _unitOfWork.GetRepository<Harmony>().UpdateAsync(harmony);
-        //    return await _unitOfWork.CommitAsync() > 0;
-        //}
+        public async Task<bool> UpdateHarmonyInfo(Guid Id, UpdateHarmonyRequest updateHarmonyRequest)
+        {
+            if (Id == Guid.Empty) throw new BadHttpRequestException(MessageConstant.HarmonyMessage.EmptyHarmonyId);
+            Harmony harmony = await _unitOfWork.GetRepository<Harmony>().SingleOrDefaultAsync(predicate: x => x.Id.Equals(Id));
+            if (harmony == null) throw new KeyNotFoundException(MessageConstant.HarmonyMessage.HarmonyNotFound);
+            harmony.Point = updateHarmonyRequest.point;
+            harmony.Description = updateHarmonyRequest.description;
+            _unitOfWork.GetRepository<Harmony>().UpdateAsync(harmony);
+            return await _unitOfWork.CommitAsync() > 0;
+        }
 
         public async Task<bool> DeleteHarmonyById(Guid id)
         {

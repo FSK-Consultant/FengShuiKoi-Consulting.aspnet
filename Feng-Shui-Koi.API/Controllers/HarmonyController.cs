@@ -36,20 +36,20 @@ namespace Feng_Shui_Koi.API.Controllers
         [HttpGet(ApiEndPointConstant.Harmony.HarmoniesEndpoint)]
         [ProducesResponseType(typeof(GetHarmonyResponse), StatusCodes.Status200OK)]
         [CustomAuthorize(RoleEnum.Admin, RoleEnum.User)]
-        public async Task<IActionResult> GetHarmonies([FromQuery] Guid fishId, [FromQuery] Guid pondId,  [FromRoute] int page =1, [FromRoute] int size = 10)
+        public async Task<IActionResult> GetHarmonies([FromQuery] Guid fishId, [FromQuery] Guid pondId, [FromQuery] int page = 1, [FromQuery] int size = 10)
         {
             var response = await _harmonyService.GetHarmonies(fishId, pondId, page, size);
             return Ok(response);
         }
 
-        //[HttpGet(ApiEndPointConstant.Harmony.HarmoniesEndpoint)]
-        //[ProducesResponseType(typeof(GetHarmonyResponse), StatusCodes.Status200OK)]
-        //[CustomAuthorize(Enums.RoleEnum.Admin, RoleEnum.User)]
-        //public async Task<IActionResult> GetHarmony([FromQuery] Guid fishId, [FromQuery] Guid pondId)
-        //{
-        //        var harmonyResponse = await _harmonyService.GetHarmony(fishId, pondId);
-        //        return Ok(harmonyResponse);
-        //}
+        [HttpPut(ApiEndPointConstant.Harmony.HarmonyEndpoint)]
+        [CustomAuthorize(RoleEnum.Admin)]
+        public async Task<IActionResult> UpdateHarmonyInfo([FromRoute] Guid id, [FromBody] UpdateHarmonyRequest updateHarmonyRequest)
+        {
+            var response = await _harmonyService.UpdateHarmonyInfo(id, updateHarmonyRequest);
+            return Ok(response);
+        }
+
 
         [HttpDelete(ApiEndPointConstant.Harmony.HarmonyEndpoint)]
         [ProducesResponseType(typeof(bool), StatusCodes.Status200OK)]

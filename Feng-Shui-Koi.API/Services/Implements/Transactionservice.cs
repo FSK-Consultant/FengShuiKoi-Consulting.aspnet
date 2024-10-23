@@ -102,23 +102,40 @@ namespace YourProject.API.Services.Implements
             {
                 throw new BadHttpRequestException(MessageConstant.TransactionMessage.EndDateExceeded);
             }
+            if (startDate > endDate)
+            {
+                throw new BadHttpRequestException(MessageConstant.TransactionMessage.EndDateExceededStartDate);
+            }
             var transactions = await _unitOfWork.GetRepository<Transaction>().GetListAsync(
-                predicate: t => DateOnly.FromDateTime(t.CreateAt) >= startDate
-                                && DateOnly.FromDateTime(t.CreateAt) <= endDate
-                                && t.Status != "Pending",
-                orderBy: o => o.OrderBy(t => t.CreateAt)
-            );
-            var dailyReports = transactions
-                .GroupBy(t => DateOnly.FromDateTime(t.CreateAt))
-                .Select(g => new DailyTransactionReport
-                {
-                    Date = g.Key,
-                    TotalAmount = g.Where(t => t.Status == "Success").Sum(t => t.Amount),
-                    SuccessCount = g.Count(t => t.Status == "Success"),
-                    CancelCount = g.Count(t => t.Status == "Cancel")
-                })
-                .OrderBy(r => r.Date)
-                .ToList();
+        predicate: t => DateOnly.FromDateTime(t.CreateAt) >= startDate
+                        && DateOnly.FromDateTime(t.CreateAt) <= endDate
+                        && t.Status != "Pending",
+        orderBy: o => o.OrderBy(t => t.CreateAt)
+    );
+            var allDates = Enumerable.Range(0, (endDate.DayNumber - startDate.DayNumber) + 1)
+                             .Select(offset => startDate.AddDays(offset))
+                             .ToList();
+            var groupedTransactions = transactions
+        .GroupBy(t => DateOnly.FromDateTime(t.CreateAt))
+        .ToDictionary(g => g.Key, g => new DailyTransactionReport
+        {
+            Date = g.Key,
+            TotalAmount = g.Where(t => t.Status == "Success").Sum(t => t.Amount),
+            SuccessCount = g.Count(t => t.Status == "Success"),
+            CancelCount = g.Count(t => t.Status == "Cancelled")
+        });
+            var dailyReports = allDates
+        .Select(date => groupedTransactions.ContainsKey(date)
+            ? groupedTransactions[date]
+            : new DailyTransactionReport
+            {
+                Date = date,
+                TotalAmount = 0,
+                SuccessCount = 0,
+                CancelCount = 0
+            })
+        .OrderBy(r => r.Date)
+        .ToList();
             return new TransactionReportResponse
             {
                 DailyReports = dailyReports
