@@ -120,29 +120,37 @@ namespace Feng_Shui_Koi.API.Services.Implements
             return isSuccessful;
         }
 
-        public async Task<AdvertisingReport> GetDailyReport(DateOnly date)
+        public async Task<AdvertisingDailyReport> GetDailyReport(DateOnly date)
         {
             if (date > DateOnly.FromDateTime(DateTime.UtcNow.AddHours(7)))
                 throw new BadHttpRequestException(MessageConstant.AdvertisingMessage.ReportDateIsInFuture);
             var allPosts = await _unitOfWork.GetRepository<Advertising>()
                 .CountAsync(x => DateOnly.FromDateTime(x.CreateAt.Value) == date);
 
-            var approvedPosts = await _unitOfWork.GetRepository<Advertising>()
-                .CountAsync(x => DateOnly.FromDateTime(x.CreateAt.Value) == date && x.Status == AdvertisingStatus.Approved.GetDescriptionFromEnum());
-
-            var declinedPosts = await _unitOfWork.GetRepository<Advertising>()
-                .CountAsync(x => DateOnly.FromDateTime(x.CreateAt.Value) == date && x.Status == AdvertisingStatus.Rejected.GetDescriptionFromEnum());
+            var draftPosts = await _unitOfWork.GetRepository<Advertising>()
+                .CountAsync(x => DateOnly.FromDateTime(x.CreateAt.Value) == date && x.Status == AdvertisingStatus.Draft.GetDescriptionFromEnum());
 
             var pendingPosts = await _unitOfWork.GetRepository<Advertising>()
                 .CountAsync(x => DateOnly.FromDateTime(x.CreateAt.Value) == date && x.Status == AdvertisingStatus.Pending.GetDescriptionFromEnum());
 
-            return new AdvertisingReport
+            var approvedPosts = await _unitOfWork.GetRepository<Advertising>()
+                .CountAsync(x => DateOnly.FromDateTime(x.CreateAt.Value) == date && x.Status == AdvertisingStatus.Approved.GetDescriptionFromEnum());
+
+            var rejectedPosts = await _unitOfWork.GetRepository<Advertising>()
+                .CountAsync(x => DateOnly.FromDateTime(x.CreateAt.Value) == date && x.Status == AdvertisingStatus.Rejected.GetDescriptionFromEnum());
+
+            var expiredPosts = await _unitOfWork.GetRepository<Advertising>()
+                .CountAsync(x => DateOnly.FromDateTime(x.CreateAt.Value) == date && x.Status == AdvertisingStatus.Expired.GetDescriptionFromEnum());
+
+            return new AdvertisingDailyReport
             {
                 Date = date,
                 AllPosts = allPosts,
+                DraftPosts = draftPosts,
+                PendingPosts = pendingPosts,
                 ApprovedPosts = approvedPosts,
-                DeclinedPosts = declinedPosts,
-                PendingPosts = pendingPosts
+                RejectedPosts = rejectedPosts,
+                ExpiredPosts = expiredPosts,
             };
         }
 
@@ -155,41 +163,52 @@ namespace Feng_Shui_Koi.API.Services.Implements
                 throw new BadHttpRequestException(MessageConstant.AdvertisingMessage.ReportDateIsInFuture);
 
             int totalAllPosts = 0;
-            int totalApprovedPosts = 0;
-            int totalDeclinedPosts = 0;
+            int totalDraftPosts = 0;
             int totalPendingPosts = 0;
+            int totalApprovedPosts = 0;
+            int totalRejectedPosts = 0;
+            int totalExpiredPosts = 0;
 
-            
+
             for (DateOnly date = startDate; date <= endDate; date = date.AddDays(1))
             {
                 
                 totalAllPosts += await _unitOfWork.GetRepository<Advertising>()
                     .CountAsync(x => DateOnly.FromDateTime(x.CreateAt.Value) == date);
 
-                
+                totalDraftPosts += await _unitOfWork.GetRepository<Advertising>()
+                    .CountAsync(x => DateOnly.FromDateTime(x.CreateAt.Value) == date &&
+                                     x.Status == AdvertisingStatus.Draft.GetDescriptionFromEnum());
+
+                totalPendingPosts += await _unitOfWork.GetRepository<Advertising>()
+                    .CountAsync(x => DateOnly.FromDateTime(x.CreateAt.Value) == date &&
+                                     x.Status == AdvertisingStatus.Pending.GetDescriptionFromEnum());
+
                 totalApprovedPosts += await _unitOfWork.GetRepository<Advertising>()
                     .CountAsync(x => DateOnly.FromDateTime(x.CreateAt.Value) == date &&
                                      x.Status == AdvertisingStatus.Approved.GetDescriptionFromEnum());
 
-                
-                totalDeclinedPosts += await _unitOfWork.GetRepository<Advertising>()
+                totalRejectedPosts += await _unitOfWork.GetRepository<Advertising>()
                     .CountAsync(x => DateOnly.FromDateTime(x.CreateAt.Value) == date &&
                                      x.Status == AdvertisingStatus.Rejected.GetDescriptionFromEnum());
 
-                
-                totalPendingPosts += await _unitOfWork.GetRepository<Advertising>()
+                totalExpiredPosts += await _unitOfWork.GetRepository<Advertising>()
                     .CountAsync(x => DateOnly.FromDateTime(x.CreateAt.Value) == date &&
-                                     x.Status == AdvertisingStatus.Pending.GetDescriptionFromEnum());
+                                     x.Status == AdvertisingStatus.Expired.GetDescriptionFromEnum());
+
             }
 
             
             return new AdvertisingReport
             {
-                Date = startDate,
+                StartDate = startDate,
+                EndDate = endDate,
                 AllPosts = totalAllPosts,
+                DraftPosts = totalDraftPosts,
+                PendingPosts = totalPendingPosts,
                 ApprovedPosts = totalApprovedPosts,
-                DeclinedPosts = totalDeclinedPosts,
-                PendingPosts = totalPendingPosts
+                RejectedPosts = totalRejectedPosts,
+                ExpiredPosts = totalExpiredPosts,
             };
         }
 
