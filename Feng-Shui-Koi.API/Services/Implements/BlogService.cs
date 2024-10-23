@@ -98,7 +98,7 @@ namespace Feng_Shui_Koi.API.Services.Implements
                     CreateAt = x.CreateAt,
                     UrlImg = x.UrlImg
                 },
-                predicate: x => x.UserId.Equals(userId) && string.IsNullOrEmpty(status) || x.Status.Equals(status),
+                predicate: x => (x.UserId.Equals(userId) && string.IsNullOrEmpty(status)) || (x.UserId.Equals(userId) || x.Status.Equals(status)),
                 orderBy: x=> x.OrderByDescending(x => x.CreateAt),
                 page : page,
                 size : size

@@ -66,9 +66,7 @@ namespace Feng_Shui_Koi.API.Services.Implements
         {
             var consultings = await _unitOfWork.GetRepository<Consulting>().GetPagingListAsync(
                 predicate: x => x.FengShuiId.Equals(id),
-                include: x => x.Include(x => x.ConsultingDetails),
-                page: page,
-                size: size
+                include: x => x.Include(x => x.ConsultingDetails)
             );
 
             var consultingResponses = new List<ConsultingResponse>();
