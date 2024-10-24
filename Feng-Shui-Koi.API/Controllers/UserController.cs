@@ -1,6 +1,7 @@
 ﻿using Feng_Shui_Koi.API.Constants;
 using Feng_Shui_Koi.API.Enums;
 using Feng_Shui_Koi.API.Payload.Request.User;
+using Feng_Shui_Koi.API.Payload.Response.Advertising;
 using Feng_Shui_Koi.API.Payload.Response.Blog;
 using Feng_Shui_Koi.API.Payload.Response.User;
 using Feng_Shui_Koi.API.Services.Interfaces;
@@ -15,10 +16,12 @@ namespace Feng_Shui_Koi.API.Controllers
     {
         private readonly IUserService _userService;
         private readonly IBlogService _blogService;
-        public UserController(ILogger<UserController> logger, IUserService userService, IBlogService blogService) : base(logger)
+        private readonly IAdvertisingService _advertisingService;
+        public UserController(ILogger<UserController> logger, IUserService userService, IBlogService blogService, IAdvertisingService advertisingService) : base(logger)
         {
             _userService = userService;
             _blogService = blogService;
+            _advertisingService = advertisingService;
         }
 
         [HttpPost(ApiEndPointConstant.User.UsersEndpoint)]
@@ -77,6 +80,14 @@ namespace Feng_Shui_Koi.API.Controllers
         public async Task<IActionResult> GetBlogsByUserId([FromQuery] string? status, [FromRoute] Guid id, [FromQuery] int page = 1, [FromQuery] int size = 10)
         {
             var response = await _blogService.GetBlogsByUserId(status, id, page, size);
+            return Ok(response);
+        }
+
+        [HttpGet(ApiEndPointConstant.User.AdvertisingOfUserEndPoint)]
+        [ProducesResponseType(typeof(IPaginate<GetAdvertisingResponse>), StatusCodes.Status200OK)]
+        public async Task<IActionResult> GetAdvertisingByUserId([FromQuery] string? status, [FromRoute] Guid id, [FromQuery] int page = 1, [FromQuery] int size = 10)
+        {
+            var response = await _advertisingService.GetAdvertisingByUserId(status, id, page, size);
             return Ok(response);
         }
 

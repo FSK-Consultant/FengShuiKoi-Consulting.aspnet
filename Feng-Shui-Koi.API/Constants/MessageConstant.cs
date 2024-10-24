@@ -125,6 +125,7 @@
             public const string UpdateAdvertisingFailed = "Cập nhật quảng cáo thất bại";
             public const string ReportDateIsInFuture = "Ngày vượt quá thời điểm hiện tại";
             public const string StartDateIsGreaterThanEndDate = "Ngày bắt đầu lớn hơn ngày kết thúc";
+            public const string EmptyUserId = "User Id bị rỗng";
         }        
         public static class PaymentMessage
         {
