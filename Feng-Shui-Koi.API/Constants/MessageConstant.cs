@@ -40,6 +40,7 @@
             public const string BlogNotFound = "Không tìm thấy bài viết";
             public const string InvalidBlogStatus = "Trạng thái bài viết không hợp lệ";
             public const string UpdateStatusFailed = "Cập nhật trạng thái thất bại";
+            public const string ReportDateIsInFuture = "Ngày vượt quá thời điểm hiện tại";
 
         }
         public static class FengShuiMessage

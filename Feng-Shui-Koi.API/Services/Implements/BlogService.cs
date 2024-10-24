@@ -88,7 +88,7 @@ namespace Feng_Shui_Koi.API.Services.Implements
 
         public async Task<IPaginate<GetBlogResponse>> GetBlogsByUserId(string? status, Guid userId, int page, int size)
         {
-            if(userId == Guid.Empty) throw new BadHttpRequestException(MessageConstant.UserMessage.EmptyUserId);
+            if (userId == Guid.Empty) throw new BadHttpRequestException(MessageConstant.UserMessage.EmptyUserId);
             IPaginate<GetBlogResponse> blogs = await _unitOfWork.GetRepository<Blog>().GetPagingListAsync(
                 selector: x => new GetBlogResponse
                 {
@@ -99,9 +99,9 @@ namespace Feng_Shui_Koi.API.Services.Implements
                     UrlImg = x.UrlImg
                 },
                 predicate: x => x.UserId.Equals(userId) && string.IsNullOrEmpty(status) || x.Status.Equals(status),
-                orderBy: x=> x.OrderByDescending(x => x.CreateAt),
-                page : page,
-                size : size
+                orderBy: x => x.OrderByDescending(x => x.CreateAt),
+                page: page,
+                size: size
                 );
             return blogs;
         }
@@ -111,14 +111,40 @@ namespace Feng_Shui_Koi.API.Services.Implements
             if (Id == Guid.Empty) throw new BadHttpRequestException(MessageConstant.BlogMessage.EmptyBlogId);
             var blog = await _unitOfWork.GetRepository<Blog>().SingleOrDefaultAsync(predicate: x => x.Id.Equals(Id));
             if (blog == null) throw new KeyNotFoundException(MessageConstant.BlogMessage.BlogNotFound);
-            if (!status.Equals(BlogStatus.Approved.GetDescriptionFromEnum()) 
+            if (!status.Equals(BlogStatus.Approved.GetDescriptionFromEnum())
                 && !status.Equals(BlogStatus.Rejected.GetDescriptionFromEnum()))
-            throw new BadHttpRequestException(MessageConstant.BlogMessage.InvalidBlogStatus);
+                throw new BadHttpRequestException(MessageConstant.BlogMessage.InvalidBlogStatus);
             blog.Status = status;
             blog.UpdateAt = DateTime.UtcNow.AddHours(7);
             _unitOfWork.GetRepository<Blog>().UpdateAsync(blog);
             bool isSuccessful = await _unitOfWork.CommitAsync() > 0;
             return isSuccessful;
+        }
+
+        public async Task<BlogDailyReport> GetBlogDailyReport(DateOnly date)
+        {
+            if (date > DateOnly.FromDateTime(DateTime.UtcNow.AddHours(7))) throw new BadHttpRequestException(MessageConstant.BlogMessage.ReportDateIsInFuture);
+
+            var allPosts = await _unitOfWork.GetRepository<Blog>()
+                .CountAsync(predicate: x => DateOnly.FromDateTime(x.CreateAt.Value) == date);
+
+            var approvedPosts = await _unitOfWork.GetRepository<Blog>()
+                .CountAsync(predicate: x => DateOnly.FromDateTime(x.CreateAt.Value) == date && x.Status == BlogStatus.Approved.GetDescriptionFromEnum());
+
+            var rejectedPosts = await _unitOfWork.GetRepository<Blog>()
+                .CountAsync(predicate: x => DateOnly.FromDateTime(x.CreateAt.Value) == date && x.Status == BlogStatus.Rejected.GetDescriptionFromEnum());
+
+            var pendingPosts = await _unitOfWork.GetRepository<Blog>()
+                .CountAsync(predicate: x => DateOnly.FromDateTime(x.CreateAt.Value) == date && x.Status == BlogStatus.Pending.GetDescriptionFromEnum());
+
+            return new BlogDailyReport
+            {
+                Date = date,
+                AllPost = allPosts,
+                ApprovedPosts = approvedPosts,
+                RejectedPosts = rejectedPosts,
+                PendingPosts = pendingPosts
+            };
         }
     }
 }

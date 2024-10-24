@@ -31,6 +31,7 @@
             public const string BlogsEndpoint = ApiEndpoint + "/blogs";
             public const string BlogEndpoint = BlogsEndpoint + "/{id}";
             public const string ReviewBlogEndpoint = BlogEndpoint + "/status";
+            public const string BlogDailyReport = BlogsEndpoint + "/daily-report";
         }        
         public static class Consulting
         {
