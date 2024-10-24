@@ -13,5 +13,6 @@ namespace Feng_Shui_Koi.API.Services.Interfaces
         Task<bool> UpdateAdvertisingStatus(Guid id, UpdateAdvertisingRequest updateAdvertisingRequest);
         Task<AdvertisingDailyReport> GetDailyReport(DateOnly date);
         Task<AdvertisingReport> CombinedRangeReport(DateOnly startDate, DateOnly endDate);
+        Task<IPaginate<GetAdvertisingResponse>> GetAdvertisingByUserId(string? status, Guid userId, int page, int size);
     }
 }

@@ -40,6 +40,8 @@
             public const string BlogNotFound = "Không tìm thấy bài viết";
             public const string InvalidBlogStatus = "Trạng thái bài viết không hợp lệ";
             public const string UpdateStatusFailed = "Cập nhật trạng thái thất bại";
+            public const string ReportDateIsInFuture = "Ngày vượt quá thời điểm hiện tại";
+            public const string StartDateIsGreaterThanEndDate = "Ngày bắt đầu lớn hơn ngày kết thúc";
 
         }
         public static class FengShuiMessage
@@ -124,6 +126,7 @@
             public const string UpdateAdvertisingFailed = "Cập nhật quảng cáo thất bại";
             public const string ReportDateIsInFuture = "Ngày vượt quá thời điểm hiện tại";
             public const string StartDateIsGreaterThanEndDate = "Ngày bắt đầu lớn hơn ngày kết thúc";
+            public const string EmptyUserId = "User Id bị rỗng";
         }        
         public static class PaymentMessage
         {

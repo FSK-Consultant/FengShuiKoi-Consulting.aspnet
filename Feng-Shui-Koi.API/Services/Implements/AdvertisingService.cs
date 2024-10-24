@@ -51,7 +51,7 @@ namespace Feng_Shui_Koi.API.Services.Implements
 
         public async Task<GetAdvertisingResponse> GetAdvertisingById(Guid id)
         {
-            if(id == Guid.Empty) throw new BadHttpRequestException(MessageConstant.AdvertisingMessage.EmptyAdvertisingId);  
+            if (id == Guid.Empty) throw new BadHttpRequestException(MessageConstant.AdvertisingMessage.EmptyAdvertisingId);
             var advertising = await _unitOfWork.GetRepository<Advertising>().SingleOrDefaultAsync(
                 predicate: p => p.Id.Equals(id),
                 include: x => x.Include(x => x.PaymentPlan));
@@ -85,13 +85,39 @@ namespace Feng_Shui_Koi.API.Services.Implements
             return advertisings;
         }
 
+        public async Task<IPaginate<GetAdvertisingResponse>> GetAdvertisingByUserId(string? status, Guid userId, int page, int size)
+        {
+            if (userId == Guid.Empty) throw new BadHttpRequestException(MessageConstant.AdvertisingMessage.EmptyUserId);
+
+            IPaginate<GetAdvertisingResponse> advertisings = await _unitOfWork.GetRepository<Advertising>().GetPagingListAsync(
+                selector: x => new GetAdvertisingResponse
+                {
+                    Id = x.Id,
+                    Description = x.Description,
+                    CreateAt = x.CreateAt,
+                    UpdateAt = x.UpdateAt,
+                    UrlImg = x.UrlImg,
+                    ExpiredAt = x.ExpiredAt,
+                    Status = x.Status,
+                    ItemTypeName = x.ItemTypeName,
+                    UserId = x.UserId,
+                    PaymentPlanName = x.PaymentPlan.Name
+                },
+                predicate: x => (x.UserId.Equals(userId) && string.IsNullOrEmpty(status)) || (x.UserId.Equals(userId) || x.Status.Equals(status)),
+                page: page,
+                size: size,
+                include: x => x.Include(x => x.PaymentPlan)
+            );
+            return advertisings;
+        }
+
         public async Task<bool> UpdateAdvertisingStatus(Guid id, UpdateAdvertisingRequest updateAdvertisingRequest)
         {
-            if(id == Guid.Empty) throw new BadHttpRequestException(MessageConstant.AdvertisingMessage.EmptyAdvertisingId);
+            if (id == Guid.Empty) throw new BadHttpRequestException(MessageConstant.AdvertisingMessage.EmptyAdvertisingId);
             var advertising = await _unitOfWork.GetRepository<Advertising>().SingleOrDefaultAsync(
                 predicate: p => p.Id.Equals(id),
                 include: x => x.Include(x => x.PaymentPlan));
-            if(advertising == null) throw new KeyNotFoundException(MessageConstant.AdvertisingMessage.AdvertisingNotFound);
+            if (advertising == null) throw new KeyNotFoundException(MessageConstant.AdvertisingMessage.AdvertisingNotFound);
             switch (updateAdvertisingRequest.Status)
             {
                 case "Pending":
@@ -102,9 +128,9 @@ namespace Feng_Shui_Koi.API.Services.Implements
                     advertising.Status = AdvertisingStatus.Approved.GetDescriptionFromEnum();
                     advertising.UpdateAt = DateTime.UtcNow.AddHours(7);
                     advertising.ExpiredAt = DateTime.UtcNow.AddHours(7).AddDays(advertising.PaymentPlan.ExpiredDay);
-                    _backgroundJobClient.Schedule(() => UpdateAdvertisingStatus(advertising.Id, 
-                        new UpdateAdvertisingRequest { Status = AdvertisingStatus.Expired.GetDescriptionFromEnum() }), 
-                        TimeSpan.FromDays(advertising.PaymentPlan.ExpiredDay)); 
+                    _backgroundJobClient.Schedule(() => UpdateAdvertisingStatus(advertising.Id,
+                        new UpdateAdvertisingRequest { Status = AdvertisingStatus.Expired.GetDescriptionFromEnum() }),
+                        TimeSpan.FromDays(advertising.PaymentPlan.ExpiredDay));
                     break;
                 case "Rejected":
                     advertising.Status = AdvertisingStatus.Rejected.GetDescriptionFromEnum();
@@ -157,9 +183,9 @@ namespace Feng_Shui_Koi.API.Services.Implements
         public async Task<AdvertisingReport> CombinedRangeReport(DateOnly startDate, DateOnly endDate)
         {
             DateOnly currentDate = DateOnly.FromDateTime(DateTime.UtcNow.AddHours(7));
-            if(startDate > endDate)
+            if (startDate > endDate)
                 throw new BadHttpRequestException(MessageConstant.AdvertisingMessage.StartDateIsGreaterThanEndDate);
-            if(startDate > currentDate || endDate > currentDate)
+            if (startDate > currentDate || endDate > currentDate)
                 throw new BadHttpRequestException(MessageConstant.AdvertisingMessage.ReportDateIsInFuture);
 
             int totalAllPosts = 0;
@@ -172,7 +198,7 @@ namespace Feng_Shui_Koi.API.Services.Implements
 
             for (DateOnly date = startDate; date <= endDate; date = date.AddDays(1))
             {
-                
+
                 totalAllPosts += await _unitOfWork.GetRepository<Advertising>()
                     .CountAsync(x => DateOnly.FromDateTime(x.CreateAt.Value) == date);
 
@@ -198,7 +224,7 @@ namespace Feng_Shui_Koi.API.Services.Implements
 
             }
 
-            
+
             return new AdvertisingReport
             {
                 StartDate = startDate,
