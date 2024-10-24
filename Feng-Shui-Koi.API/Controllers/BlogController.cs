@@ -61,5 +61,23 @@ namespace Feng_Shui_Koi.API.Controllers
             }
             return Ok(isSuccessful);
         }
+
+        [HttpGet(ApiEndPointConstant.Blog.BlogDailyReport)]
+        [ProducesResponseType(StatusCodes.Status200OK)]
+        [CustomAuthorize(RoleEnum.Admin)]
+        public async Task<BlogDailyReport> GetBlogDailyReport([FromQuery] DateOnly date)
+        {
+            var response = await _blogService.GetBlogDailyReport(date);
+            return response;
+        }
+
+        [HttpGet(ApiEndPointConstant.Blog.BlogRangeReport)]
+        [ProducesResponseType(StatusCodes.Status200OK)]
+        [CustomAuthorize(RoleEnum.Admin)]
+        public async Task<BlogRangeReport> GetBlogRangeReport([FromQuery] DateOnly startDate, [FromQuery] DateOnly endDate)
+        {
+            var response = await _blogService.GetBlogRangeReport(startDate, endDate);
+            return response;
+        }
     }
 }
