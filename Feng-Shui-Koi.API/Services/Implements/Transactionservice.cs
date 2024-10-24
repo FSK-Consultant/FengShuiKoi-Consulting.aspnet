@@ -92,7 +92,7 @@ namespace YourProject.API.Services.Implements
             bool isSuccessful = await _unitOfWork.CommitAsync() > 0;
             return isSuccessful;
         }
-        public async Task<TransactionReportResponse> GetTransactionReportByDateRange(DateOnly startDate, DateOnly endDate)
+        public async Task<TransactionReportByDayResponse> GetTransactionReportByDateRange(DateOnly startDate, DateOnly endDate)
         {
             if (endDate.ToDateTime(TimeOnly.MinValue) - startDate.ToDateTime(TimeOnly.MinValue) > TimeSpan.FromDays(30))
             {
@@ -136,10 +136,68 @@ namespace YourProject.API.Services.Implements
             })
         .OrderBy(r => r.Date)
         .ToList();
-            return new TransactionReportResponse
+            return new TransactionReportByDayResponse
             {
                 DailyReports = dailyReports
             };
         }
+        public async Task<TransactionReportByWeekResponse> GetTransactionReportByWeeks()
+        {
+            var today = DateOnly.FromDateTime(DateTime.UtcNow.AddHours(7));
+            var currentWeekStart = today.AddDays(-(int)today.DayOfWeek + (int)DayOfWeek.Monday);
+            var startDate = currentWeekStart.AddDays(-5 * 7); 
+            var transactions = await _unitOfWork.GetRepository<Transaction>().GetListAsync(
+                predicate: t => DateOnly.FromDateTime(t.CreateAt) >= startDate
+                                && DateOnly.FromDateTime(t.CreateAt) <= today
+                                && t.Status != "Pending",
+                orderBy: o => o.OrderBy(t => t.CreateAt)
+            );
+            var weeklyRanges = Enumerable.Range(0, 6)
+                                 .Select(offset => currentWeekStart.AddDays(offset * -7)) 
+                                 .Reverse() 
+                                 .ToList();
+            var groupedTransactions = transactions
+                .GroupBy(t => GetStartOfWeek(DateOnly.FromDateTime(t.CreateAt)))
+                .ToDictionary(g => g.Key, g => new WeeklyTransactionReport
+                {
+                    TotalAmount = g.Where(t => t.Status == "Success").Sum(t => t.Amount),
+                    SuccessCount = g.Count(t => t.Status == "Success"),
+                    CancelCount = g.Count(t => t.Status == "Cancelled"),
+                    WeekNumberInMonth = GetWeekNumberInMonth(g.Key),
+                    MonthNumber = g.Key.Month 
+                });
+            var weeklyReports = weeklyRanges
+                .Select(weekStartDate => groupedTransactions.ContainsKey(weekStartDate)
+                    ? groupedTransactions[weekStartDate]
+                    : new WeeklyTransactionReport
+                    {
+                        TotalAmount = 0,
+                        SuccessCount = 0,
+                        CancelCount = 0,
+                        WeekNumberInMonth = GetWeekNumberInMonth(weekStartDate),
+                        MonthNumber = weekStartDate.Month 
+                    })
+                .OrderBy(r => r.MonthNumber)
+                .ToList();
+            return new TransactionReportByWeekResponse
+            {
+                WeeklyReports = weeklyReports
+            };
+        }
+        private DateOnly GetStartOfWeek(DateOnly date)
+        {
+            return date.AddDays(-(int)date.DayOfWeek + (int)DayOfWeek.Monday);
+        }
+        private int GetWeekNumberInMonth(DateOnly date)
+        {
+            var firstDayOfMonth = new DateOnly(date.Year, date.Month, 1);
+            var firstMonday = firstDayOfMonth.AddDays((int)DayOfWeek.Monday - (int)firstDayOfMonth.DayOfWeek);
+            if (firstDayOfMonth.DayOfWeek == DayOfWeek.Monday)
+            {
+                firstMonday = firstDayOfMonth;
+            }
+            return (date.DayNumber - firstMonday.DayNumber) / 7 + 1;
+        }
+
     }
 }
