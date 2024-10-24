@@ -88,7 +88,7 @@ namespace Feng_Shui_Koi.API.Services.Implements
 
         public async Task<IPaginate<GetBlogResponse>> GetBlogsByUserId(string? status, Guid userId, int page, int size)
         {
-            if (userId == Guid.Empty) throw new BadHttpRequestException(MessageConstant.UserMessage.EmptyUserId);
+            if(userId == Guid.Empty) throw new BadHttpRequestException(MessageConstant.UserMessage.EmptyUserId);
             IPaginate<GetBlogResponse> blogs = await _unitOfWork.GetRepository<Blog>().GetPagingListAsync(
                 selector: x => new GetBlogResponse
                 {
@@ -98,10 +98,10 @@ namespace Feng_Shui_Koi.API.Services.Implements
                     CreateAt = x.CreateAt,
                     UrlImg = x.UrlImg
                 },
-                predicate: x => x.UserId.Equals(userId) && string.IsNullOrEmpty(status) || x.Status.Equals(status),
-                orderBy: x => x.OrderByDescending(x => x.CreateAt),
-                page: page,
-                size: size
+                predicate: x => (x.UserId.Equals(userId) && string.IsNullOrEmpty(status)) || (x.UserId.Equals(userId) || x.Status.Equals(status)),
+                orderBy: x=> x.OrderByDescending(x => x.CreateAt),
+                page : page,
+                size : size
                 );
             return blogs;
         }
@@ -111,9 +111,9 @@ namespace Feng_Shui_Koi.API.Services.Implements
             if (Id == Guid.Empty) throw new BadHttpRequestException(MessageConstant.BlogMessage.EmptyBlogId);
             var blog = await _unitOfWork.GetRepository<Blog>().SingleOrDefaultAsync(predicate: x => x.Id.Equals(Id));
             if (blog == null) throw new KeyNotFoundException(MessageConstant.BlogMessage.BlogNotFound);
-            if (!status.Equals(BlogStatus.Approved.GetDescriptionFromEnum())
+            if (!status.Equals(BlogStatus.Approved.GetDescriptionFromEnum()) 
                 && !status.Equals(BlogStatus.Rejected.GetDescriptionFromEnum()))
-                throw new BadHttpRequestException(MessageConstant.BlogMessage.InvalidBlogStatus);
+            throw new BadHttpRequestException(MessageConstant.BlogMessage.InvalidBlogStatus);
             blog.Status = status;
             blog.UpdateAt = DateTime.UtcNow.AddHours(7);
             _unitOfWork.GetRepository<Blog>().UpdateAsync(blog);
