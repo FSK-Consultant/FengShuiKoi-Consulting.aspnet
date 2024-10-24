@@ -33,6 +33,7 @@
             public const string BlogEndpoint = BlogsEndpoint + "/{id}";
             public const string ReviewBlogEndpoint = BlogEndpoint + "/status";
             public const string BlogDailyReport = BlogsEndpoint + "/daily-report";
+            public const string BlogRangeReport = BlogsEndpoint + "/range-report";
         }        
         public static class Consulting
         {

@@ -13,5 +13,6 @@ namespace Feng_Shui_Koi.API.Services.Interfaces
         Task<IPaginate<GetBlogResponse>> GetBlogs(string? status, int page, int size);
         Task<bool> ReviewBlog(Guid Id, string status);
         Task<BlogDailyReport> GetBlogDailyReport([FromQuery] DateOnly date);
+        Task<BlogRangeReport> GetBlogRangeReport(DateOnly startDate, DateOnly endDate);
     }
 }

@@ -41,6 +41,7 @@
             public const string InvalidBlogStatus = "Trạng thái bài viết không hợp lệ";
             public const string UpdateStatusFailed = "Cập nhật trạng thái thất bại";
             public const string ReportDateIsInFuture = "Ngày vượt quá thời điểm hiện tại";
+            public const string StartDateIsGreaterThanEndDate = "Ngày bắt đầu lớn hơn ngày kết thúc";
 
         }
         public static class FengShuiMessage

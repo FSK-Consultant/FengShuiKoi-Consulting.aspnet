@@ -4,8 +4,9 @@
     {
         public DateOnly startDate { get; set; }
         public DateOnly endDate { get; set; }
-        public int Pending { get; set; }
-        public int Approved { get; set; }
-        public int Rejected { get; set; }
+        public int AllPosts { get; set; }
+        public int PendingPosts { get; set; }
+        public int ApprovedPosts { get; set; }
+        public int RejectedPosts { get; set; }
     }
 }
