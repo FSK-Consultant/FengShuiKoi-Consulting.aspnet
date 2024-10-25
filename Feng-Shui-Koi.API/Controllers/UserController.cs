@@ -7,6 +7,7 @@ using Feng_Shui_Koi.API.Payload.Response.User;
 using Feng_Shui_Koi.API.Services.Interfaces;
 using Feng_Shui_Koi.API.Validators;
 using Feng_Shui_Koi.Domain.Paginate;
+using Microsoft.AspNetCore.Components.Web;
 using Microsoft.AspNetCore.Mvc;
 
 namespace Feng_Shui_Koi.API.Controllers
@@ -91,5 +92,12 @@ namespace Feng_Shui_Koi.API.Controllers
             return Ok(response);
         }
 
+        [HttpPut(ApiEndPointConstant.User.DeactivateUserEndpoint)]
+        [ProducesResponseType(typeof(GetUserResponse), StatusCodes.Status200OK)]
+        public async Task<IActionResult> DeactivateUser ([FromRoute] Guid id)
+        {
+            var response = await _userService.DeactivateUser(id);
+            return Ok(response);
+        }
     }
 }

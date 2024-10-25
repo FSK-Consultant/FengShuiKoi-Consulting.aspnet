@@ -142,5 +142,16 @@ namespace Feng_Shui_Koi.API.Services.Implements
             if (!isSuccessful) throw new Exception(MessageConstant.ImageMessage.UploadImgFailed);
             return imageUrl;
         }
+
+        public async Task<bool> DeactivateUser (Guid id)
+        {
+            if (id == Guid.Empty) throw new BadHttpRequestException(MessageConstant.UserMessage.EmptyUserId);
+            User user = await _unitOfWork.GetRepository<User>().SingleOrDefaultAsync(predicate: x => x.Id.Equals(id));
+            if (user == null) throw new KeyNotFoundException(MessageConstant.UserMessage.UserNotFound);
+            user.Status = AccountStatus.Inactive.GetDescriptionFromEnum();
+            _unitOfWork.GetRepository<User>().UpdateAsync(user);
+            bool isSuccessful = await _unitOfWork.CommitAsync() > 0;
+            return isSuccessful;
+        }
     }
 }
