@@ -54,12 +54,20 @@ namespace Feng_Shui_Koi.API.Controllers
             var response = await _transactionService.GetTransactions(page, size);
             return Ok(response);
         }
-        [HttpGet(ApiEndPointConstant.Transaction.TransactionReportEndpoint)]
-        [ProducesResponseType(typeof(TransactionReportResponse), StatusCodes.Status200OK)]
+        [HttpGet(ApiEndPointConstant.Transaction.TransactionReportDailyEndpoint)]
+        [ProducesResponseType(typeof(TransactionReportByWeekResponse), StatusCodes.Status200OK)]
         [CustomAuthorize(RoleEnum.Admin)]
         public async Task<IActionResult> GetTransactionReportByDateRange([FromQuery] DateOnly startDate, [FromQuery] DateOnly endDate)
         {
             var response = await _transactionService.GetTransactionReportByDateRange(startDate, endDate);
+            return Ok(response);
+        }
+        [HttpGet(ApiEndPointConstant.Transaction.TransactionReportWeekyEndpoint)]
+        [ProducesResponseType(typeof(TransactionReportByWeekResponse), StatusCodes.Status200OK)]
+       // [CustomAuthorize(RoleEnum.Admin)]
+        public async Task<IActionResult> GetTransactionReportByWeeks()
+        {
+            var response = await _transactionService.GetTransactionReportByWeeks();
             return Ok(response);
         }
     }

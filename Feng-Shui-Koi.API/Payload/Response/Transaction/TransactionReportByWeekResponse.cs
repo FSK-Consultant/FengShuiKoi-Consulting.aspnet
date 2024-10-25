@@ -2,8 +2,9 @@
 
 namespace Feng_Shui_Koi.API.Payload.Response.Transaction
 {
-    public class TransactionReportResponse
+    public class TransactionReportByWeekResponse
     {
-        public List<DailyTransactionReport> DailyReports { get; set; }
+      
+        public List<WeeklyTransactionReport> WeeklyReports { get; set; }
     }
 }
