@@ -26,6 +26,7 @@
             public const string UpdateImgEndPoint = UserEndpoint + "/image";
             public const string BlogsOfUserEndPoint = UserEndpoint + "/blogs";
             public const string AdvertisingOfUserEndPoint = UserEndpoint + "/advertising";
+            public const string DeactivateUserEndpoint = UserEndpoint + "/deactivate";
         }
         public static class Blog
         {

@@ -13,5 +13,6 @@ namespace Feng_Shui_Koi.API.Services.Interfaces
         Task<IPaginate<GetUserResponse>> GetUsers(int page, int size);
         Task<bool> UpdateUserInfo(Guid id, UpdateUserRequest updateUserRequest);
         Task<string> UpdateUserImage(Guid id, IFormFile imageFile);
+        Task<bool> DeactivateUser (Guid id);
     }
 }
