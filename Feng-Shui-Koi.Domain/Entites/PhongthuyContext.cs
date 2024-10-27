@@ -65,6 +65,7 @@ public partial class PhongthuyContext : DbContext
             entity.Property(e => e.CreateAt).HasColumnType("datetime");
             entity.Property(e => e.ExpiredAt).HasColumnType("datetime");
             entity.Property(e => e.ItemTypeName).HasMaxLength(20);
+            entity.Property(e => e.Price).HasColumnType("decimal(18, 0)");
             entity.Property(e => e.Status).HasMaxLength(20);
             entity.Property(e => e.UpdateAt).HasColumnType("datetime");
 

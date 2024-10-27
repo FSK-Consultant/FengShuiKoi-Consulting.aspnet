@@ -61,11 +61,19 @@ namespace Feng_Shui_Koi.API.Services.Implements
         {
             try
             {
-                var advertising = await _unitOfWork.GetRepository<Advertising>().SingleOrDefaultAsync(predicate: p => p.Id.Equals(createPaymentLinkRequest.AdvertisingId) && p.Status.Equals(AdvertisingStatus.Draft.GetDescriptionFromEnum()));
+                var advertising = await _unitOfWork.GetRepository<Advertising>().SingleOrDefaultAsync(predicate: p => p.Id.Equals(createPaymentLinkRequest.AdvertisingId));
                 if (advertising == null) throw new BadHttpRequestException(MessageConstant.AdvertisingMessage.AdvertisingNotFound);
-
-                var paymentPlan = await _unitOfWork.GetRepository<PaymentPlan>().SingleOrDefaultAsync(predicate: p => p.Id.Equals(advertising.PaymentPlanId));
+                if(advertising.Status != AdvertisingStatus.Draft.GetDescriptionFromEnum() && advertising.Status != AdvertisingStatus.Expired.GetDescriptionFromEnum())
+                throw new BadHttpRequestException(MessageConstant.AdvertisingMessage.PaymentAdvertisingStatusInvalid);
+                var paymentPlan = await _unitOfWork.GetRepository<PaymentPlan>().SingleOrDefaultAsync(predicate: p => p.Id.Equals(createPaymentLinkRequest.PaymentPlanId));
                 if (paymentPlan == null) throw new BadHttpRequestException(MessageConstant.PaymentPlanMessage.PaymentPlanNotFound);
+
+                UpdateAdvertisingRequest updateAdvertisingRequest = new UpdateAdvertisingRequest
+                {
+                    PaymentPlanId = createPaymentLinkRequest.PaymentPlanId
+                };
+
+                await _advertisingService.UpdateAdvertising(createPaymentLinkRequest.AdvertisingId, updateAdvertisingRequest);
 
                 var transactionExist = await _unitOfWork.GetRepository<Domain.Entites.Transaction>().SingleOrDefaultAsync(
                     predicate: p => p.AdvertisingId.Equals(createPaymentLinkRequest.AdvertisingId) 
@@ -78,6 +86,7 @@ namespace Feng_Shui_Koi.API.Services.Implements
                 }
 
                 var totalAmount = Convert.ToInt32(paymentPlan.Amount);
+
                 var items = new List<ItemData>
             {
                 new ItemData(createPaymentLinkRequest.AdvertisingId + "_" + paymentPlan.Id, 1, totalAmount)
@@ -122,6 +131,8 @@ namespace Feng_Shui_Koi.API.Services.Implements
             }
         }
 
+
+        
         public async Task<bool> CanclePaymentLink(int orderCode)
         {
             try
@@ -158,14 +169,16 @@ namespace Feng_Shui_Koi.API.Services.Implements
                 var transaction = await _unitOfWork.GetRepository<Domain.Entites.Transaction>().SingleOrDefaultAsync(
                     predicate: p => p.Description.Equals(webhookData.orderCode.ToString()) 
                 && p.Status.Equals(TransactionStatus.Pending.GetDescriptionFromEnum()));
+
+                var advertising = await _unitOfWork.GetRepository<Advertising>().SingleOrDefaultAsync(predicate: p => p.Id.Equals(transaction.AdvertisingId));
                 if (webhookData.code == "00")
                 {
                     await _transactionService.UpdateStatus(transaction.Id, TransactionStatus.Success.GetDescriptionFromEnum());
                     UpdateAdvertisingRequest updateAdvertisingRequest = new UpdateAdvertisingRequest
                     {
-                        Status = AdvertisingStatus.Pending.GetDescriptionFromEnum()
+                        Status = advertising.Status.Equals(AdvertisingStatus.Draft.GetDescriptionFromEnum()) ? AdvertisingStatus.Pending.GetDescriptionFromEnum() : AdvertisingStatus.Approved.GetDescriptionFromEnum()
                     };
-                    await _advertisingService.UpdateAdvertisingStatus(transaction.AdvertisingId, updateAdvertisingRequest);
+                    await _advertisingService.UpdateAdvertising(transaction.AdvertisingId, updateAdvertisingRequest);
                 }else
                 {
                     if(transaction.Status != TransactionStatus.Success.GetDescriptionFromEnum())

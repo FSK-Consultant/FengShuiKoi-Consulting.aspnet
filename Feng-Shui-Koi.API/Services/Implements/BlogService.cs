@@ -89,7 +89,9 @@ namespace Feng_Shui_Koi.API.Services.Implements
 
         public async Task<IPaginate<GetBlogResponse>> GetBlogsByUserId(string? status, Guid userId, int page, int size)
         {
-            if (userId == Guid.Empty) throw new BadHttpRequestException(MessageConstant.UserMessage.EmptyUserId);
+            if (userId == Guid.Empty)
+                throw new BadHttpRequestException(MessageConstant.UserMessage.EmptyUserId);
+
             IPaginate<GetBlogResponse> blogs = await _unitOfWork.GetRepository<Blog>().GetPagingListAsync(
                 selector: x => new GetBlogResponse
                 {
@@ -99,13 +101,16 @@ namespace Feng_Shui_Koi.API.Services.Implements
                     CreateAt = x.CreateAt,
                     UrlImg = x.UrlImg
                 },
-                predicate: x => (x.UserId.Equals(userId) && string.IsNullOrEmpty(status)) || (x.UserId.Equals(userId) && x.Status.Equals(status)),
+                predicate: x => x.UserId.Equals(userId) &&
+                                (string.IsNullOrEmpty(status) || x.Status.Equals(status)),
                 orderBy: x => x.OrderByDescending(x => x.CreateAt),
                 page: page,
                 size: size
-                );
+            );
+
             return blogs;
         }
+
 
         public async Task<bool> ReviewBlog(Guid Id, string status)
         {

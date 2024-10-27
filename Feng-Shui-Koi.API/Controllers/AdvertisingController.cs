@@ -52,7 +52,7 @@ namespace Feng_Shui_Koi.API.Controllers
         [CustomAuthorize(RoleEnum.Admin, RoleEnum.User)]
         public async Task<IActionResult> UpdateAdvertisingStatus([FromRoute] Guid id, [FromBody] UpdateAdvertisingRequest updateAdvertisingRequest)
         {
-            var response = await _advertisingService.UpdateAdvertisingStatus(id, updateAdvertisingRequest);
+            var response = await _advertisingService.UpdateAdvertising(id, updateAdvertisingRequest);
             if (response == false)
             {
                 _logger.LogError($"Update advertising status failed with advertisingId: {id}");
