@@ -13,5 +13,9 @@
         public string Status { get; set; }
 
         public string ItemTypeName { get; set; }
+
+        public string? Title { get; set; }
+
+        public decimal? Price { get; set; }
     }
 }

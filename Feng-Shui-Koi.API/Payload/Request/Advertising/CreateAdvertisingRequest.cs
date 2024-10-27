@@ -4,9 +4,15 @@ namespace Feng_Shui_Koi.API.Payload.Request.Advertising
 {
     public class CreateAdvertisingRequest
     {
+        public string? Title { get; set; }
+
         public string? Description { get; set; }
 
+        [Required(ErrorMessage = "Price is required")]
+        public decimal? Price { get; set; }
+
         [Required(ErrorMessage = "Image is required")]
+
         public IFormFile Image { get; set; }
 
         [Required(ErrorMessage = "UserId is required")]

@@ -27,6 +27,8 @@ namespace Feng_Shui_Koi.API.Services.Implements
         {
             var user = await _unitOfWork.GetRepository<User>().SingleOrDefaultAsync(predicate: p => p.Id.Equals(createAdvertisingRequest.UserId));
             if (user == null) throw new BadHttpRequestException(MessageConstant.UserMessage.UserNotFound);
+            var itemType = await _unitOfWork.GetRepository<ItemType>().SingleOrDefaultAsync(predicate: p => p.Name.Equals(createAdvertisingRequest.ItemTypeName));
+            if (itemType == null) throw new BadHttpRequestException(MessageConstant.ItemTypeMessage.ItemTypeNotFound);
             string urlImg = null;
             urlImg = await _firebaseService.UploadImage(createAdvertisingRequest.Image);
             Advertising advertising = _mapper.Map<Advertising>(createAdvertisingRequest);
@@ -37,7 +39,6 @@ namespace Feng_Shui_Koi.API.Services.Implements
             advertising.Status = AdvertisingStatus.Draft.GetDescriptionFromEnum();
             advertising.UrlImg = urlImg;
             advertising.UserId = user.Id;
-
 
             await _unitOfWork.GetRepository<Advertising>().InsertAsync(advertising);
             bool isSuccessful = await _unitOfWork.CommitAsync() > 0;
@@ -111,36 +112,48 @@ namespace Feng_Shui_Koi.API.Services.Implements
             return advertisings;
         }
 
-        public async Task<bool> UpdateAdvertisingStatus(Guid id, UpdateAdvertisingRequest updateAdvertisingRequest)
+        public async Task<bool> UpdateAdvertising(Guid id, UpdateAdvertisingRequest updateAdvertisingRequest)
         {
             if (id == Guid.Empty) throw new BadHttpRequestException(MessageConstant.AdvertisingMessage.EmptyAdvertisingId);
             var advertising = await _unitOfWork.GetRepository<Advertising>().SingleOrDefaultAsync(
                 predicate: p => p.Id.Equals(id),
                 include: x => x.Include(x => x.PaymentPlan));
             if (advertising == null) throw new KeyNotFoundException(MessageConstant.AdvertisingMessage.AdvertisingNotFound);
-            switch (updateAdvertisingRequest.Status)
+            if(updateAdvertisingRequest.Status != null)
             {
-                case "Pending":
-                    advertising.Status = AdvertisingStatus.Pending.GetDescriptionFromEnum();
-                    advertising.UpdateAt = DateTime.UtcNow.AddHours(7);
-                    break;
-                case "Approved":
-                    advertising.Status = AdvertisingStatus.Approved.GetDescriptionFromEnum();
-                    advertising.UpdateAt = DateTime.UtcNow.AddHours(7);
-                    advertising.ExpiredAt = DateTime.UtcNow.AddHours(7).AddDays(advertising.PaymentPlan.ExpiredDay);
-                    _backgroundJobClient.Schedule(() => UpdateAdvertisingStatus(advertising.Id,
-                        new UpdateAdvertisingRequest { Status = AdvertisingStatus.Expired.GetDescriptionFromEnum() }),
-                        TimeSpan.FromDays(advertising.PaymentPlan.ExpiredDay));
-                    break;
-                case "Rejected":
-                    advertising.Status = AdvertisingStatus.Rejected.GetDescriptionFromEnum();
-                    advertising.UpdateAt = DateTime.UtcNow.AddHours(7);
-                    break;
-                case "Expired":
-                    advertising.Status = AdvertisingStatus.Expired.GetDescriptionFromEnum();
-                    advertising.UpdateAt = DateTime.UtcNow.AddHours(7);
-                    break;
+                switch (updateAdvertisingRequest.Status)
+                {
+                    case "Pending":
+                        advertising.Status = AdvertisingStatus.Pending.GetDescriptionFromEnum();
+                        advertising.UpdateAt = DateTime.UtcNow.AddHours(7);
+                        break;
+                    case "Approved":
+                        advertising.Status = AdvertisingStatus.Approved.GetDescriptionFromEnum();
+                        advertising.UpdateAt = DateTime.UtcNow.AddHours(7);
+                        advertising.ExpiredAt = DateTime.UtcNow.AddHours(7).AddDays(advertising.PaymentPlan.ExpiredDay);
+                        _backgroundJobClient.Schedule(() => UpdateAdvertising(advertising.Id,
+                            new UpdateAdvertisingRequest { Status = AdvertisingStatus.Expired.GetDescriptionFromEnum() }),
+                            TimeSpan.FromDays(advertising.PaymentPlan.ExpiredDay));
+                        break;
+                    case "Rejected":
+                        advertising.Status = AdvertisingStatus.Rejected.GetDescriptionFromEnum();
+                        advertising.UpdateAt = DateTime.UtcNow.AddHours(7);
+                        break;
+                    case "Expired":
+                        advertising.Status = AdvertisingStatus.Expired.GetDescriptionFromEnum();
+                        advertising.UpdateAt = DateTime.UtcNow.AddHours(7);
+                        break;
+                }
             }
+
+            if(updateAdvertisingRequest.PaymentPlanId != null)
+            {
+                var paymentPlan = await _unitOfWork.GetRepository<PaymentPlan>().SingleOrDefaultAsync(predicate: p => p.Id.Equals(updateAdvertisingRequest.PaymentPlanId));
+                if(paymentPlan == null) throw new BadHttpRequestException(MessageConstant.PaymentPlanMessage.PaymentPlanNotFound);
+                advertising.PaymentPlanId = updateAdvertisingRequest.PaymentPlanId.Value;
+                advertising.PaymentPlan = paymentPlan;
+            }
+
             _unitOfWork.GetRepository<Advertising>().UpdateAsync(advertising);
             bool isSuccessful = await _unitOfWork.CommitAsync() > 0;
             return isSuccessful;
