@@ -6,11 +6,11 @@ namespace Feng_Shui_Koi.API.Payload.Response.Pond
     {
         public Guid Id { get; set; }
 
-        public string? Material { get; set; }
+        public string Material { get; set; }
 
-        public string? Shape { get; set; }
+        public string Shape { get; set; }
 
-        public string? WaterLevel { get; set; }
+        public string WaterLevel { get; set; }
 
         public string? Description { get; set; }
 
