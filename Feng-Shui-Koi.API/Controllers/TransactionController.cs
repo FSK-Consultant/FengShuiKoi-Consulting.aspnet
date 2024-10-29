@@ -64,7 +64,7 @@ namespace Feng_Shui_Koi.API.Controllers
         }
         [HttpGet(ApiEndPointConstant.Transaction.TransactionReportWeekyEndpoint)]
         [ProducesResponseType(typeof(TransactionReportByWeekResponse), StatusCodes.Status200OK)]
-       // [CustomAuthorize(RoleEnum.Admin)]
+        [CustomAuthorize(RoleEnum.Admin)]
         public async Task<IActionResult> GetTransactionReportByWeeks()
         {
             var response = await _transactionService.GetTransactionReportByWeeks();
