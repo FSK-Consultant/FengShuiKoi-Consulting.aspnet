@@ -147,7 +147,6 @@ namespace YourProject.API.Services.Implements
             var today = DateOnly.FromDateTime(DateTime.UtcNow.AddHours(7));
             var currentWeekStart = today.AddDays(-(int)today.DayOfWeek + (int)DayOfWeek.Monday);
             var startDate = currentWeekStart.AddDays(-5 * 7);
-
             var transactions = await _unitOfWork.GetRepository<Transaction>().GetListAsync(
                 predicate: t => DateOnly.FromDateTime(t.CreateAt) >= startDate
                                 && DateOnly.FromDateTime(t.CreateAt) <= today
@@ -159,50 +158,63 @@ namespace YourProject.API.Services.Implements
                                  .Select(offset => currentWeekStart.AddDays(offset * -7))
                                  .Reverse()
                                  .ToList();
-
             var groupedTransactions = transactions
-                .GroupBy(t => GetStartOfWeek(DateOnly.FromDateTime(t.CreateAt)))
-                .ToDictionary(g => g.Key, g => new WeeklyTransactionReport
-                {
-                    TotalAmount = g.Where(t => t.Status == "Success").Sum(t => t.Amount),
-                    SuccessCount = g.Count(t => t.Status == "Success"),
-                    CancelCount = g.Count(t => t.Status == "Cancelled"),
-                    WeekNumberofYear = GetWeekOfYear(g.Key),
-                    MonthNumber = g.Key.Month
-                });
+    .GroupBy(t => GetStartOfWeek(DateOnly.FromDateTime(t.CreateAt)))
+    .ToDictionary(g => g.Key, g =>
+    {
+        var (weekNumberInMonth, adjustedMonth) = GetWeekNumberInMonth(g.Key);
 
+        return new WeeklyTransactionReport
+        {
+            TotalAmount = g.Where(t => t.Status == "Success").Sum(t => t.Amount),
+            SuccessCount = g.Count(t => t.Status == "Success"),
+            CancelCount = g.Count(t => t.Status == "Cancelled"),
+            WeekNumberInMonth = weekNumberInMonth,
+            MonthNumber = adjustedMonth
+        };
+    });
             var weeklyReports = weeklyRanges
-                .Select(weekStartDate => groupedTransactions.ContainsKey(weekStartDate)
-                    ? groupedTransactions[weekStartDate]
-                    : new WeeklyTransactionReport
+                .Select(weekStartDate =>
+                {
+                    if (groupedTransactions.ContainsKey(weekStartDate))
                     {
-                        TotalAmount = 0,
-                        SuccessCount = 0,
-                        CancelCount = 0,
-                        WeekNumberofYear = GetWeekOfYear(weekStartDate),
-                        MonthNumber = weekStartDate.Month
-                    })
+                        return groupedTransactions[weekStartDate];
+                    }
+                    else
+                    {
+                        var (weekNumberInMonth, adjustedMonth) = GetWeekNumberInMonth(weekStartDate);
+                        return new WeeklyTransactionReport
+                        {
+                            TotalAmount = 0,
+                            SuccessCount = 0,
+                            CancelCount = 0,
+                            WeekNumberInMonth = weekNumberInMonth,
+                            MonthNumber = adjustedMonth
+                        };
+                    }
+                })
                 .OrderBy(r => r.MonthNumber)
                 .ToList();
-
             return new TransactionReportByWeekResponse
             {
                 WeeklyReports = weeklyReports
             };
         }
-
-        private int GetWeekOfYear(DateOnly date)
+        private (int WeekNumber, int MonthNumber) GetWeekNumberInMonth(DateOnly date)
         {
-            var day = date.ToDateTime(TimeOnly.MinValue);
-            var dayOfWeek = (int)day.DayOfWeek;
-            var mondayOffset = dayOfWeek == 0 ? -6 : 1 - dayOfWeek;
-            var firstThursday = day.AddDays(mondayOffset + 3);
+            var firstDayOfMonth = new DateOnly(date.Year, date.Month, 1);
+            var firstDayOfWeek = firstDayOfMonth.AddDays(-(int)firstDayOfMonth.DayOfWeek + (int)DayOfWeek.Monday);
+            var weekNumber = (date.DayNumber - firstDayOfWeek.DayNumber) / 7 + 1;
 
-            var isoWeek = CultureInfo.InvariantCulture.Calendar.GetWeekOfYear(
-                firstThursday,
-                CalendarWeekRule.FirstFourDayWeek,
-                DayOfWeek.Monday);
-            return isoWeek;
+
+            int adjustedMonth = date.Month;
+            if (weekNumber == 5)
+            {
+                adjustedMonth = date.Month == 12 ? 1 : date.Month + 1;
+                weekNumber = 1;
+            }
+
+            return (weekNumber, adjustedMonth);
         }
 
         private DateOnly GetStartOfWeek(DateOnly date)
