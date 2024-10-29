@@ -9,7 +9,7 @@ namespace Feng_Shui_Koi.API.Payload.Response.Transaction
     }
     public class WeeklyTransactionReport
     {
-        public int WeekNumberInMonth { get; set; }       
+        public int WeekNumberofYear { get; set; }       
         public int MonthNumber { get; set; }    
         public decimal TotalAmount { get; set; }         
         public int SuccessCount { get; set; }            
