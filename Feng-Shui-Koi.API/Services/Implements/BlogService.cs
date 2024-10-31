@@ -72,6 +72,7 @@ namespace Feng_Shui_Koi.API.Services.Implements
                     Description = x.Description,
                     CreateAt = x.CreateAt,
                     UrlImg = x.UrlImg,
+                    Status = x.Status,
                     UserInfo = new UserInfo
                     {
                         Id = x.User.Id,
@@ -110,7 +111,6 @@ namespace Feng_Shui_Koi.API.Services.Implements
 
             return blogs;
         }
-
 
         public async Task<bool> ReviewBlog(Guid Id, string status)
         {

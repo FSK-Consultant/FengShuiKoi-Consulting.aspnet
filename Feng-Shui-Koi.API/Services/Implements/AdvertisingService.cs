@@ -105,7 +105,7 @@ namespace Feng_Shui_Koi.API.Services.Implements
                     UserId = x.UserId,
                     PaymentPlanName = x.PaymentPlan.Name
                 },
-                predicate: x => (x.UserId.Equals(userId) && string.IsNullOrEmpty(status)) || (x.UserId.Equals(userId) || x.Status.Equals(status)),
+                predicate: x => (x.UserId.Equals(userId) && string.IsNullOrEmpty(status)) || (x.UserId.Equals(userId) && x.Status.Equals(status)),
                 page: page,
                 size: size,
                 include: x => x.Include(x => x.PaymentPlan)

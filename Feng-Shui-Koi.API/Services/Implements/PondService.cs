@@ -27,25 +27,22 @@ namespace Feng_Shui_Koi.API.Services.Implements
             ItemType itemType = await _unitOfWork.GetRepository<ItemType>().SingleOrDefaultAsync(predicate: x => x.Name.Equals(ItemTypeEnum.Pond.GetDescriptionFromEnum()));
             if (itemType == null) throw new KeyNotFoundException(MessageConstant.PondMessage.ItemtypeNotFound);
 
-            string? UrlImg = null;
+            string? urlImg = null;
 
-            UrlImg = await _firebaseService.UploadImage(createPondRequest.Image);
-
+            urlImg = await _firebaseService.UploadImage(createPondRequest.Image);
+            _logger.LogInformation($"Create new pond with Description {createPondRequest.Description}");
             Pond newPond = _mapper.Map<Pond>(createPondRequest);
             newPond.Id = Guid.NewGuid();
-            _logger.LogInformation($"Create new pond with ID {newPond.Id}");
-            newPond.UrlImg = UrlImg;
+            newPond.UrlImg = urlImg;
             newPond.ItemTypeId = itemType.Id;
 
             await _unitOfWork.GetRepository<Pond>().InsertAsync(newPond);
             bool isSuccessful = await _unitOfWork.CommitAsync() > 0;
             PondResponse pondResponse = null;
-
             if (isSuccessful)
             {
                 pondResponse = _mapper.Map<PondResponse>(newPond);
             }
-
             return pondResponse;
         }
 

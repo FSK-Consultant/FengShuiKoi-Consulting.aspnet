@@ -214,7 +214,7 @@ public partial class PhongthuyContext : DbContext
             entity.Property(e => e.Material).HasMaxLength(50);
             entity.Property(e => e.Shape)
                 .HasMaxLength(50)
-                .IsUnicode(false);
+                .IsUnicode(true);
             entity.Property(e => e.WaterLevel).HasMaxLength(20);
 
             entity.HasOne(d => d.ItemType).WithMany(p => p.Ponds)
