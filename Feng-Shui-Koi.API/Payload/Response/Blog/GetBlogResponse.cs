@@ -14,6 +14,8 @@ namespace Feng_Shui_Koi.API.Payload.Response.Blog
 
         public string? UrlImg { get; set; }
 
+        public string? Status { get; set; }
+
         public UserInfo UserInfo { get; set; }
     }
 
