@@ -62,7 +62,7 @@ namespace Feng_Shui_Koi.API.Services.Implements
             return advertisingResponse;
         }
 
-        public async Task<IPaginate<GetAdvertisingResponse>> GetAdvertisings(string? status, int page, int size)
+        public async Task<IPaginate<GetAdvertisingResponse>> GetAdvertisings(string? oderBy, string? itemType, string? status, int page, int size)
         {
             IPaginate<GetAdvertisingResponse> advertisings = await _unitOfWork.GetRepository<Advertising>().GetPagingListAsync(
                 selector: x => new GetAdvertisingResponse
@@ -78,7 +78,8 @@ namespace Feng_Shui_Koi.API.Services.Implements
                     ItemTypeName = x.ItemTypeName,
                     UserId = x.UserId
                 },
-                predicate: x => status == null || x.Status.Equals(status),
+                predicate: x => (string.IsNullOrEmpty(itemType) || x.ItemTypeName.Equals(itemType)) &&
+                                (string.IsNullOrEmpty(status) || x.Status.Equals(status)),
                 page: page,
                 size: size,
                 include: x => x.Include(x => x.PaymentPlan)
