@@ -9,7 +9,7 @@ namespace Feng_Shui_Koi.API.Services.Interfaces
     {
         Task<CreateAdvertisingResponse> CreateAdvertising(CreateAdvertisingRequest createAdvertisingRequest);
         Task<GetAdvertisingResponse> GetAdvertisingById(Guid id);
-        Task<IPaginate<GetAdvertisingResponse>> GetAdvertisings(string? status, int page, int size);
+        Task<IPaginate<GetAdvertisingResponse>> GetAdvertisings(string? orderBy, string? itemType, string? status, int page, int size);
         Task<bool> UpdateAdvertising(Guid id, UpdateAdvertisingRequest updateAdvertisingRequest);
         Task<AdvertisingDailyReport> GetDailyReport(DateOnly date);
         Task<AdvertisingReport> CombinedRangeReport(DateOnly startDate, DateOnly endDate);

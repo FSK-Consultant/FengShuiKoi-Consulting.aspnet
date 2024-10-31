@@ -42,9 +42,9 @@ namespace Feng_Shui_Koi.API.Controllers
 
         [HttpGet(ApiEndPointConstant.Advertising.AdvertisingsEndpoint)]
         [ProducesResponseType(typeof(IPaginate<GetAdvertisingResponse>), StatusCodes.Status200OK)]
-        public async Task<IActionResult> GetAdvertisings([FromQuery] string? status, [FromQuery] int page = 1, [FromQuery] int size = 10)
+        public async Task<IActionResult> GetAdvertisings([FromQuery] string? orderBy, [FromQuery] string? itemType, [FromQuery] string? status, [FromQuery] int page = 1, [FromQuery] int size = 10)
         {
-            var response = await _advertisingService.GetAdvertisings(status, page, size);
+            var response = await _advertisingService.GetAdvertisings(orderBy , itemType, status, page, size);
             return Ok(response);
         }
 
